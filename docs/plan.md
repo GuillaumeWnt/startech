@@ -1,12 +1,8 @@
-# Plan d'exécution — Environnement de travail Startech
+# Plan d'exécution — Clarifications `code/`, Notebooks, Git LF & Inter-projets
 
-- [x] Étape 1 : Initialiser Git, `docs/plan.md` et fichiers d'hygiène racine (`.gitignore`, `.aiexclude`, `.geminiignore`, `.editorconfig`, `.gitattributes`)
-- [x] Étape 2 : Classer les 12 documents officiels dans `ressources/` avec index commenté
-- [x] Étape 3 : Initialiser l'environnement Python `uv` (`pyproject.toml`, `uv.lock`, `.venv`) et configurer `.vscode/`
-- [x] Étape 4 : Mettre en place l'architecture Antigravity locale (`AGENTS.md`, `.agents/rules/`, `.agents/skills/`, `.agents/agents/`)
-- [x] Étape 5 : Créer la documentation structurée (`README.md`, `docs/feuille-de-route.md`, `docs/synthese-programme.md`, `docs/guide-demarrage-equipe.md`, `docs/guide-stack-technique.md`, `docs/historique.md`) avec schémas Mermaid
-- [x] Étape 6 : Générer les 3 schémas éditables Draw.io (`.drawio.svg` à XML embarqué) dans `docs/schemas/`
-- [x] Étape 7 : Structurer l'espace entrepreneurial modulaire `projet/01..06/` (idéation, équipe, terrain RGPD, BMC/VPC versionné, concurrence, hypothèses financières YAML)
-- [x] Étape 8 : Mettre en place l'espace technique `code/` (`startech_tools.finance`, tests `pytest`, notebook Jupyter, animation démo, prétotype web, guide/script Blender 3D)
-- [x] Étape 9 : Créer les squelettes des livrables officiels HENALLUX (`livrables/devoirs/`, `livrables/rapport-ecrit/`, `livrables/presentations/`)
-- [x] Étape 10 : Exécuter la validation complète (`uv run pytest`, `uv run ruff`, exécution notebook + animation, contrôle schémas Draw.io, `git status`)
+- [x] Étape 1 : Diagnostiquer la configuration Git (`core.autocrlf`, `.gitattributes`, fichiers CRLF existants)
+- [x] Étape 2 : Réécrire `code/README.md`, `code/web/README.md`, `code/3d/README.md`, `code/animations/README.md` et créer `code/notebooks/README.md` pour une clarté maximale
+- [x] Étape 3 : Enrichir en profondeur `code/notebooks/01-modele-financier-startech.ipynb` et créer `code/notebooks/02-animations-et-visualisations.ipynb`
+- [x] Étape 4 : Mettre à jour `.vscode/tasks.json` (`--bind 127.0.0.1`) et `.gitattributes` (protection des fichiers de `ressources/`)
+- [x] Étape 5 : Capitaliser les explications détaillées dans `docs/guide-git-lf-et-inter-projets.md` et mettre à jour `docs/historique.md`
+- [x] Étape 6 : Exécuter la validation complète (`uv run ruff`, `uv run pytest`, exécution des 2 notebooks, contrôle Git)

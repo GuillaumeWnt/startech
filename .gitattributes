@@ -1,5 +1,8 @@
 * text=auto eol=lf
 
+# Ne jamais altérer les fins de ligne des 12 documents officiels (lecture seule)
+ressources/** -text !eol
+
 *.png binary
 *.jpg binary
 *.jpeg binary

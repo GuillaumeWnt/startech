@@ -36,8 +36,8 @@ uv run ruff check code/
 # 3. Générer l'animation de démonstration (Double entonnoir)
 uv run python code/animations/scripts/demo_double_entonnoir.py
 
-# 4. Lancer la maquette web prétotype en local (http://localhost:8000)
-uv run python -m http.server 8000 --directory code/web/prototype-landing
+# 4. Lancer la maquette web prétotype en local (Ctrl+Clic sur http://127.0.0.1:8000, Ctrl+C pour arrêter)
+uv run python -m http.server 8000 --bind 127.0.0.1 --directory code/web/prototype-landing
 ```
 
 Dans VS Code, accepter l'installation des extensions recommandées (`.vscode/extensions.json`) pour activer **Ruff**, **Jupyter**, **Draw.io Integration** (`.drawio.svg`), **Mermaid** et **GitLens**.

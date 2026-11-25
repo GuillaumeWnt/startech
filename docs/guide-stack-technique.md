@@ -34,7 +34,7 @@ L'architecture de [`code/`](../code/README.md) permet d'activer uniquement les o
 
 ## 3. Site Web / Prétotype (`code/web/`)
 
-- **Par défaut (zéro friction) :** [`code/web/prototype-landing/`](../code/web/prototype-landing/index.html) est une maquette HTML/CSS/JS statique prête pour les tests de prétotypage (mesure d'intention sans backend). Prévisualisable via Live Server ou `uv run python -m http.server 8000 --directory code/web/prototype-landing`.
+- **Par défaut (zéro friction) :** [`code/web/prototype-landing/`](../code/web/prototype-landing/index.html) est une maquette HTML/CSS/JS statique prête pour les tests de prétotypage (mesure d'intention sans backend). Prévisualisable via Live Preview dans VS Code ou `uv run python -m http.server 8000 --bind 127.0.0.1 --directory code/web/prototype-landing` (puis ouvrir `http://127.0.0.1:8000`, `Ctrl+C` pour arrêter).
 - **Évolution modulaire :** si le produit retenu nécessite une application complète (React, Vite, Astro, FastAPI…), créer un sous-dossier dédié (ex. `code/web/app/`) sans perturber le reste du dépôt.
 
 ---

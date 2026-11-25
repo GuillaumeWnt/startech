@@ -1,0 +1,32 @@
+# ==========================================
+# Gemini CLI Exclusion Rules — Workspace Startech
+# ==========================================
+# Note : *.pdf, *.png, *.svg, *.drawio, *.drawio.svg et *.ipynb restent
+# intentionnellement accessibles pour inspection par l'agent.
+
+# Secrets & Environnement
+.env
+.env.*
+*.key
+*.pem
+*.secret
+
+# Données personnelles RGPD (entretiens terrain, contacts nominatifs)
+*.local.csv
+*.local.json
+*.local.md
+*.local.xlsx
+**/contacts-prives*
+
+# Environnements & caches techniques
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.blend1
+*.blend2
+code/3d/renders_tmp/
+code/animations/media/

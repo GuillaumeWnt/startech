@@ -1,0 +1,70 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Python : Synchroniser environnement (uv sync)",
+      "type": "shell",
+      "command": "uv",
+      "args": ["sync"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Qualité : Vérifier et formater Python (ruff)",
+      "type": "shell",
+      "command": "uv",
+      "args": ["run", "ruff", "check", "--fix", "code/"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests : Lancer la suite pytest (uv run pytest)",
+      "type": "shell",
+      "command": "uv",
+      "args": ["run", "pytest"],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Animations : Générer la démo double entonnoir",
+      "type": "shell",
+      "command": "uv",
+      "args": ["run", "python", "code/animations/scripts/demo_double_entonnoir.py"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Web : Serveur local prétotype (port 8000)",
+      "type": "shell",
+      "isBackground": true,
+      "command": "uv",
+      "args": [
+        "run",
+        "python",
+        "-m",
+        "http.server",
+        "8000",
+        "--directory",
+        "code/web/prototype-landing"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Schémas : Exporter un fichier Draw.io en SVG embarqué",
+      "type": "shell",
+      "command": "${env:LOCALAPPDATA}\\Programs\\draw.io\\draw.io.exe",
+      "args": [
+        "-x",
+        "-f",
+        "svg",
+        "-e",
+        "-b",
+        "10",
+        "-o",
+        "${fileDirname}/${fileBasenameNoExtension}.drawio.svg",
+        "${file}"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Startech — Maquette Prétotype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <span class="brand">[Nom du Projet]</span>
+        <nav class="nav">
+          <a href="#benefices">Bénéfices</a>
+          <a href="#demo-3d">Aperçu 3D</a>
+          <a href="#pretotype" class="btn-nav">Tester l'intérêt</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="badge">Prétotype Startech · Validation Marché</p>
+            <h1>Résoudre [le problème douloureux du client] sans [contrainte actuelle].</h1>
+            <p class="subtitle">
+              Proposition de valeur claire en une phrase pour [segment beachhead]. Conçu dans le cadre
+              du programme Startech HENALLUX.
+            </p>
+            <div class="hero-actions">
+              <a href="#pretotype" class="btn-primary">Je veux tester la solution</a>
+              <a href="#benefices" class="btn-secondary">Découvrir comment ça marche</a>
+            </div>
+          </div>
+          <div class="hero-card" id="demo-3d">
+            <div class="viewport-placeholder">
+              <p><strong>Zone Visuel / Rendu 3D Produit</strong></p>
+              <p class="muted">
+                Remplacer ce bloc par un rendu PNG ou un modèle <code>.glb</code> exporté depuis
+                <code>code/3d/exports/</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="benefices" class="section">
+        <div class="container">
+          <h2>Les 3 Bénéfices Clés (Devoir 1 / VPC)</h2>
+          <div class="cards-3">
+            <article class="card">
+              <h3>1. Gain mesurable</h3>
+              <p>Économise [X heures / Y % de coût] sur [tâche critique] grâce à [mécanisme].</p>
+            </article>
+            <article class="card">
+              <h3>2. Suppression d'un caillou</h3>
+              <p>Élimine [risque, erreur ou friction terrain identifiée en entretien].</p>
+            </article>
+            <article class="card">
+              <h3>3. Impact durable</h3>
+              <p>Réduit [consommation, déchet ou pénibilité] en ligne avec le BMC for Change.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pretotype" class="section section-alt">
+        <div class="container narrow">
+          <h2>Mesure d'Intention Prétotype (Test Marché)</h2>
+          <p class="muted">
+            Formulaire local de démonstration pour sonder un interlocuteur en entretien face à face
+            (<em>devoir2.txt</em>) : aucune donnée n'est envoyée sur un serveur tiers.
+          </p>
+          <form id="pretotype-form" class="form-card">
+            <label>
+              Profil / Secteur
+              <input type="text" name="profil" placeholder="Ex. Responsable maintenance PME" required />
+            </label>
+            <label>
+              Prêt à tester un pilote à [Prix cible EUR] ?
+              <select name="intention" required>
+                <option value="oui-immediat">Oui, dès qu'un prototype existe</option>
+                <option value="oui-sous-conditions">Oui, selon démonstration terrain</option>
+                <option value="non">Non, pas prioritaire</option>
+              </select>
+            </label>
+            <label>
+              Objection ou attente principale
+              <textarea name="commentaire" rows="3" placeholder="Note recueillie en face à face..."></textarea>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Enregistrer l'essai (local)</button>
+              <button type="button" id="export-csv" class="btn-secondary">Exporter les essais (CSV)</button>
+            </div>
+          </form>
+          <p id="form-status" class="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Maquette Prétotype Startech · HENALLUX Arlon · Données de test stockées localement dans le navigateur.</p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

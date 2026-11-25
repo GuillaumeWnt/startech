@@ -1,0 +1,49 @@
+# ==========================================
+# Git Ignore Rules — Workspace Startech
+# ==========================================
+
+# Secrets & Environnement
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.secret
+
+# Données personnelles RGPD (entretiens terrain, contacts)
+*.local.csv
+*.local.json
+*.local.md
+*.local.xlsx
+**/contacts-prives*
+
+# Python & Jupyter
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Web / Node
+node_modules/
+dist/
+.vite/
+.astro/
+
+# 3D / Média temporaires lourds
+*.blend1
+*.blend2
+code/3d/renders_tmp/
+code/animations/media/
+
+# Builds éventuels
+build/
+out/
+
+# OS & Éditeur
+.DS_Store
+Thumbs.db
+desktop.ini

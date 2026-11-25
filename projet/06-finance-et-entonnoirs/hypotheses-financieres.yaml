@@ -1,0 +1,65 @@
+# ==============================================================================
+# HYPOTHÈSES FINANCIÈRES STARTECH — SOURCE DE VÉRITÉ UNIQUE
+# ==============================================================================
+# IMPORTANT : Les valeurs ci-dessous forment un JEU D'EXEMPLE ILLUSTRATIF
+# (calibré pour tester les scripts et le notebook dès l'installation).
+# Remplacer ces valeurs par les chiffres réels de votre projet dès que
+# l'idée, le produit et le canal de distribution sont définis.
+# ==============================================================================
+
+projet:
+  nom: "Modele Demonstrateur Startech (Exemple a remplacer)"
+  devise: "EUR"
+  tva: 0.21
+  est_exemple_demonstration: true
+
+chaine_valeur:
+  # Exemple de produit vendu via un grossiste et un revendeur (type foreuse/equipement).
+  # En vente directe (B2B ou B2C sans intermediaire), laisser marges_intermediaires: []
+  prix_client_final_ttc: 121.00
+  marges_intermediaires:
+    - nom: "Distributeur / Revendeur"
+      taux: 0.30
+      type: "margin"  # "margin" = marge sur prix de vente aval ; "markup" = taux de majoration
+    - nom: "Grossiste / Integrateur"
+      taux: 0.15
+      type: "margin"
+
+pricing:
+  # Croisement des 3 methodes vues en Seance 5 :
+  # 1) Cout + marge, 2) Remonter la chaine (calcule auto), 3) Valeur percue
+  cout_variable_unitaire_htva: 24.00
+  taux_marge_sur_cout_cible: 1.40  # ex. 1.40 => prix = cout * (1 + 1.40) = 57.60 EUR
+  prix_valeur_percue_htva: 68.00
+  prix_producteur_retenu_htva: 59.50
+
+acquisition_et_ltv:
+  # Calcules sur votre CLIENT DIRECT (celui qui signe le bon de commande)
+  depenses_marketing_ventes_annuelles: 6000.0
+  clients_directs_acquis_par_an: 40
+  frequence_achat_annuelle: 1.5
+  duree_vie_client_annees: 3.0
+  revenu_recurrent_annuel_htva: 35.0  # SAV, consommables, maintenance, abonnement
+
+structure_couts:
+  couts_fixes_annuels: 28000.0
+
+double_entonnoir:
+  # Entonnoir 1 : Acquérir (depense le CAC)
+  acquerir:
+    - etape: "Prospects touches"
+      volume: 1000
+    - etape: "Interesses"
+      volume: 240
+    - etape: "Devis / Essais"
+      volume: 90
+    - etape: "Clients acquis"
+      volume: 40
+  # Entonnoir 2 : Fideliser (multiplie la LTV)
+  fideliser:
+    - etape: "Clients acquis"
+      volume: 40
+    - etape: "Rachetent / Recommandent"
+      volume: 28
+    - etape: "Services recurrents (SAV/Abo)"
+      volume: 22

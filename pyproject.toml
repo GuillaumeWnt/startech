@@ -1,0 +1,47 @@
+[project]
+name = "startech"
+version = "0.1.0"
+description = "Environnement de travail modulaire pour le projet Startech (HENALLUX - TEM1002-NTEA_IA)"
+requires-python = ">=3.12"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "ipywidgets>=8.1.9",
+    "matplotlib>=3.11.2",
+    "nbformat>=5.11.1",
+    "numpy>=2.5.5",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.1",
+    "pillow>=13.0.0",
+    "plotly>=7.2.0",
+    "pyyaml>=6.0.4",
+]
+
+[project.optional-dependencies]
+3d = ["trimesh>=4.6", "numpy-stl>=3.1"]
+animations = ["imageio>=2.37", "imageio-ffmpeg>=0.6"]
+notebooks = ["jupyterlab>=4.3", "scipy>=1.15"]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["code/src/startech_tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["code/tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["code/src", "code/tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

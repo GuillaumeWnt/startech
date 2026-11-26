@@ -3,17 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Startech — Maquette Prétotype</title>
+    <title>Startech Vélo — Feu Stop Intelligent, Clignotants &amp; Module Tout-en-Un</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="topbar">
       <div class="container topbar-inner">
-        <span class="brand">[Nom du Projet]</span>
+        <span class="brand">Startech · Projet Feu Arrière Vélo</span>
         <nav class="nav">
-          <a href="#benefices">Bénéfices</a>
-          <a href="#demo-3d">Aperçu 3D</a>
-          <a href="#pretotype" class="btn-nav">Tester l'intérêt</a>
+          <a href="#simulateur">Démo interactive</a>
+          <a href="#benefices">Pourquoi nous</a>
+          <a href="#gamme">Gamme &amp; Prix</a>
+          <a href="#pretotype" class="btn-nav">Donner mon avis</a>
         </nav>
       </div>
     </header>
@@ -22,76 +23,139 @@
       <section class="hero">
         <div class="container hero-grid">
           <div>
-            <p class="badge">Prétotype Startech · Validation Marché</p>
-            <h1>Résoudre [le problème douloureux du client] sans [contrainte actuelle].</h1>
+            <p class="badge">Prétotype Startech · Sécurité Cycliste Tout-en-Un</p>
+            <h1>Un vrai feu stop et des clignotants sur votre vélo, sans sacrifier votre sacoche de selle.</h1>
             <p class="subtitle">
-              Proposition de valeur claire en une phrase pour [segment beachhead]. Conçu dans le cadre
-              du programme Startech HENALLUX.
+              Fixé rigidement sur votre tige de selle, un seul bloc compact réunit feu de freinage
+              automatique, clignotants sans fil, rangement chambre à air / kit dépannage et traceur
+              GPS antivol en option.
             </p>
             <div class="hero-actions">
-              <a href="#pretotype" class="btn-primary">Je veux tester la solution</a>
-              <a href="#benefices" class="btn-secondary">Découvrir comment ça marche</a>
+              <a href="#simulateur" class="btn-primary">Tester la signalisation</a>
+              <a href="#pretotype" class="btn-secondary">Participer au test marché (1 min)</a>
             </div>
           </div>
-          <div class="hero-card" id="demo-3d">
-            <div class="viewport-placeholder">
-              <p><strong>Zone Visuel / Rendu 3D Produit</strong></p>
-              <p class="muted">
-                Remplacer ce bloc par un rendu PNG ou un modèle <code>.glb</code> exporté depuis
-                <code>code/3d/exports/</code>.
-              </p>
+
+          <div class="hero-card" id="simulateur">
+            <p class="sim-title">Simulateur visuel du bloc arrière (tige de selle)</p>
+            <div class="lamp-unit" aria-label="Simulation du feu arrière intelligent">
+              <div class="battery-strip" title="Témoin batterie 4 LED">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="lamp-face">
+                <div id="turn-left" class="chevron left" aria-label="Clignotant gauche">◄</div>
+                <div id="stop-light" class="stop-bar" aria-label="Feu de position et feu stop">
+                  <span id="stop-label">POSITION</span>
+                </div>
+                <div id="turn-right" class="chevron right" aria-label="Clignotant droite">►</div>
+              </div>
+              <div class="pouch-module">Pochette clippable : chambre à air · outils · batterie secours</div>
             </div>
+            <div class="sim-controls">
+              <button type="button" id="btn-left" class="sim-btn">◄ Clignotant G</button>
+              <button type="button" id="btn-brake" class="sim-btn sim-btn-stop">Freiner (STOP)</button>
+              <button type="button" id="btn-right" class="sim-btn">Clignotant D ►</button>
+            </div>
+            <p class="muted sim-note">
+              Visuel 3D final à intégrer depuis <code>code/3d/exports/</code> (modèle <code>.glb</code> ou rendu <code>.png</code>).
+            </p>
           </div>
         </div>
       </section>
 
       <section id="benefices" class="section">
         <div class="container">
-          <h2>Les 3 Bénéfices Clés (Devoir 1 / VPC)</h2>
+          <h2>Pourquoi remplacer 3 accessoires par 1 plateforme modulaire ?</h2>
           <div class="cards-3">
             <article class="card">
-              <h3>1. Gain mesurable</h3>
-              <p>Économise [X heures / Y % de coût] sur [tâche critique] grâce à [mécanisme].</p>
+              <h3>1. Compris instantanément par les automobilistes</h3>
+              <p>
+                Détection de freinage automatique par capteur inertiel filtré (zéro câble sur les
+                freins) + clignotants chevrons ambre commandés au guidon avec arrêt automatique.
+              </p>
             </article>
             <article class="card">
-              <h3>2. Suppression d'un caillou</h3>
-              <p>Élimine [risque, erreur ou friction terrain identifiée en entretien].</p>
+              <h3>2. Plus aucune sacoche qui masque le feu</h3>
+              <p>
+                Fixation rigide sur tige de selle avec pochette étanche amovible intégrée dessous
+                (chambre à air, démonte-pneus, option adaptateur batterie SRAM AXS).
+              </p>
             </article>
             <article class="card">
-              <h3>3. Impact durable</h3>
-              <p>Réduit [consommation, déchet ou pénibilité] en ligne avec le BMC for Change.</p>
+              <h3>3. Sérénité face au vol &amp; autonomie claire</h3>
+              <p>
+                Témoin 4 LED toujours visible, recharge USB-C unique et option traceur GPS antivol
+                intégré dans le boîtier verrouillé.
+              </p>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="pretotype" class="section section-alt">
-        <div class="container narrow">
-          <h2>Mesure d'Intention Prétotype (Test Marché)</h2>
+      <section id="gamme" class="section section-alt">
+        <div class="container">
+          <h2>Comparatif indicatif (Hypothèse de test marché)</h2>
           <p class="muted">
-            Formulaire local de démonstration pour sonder un interlocuteur en entretien face à face
-            (<em>devoir2.txt</em>) : aucune donnée n'est envoyée sur un serveur tiers.
+            Acheter séparément un feu stop + clignotants (~65 €), une sacoche de selle (~35 €) et un
+            traceur GPS (~110 €) revient à environ <strong>210 € TTC</strong> et 3 supports/chargeurs.
+          </p>
+          <div class="cards-3">
+            <article class="card">
+              <p class="badge">Pack Core</p>
+              <h3>~89 € TTC</h3>
+              <p>Feu stop auto + Clignotants + Télécommande guidon + Témoin 4 LED + Fixation rigide tige de selle.</p>
+            </article>
+            <article class="card card-highlight">
+              <p class="badge">Pack Pro Modulaire</p>
+              <h3>~139 € TTC</h3>
+              <p>Pack Core + Pochette étanche amovible (chambre/outils) + Module GPS antivol intégré (option abo ~30 €/an).</p>
+            </article>
+            <article class="card">
+              <p class="badge">Option Route / Gravel</p>
+              <h3>Adaptateur AXS</h3>
+              <p>Emplacement sécurisé pour batterie de dérailleur de réserve (ex. SRAM AXS) en complément de la batterie USB-C.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pretotype" class="section">
+        <div class="container narrow">
+          <h2>Sondage Prétotype — Votre avis compte (Vague 2)</h2>
+          <p class="muted">
+            Ce formulaire stocke les réponses <strong>uniquement en local</strong> dans ce navigateur
+            (aucun envoi externe, conforme RGPD) pour nos entretiens face à face.
           </p>
           <form id="pretotype-form" class="form-card">
             <label>
-              Profil / Secteur
-              <input type="text" name="profil" placeholder="Ex. Responsable maintenance PME" required />
-            </label>
-            <label>
-              Prêt à tester un pilote à [Prix cible EUR] ?
-              <select name="intention" required>
-                <option value="oui-immediat">Oui, dès qu'un prototype existe</option>
-                <option value="oui-sous-conditions">Oui, selon démonstration terrain</option>
-                <option value="non">Non, pas prioritaire</option>
+              Votre pratique principale
+              <select name="profil" required>
+                <option value="velotaf-vae">Vélotaf / Vélo électrique (VAE)</option>
+                <option value="route-gravel">Vélo de route / Gravel</option>
+                <option value="vtt-loisir">VTT / Loisir</option>
+                <option value="velociste">Professionnel / Vélociste</option>
               </select>
             </label>
             <label>
-              Objection ou attente principale
+              Version qui vous intéresse le plus
+              <select name="version" required>
+                <option value="core-89">Pack Core (Feu stop + Clignotants) ~89 €</option>
+                <option value="pro-139">Pack Pro (Tout-en-un + Pochette + GPS) ~139 €</option>
+                <option value="feu-seul">Feu stop seul sans clignotants (~45 €)</option>
+                <option value="non-interesse">Pas intéressé</option>
+              </select>
+            </label>
+            <label>
+              Prix maximum que vous seriez prêt à payer pour votre version choisie (EUR)
+              <input type="number" name="prix_max" min="0" max="300" step="5" placeholder="Ex. 120" required />
+            </label>
+            <label>
+              Remarque, frein principal (poids, fixation, autonomie, abonnement…)
               <textarea name="commentaire" rows="3" placeholder="Note recueillie en face à face..."></textarea>
             </label>
             <div class="form-actions">
               <button type="submit" class="btn-primary">Enregistrer l'essai (local)</button>
-              <button type="button" id="export-csv" class="btn-secondary">Exporter les essais (CSV)</button>
+              <button type="button" id="export-csv" class="btn-secondary">Exporter les essais (.local.csv)</button>
             </div>
           </form>
           <p id="form-status" class="status" aria-live="polite"></p>
@@ -101,7 +165,7 @@
 
     <footer class="footer">
       <div class="container">
-        <p>Maquette Prétotype Startech · HENALLUX Arlon · Données de test stockées localement dans le navigateur.</p>
+        <p>Maquette Prétotype Startech · HENALLUX Arlon · Données de test enregistrées uniquement en local.</p>
       </div>
     </footer>
 

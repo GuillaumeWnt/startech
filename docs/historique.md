@@ -2,17 +2,16 @@
 
 ```mermaid
 flowchart LR
-    S0["Socle Ancien : Docs Moodle"] --> S1["Init Workspace : uv, Git, Antigravity"] --> S2["Session Courante : Docs code, Notebooks & Git LF"]
+    S0["Socle Ancien : Docs Moodle"] --> S1["Workspace & Guides"] --> S2["Session Courante : Projet Vélo Complet"]
 ```
 
 ## Socle Ancien *(compacté)*
-- Dépôt initial contenant les 12 fichiers bruts du cours Startech (HENALLUX Arlon — `TEM1002-NTEA_IA`, 2026–2027).
+- Initialisation Git, classement des 12 originaux dans `ressources/`, environnement `uv`, `.vscode/`, gouvernance `.agents/` et 3 schémas `.drawio.svg`.
 
 ## Évolution Récente *(synthétique)*
-- Initialisation Git (`main`), classement des 12 documents officiels dans `ressources/`, environnement Python `uv`, config `.vscode/`, gouvernance Antigravity locale (`.agents/`), feuille de route et 3 schémas `.drawio.svg`.
-- Création des espaces `projet/01..06/`, `code/` (finance, tests, web, 3D, animations) et `livrables/`.
+- Refonte pédagogique de `README.md`, `docs/README.md`, `projet/README.md`, `code/` (sous-README + 2 notebooks), correction warnings CRLF et contrats inter-projets.
 
 ## Session Courante *(détaillée)*
-- Réécriture pédagogique de `code/README.md` et de tous les sous-README (`web/`, `3d/`, `animations/`, nouveau `notebooks/README.md`).
-- Refonte détaillée de `code/notebooks/01-modele-financier-startech.ipynb` (tableaux, sensibilité, interprétations) et ajout de `code/notebooks/02-animations-et-visualisations.ipynb` (GIF + Plotly HTML).
-- Correction du serveur web local (`--bind 127.0.0.1`), suppression de l'avertissement Git CRLF sur `ressources/` (`ressources/** -text`) et guide `docs/guide-git-lf-et-inter-projets.md`.
+- Intégration des nouvelles ressources (poster BMC PDF, 3 visuels concept vélo, sondage 17 répondants) et enrichissement de `bmc-for-change-template.drawio.svg`.
+- Synthèse anonymisée du sondage V1 (`synthese-sondage-v1.md`), veille concurrentielle sourcée (`matrice-concurrence.md`) et étude tech/BOM (`etude-technologie-et-produit.md`).
+- Adaptation complète au dispositif vélo : YAML financier (BOM + B2B Vélocistes vs Direct B2C), `finance.py` (`v0.2.0`), tests `pytest`, 2 notebooks, animation, site web simulateur interactif et `brief-blender.md`.

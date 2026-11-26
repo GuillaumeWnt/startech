@@ -1,20 +1,36 @@
-# Ressources officielles du cours Startech (Lecture seule)
+# Ressources officielles et pièces de référence (`ressources/`)
 
-> **Règle d'intégrité :** Les 12 fichiers ci-dessous sont les documents de référence d'origine (HENALLUX — UE `TEM1002-NTEA_IA`, programme Startech / VentureLab, 2026–2027). **Ne jamais modifier ni supprimer ces originaux** ; les travaux d'équipe vivent dans [`projet/`](../projet/), [`code/`](../code/) et [`livrables/`](../livrables/).
+> **Règle d'intégrité :** Les documents officiels du cours (HENALLUX — UE `TEM1002-NTEA_IA`, 2026–2027) restent en **lecture seule**. Les travaux d'analyse, synthèses et livrables vivent dans [`projet/`](../projet/README.md), [`code/`](../code/README.md) et [`livrables/`](../livrables/README.md).
+>
+> **⚠️ Alerte RGPD :** Le fichier `Copie de Questionnaire sur un feu stop intelligent pour vélo(1-17).xlsx` contient des colonnes nominatives (`Nom2`, `Prénom`, `Adresse de messagerie`). **Ne jamais commiter ni pousser de données nominatives sur un dépôt public** : utiliser uniquement nos synthèses anonymisées dans `projet/03-terrain-et-clients/` (et anonymiser ou renommer ce `.xlsx` en `*.local.xlsx` avant tout `git push`).
 
-## Index complet des 12 documents
+---
 
-| Catégorie | Fichier | Rôle pédagogique | Séance / Échéance associée |
+## 1. Documents officiels du cours (12 fichiers initiaux + poster PDF)
+
+| Catégorie | Fichier | Rôle pédagogique | Séance / Échéance |
 | :--- | :--- | :--- | :--- |
-| **Cours** | [`Formation Startech - 1-2.pdf`](cours/Formation%20Startech%20-%201-2.pdf) | Introduction, plan d'actions 2026–2027 (10 séances), clichés, problème → produit (*Désirable / Faisable / Viable*), Raison d'Être, Positionnement, VPC complet et Personas | Séances 1 & 2 (24 sept. & 8 oct. 2026) |
-| **Cours** | [`Formation Startech - 3-4.pdf`](cours/Formation%20Startech%20-%203-4.pdf) | Retours sondages, *BMC for Change* (VentureLab), méthode **SPIN**, **Prétotypage** (52 cartes, maquettes IA) et différenciation | Séances 3 & 4 (5 nov. 2026) |
-| **Cours** | [`Formation Startech 5.pdf`](cours/Formation%20Startech%205.pdf) | Chaîne de valeur (Trappiste / Foreuse), **DMU**, Beachhead, 3 méthodes de pricing, **CAC**, **LTV > 3 × CAC**, **Double entonnoir**, *Revenue Streams* & *Cost Structure* | Séance 5 (3 déc. 2026) |
-| **Devoirs** | [`devoir1.txt`](devoirs/devoir1.txt) | 2 interviews face à face par membre sans révéler la solution, 3 bénéfices clés, hypothèses segmentation (Pains & Gains), BMC v1 (VPC + Segments) | Après Séance 1–2 |
-| **Devoirs** | [`devoir2.txt`](devoirs/devoir2.txt) | 2e vague d'interviews (2/membre), sondage marché via maquette IA / prétotypage, tableau comparatif concurrence, BMC v2, travail sur le prototype | Après Séance 3–4 |
-| **Devoirs** | [`devoir3.txt`](devoirs/devoir3.txt) | Détermination du prix (3 façons), double entonnoir, estimation revenus/coûts, budget prototype finale, **pitch 7 min**, BMC v3 (**conserver les versions précédentes**) | Après Séance 5–6 / Fin Q1 |
-| **Évaluation** | [`fiche-ue.pdf`](evaluation/fiche-ue.pdf) | Fiche UE `TEM1002-NTEA_IA` (3 ECTS, 45 h, non remédiable, absence = 0/25, pondérations 15 % / 10 % / 40 % / 35 %) | Année académique 2026–2027 |
-| **Évaluation** | [`Travail Ecrit consignes.pdf`](evaluation/Travail%20Ecrit%20consignes.pdf) | Structure imposée en 6 parties (idée, équipe + email, chapitres par case du BMC + nom/logo, approche technique, conclusion, annexes) | Remise **Février 2027** (Moodle) |
-| **Évaluation** | [`Evaluation Orale Projet Startech.pdf`](evaluation/Evaluation%20Orale%20Projet%20Startech.pdf) | Grille jury sur 20 : Clarté/structure Exposé, Utilité/fiabilité/qualité projet, Défense orale | Pitch intermédiaire & Défense finale |
-| **Idéation** | [`Comment trouver une idée.pdf`](ideation-et-outils/Comment%20trouver%20une%20idée.pdf) | Auto-diagnostic (intérêts, forces, compétences, réseau, expériences, marchés) pour partir d'un besoin non satisfait | Amont Séance 1 |
-| **Idéation** | [`Idée de Startup.md`](ideation-et-outils/Idée%20de%20Startup.md) | Synthèse Y Combinator (Jared Friedman) : 4 erreurs (SISP, Tar Pit…), 10 critères d'évaluation, 3 faux défauts, 7 recettes | Idéation & sélection projet |
-| **Outils** | [`business_model_canvas_poster_fr.png`](ideation-et-outils/business_model_canvas_poster_fr.png) | Poster officiel Strategyzer du Business Model Canvas (9 blocs) en français | Transversal BMC v1 → vN |
+| **Cours** | [`Formation Startech - 1-2.pdf`](cours/Formation%20Startech%20-%201-2.pdf) | Plan d'actions 2026–2027 (10 séances), clichés, problème → produit (*Désirable / Faisable / Viable*), Raison d'Être, Positionnement, VPC et Personas | Séances 1 & 2 |
+| **Cours** | [`Formation Startech - 3-4.pdf`](cours/Formation%20Startech%20-%203-4.pdf) | Retours sondages, *BMC for Change* (VentureLab), méthode **SPIN**, **Prétotypage** (52 cartes, maquettes IA) et différenciation | Séances 3 & 4 |
+| **Cours** | [`Formation Startech 5.pdf`](cours/Formation%20Startech%205.pdf) | Chaîne de valeur (Trappiste / Foreuse), **DMU**, Beachhead, 3 méthodes de pricing, **CAC**, **LTV > 3 × CAC**, **Double entonnoir** | Séance 5 |
+| **Devoirs** | [`devoir1.txt`](devoirs/devoir1.txt) | Vague 1 terrain (2/membre face à face sans solution), 3 bénéfices, segmentation, BMC v1 | Après S1–S2 |
+| **Devoirs** | [`devoir2.txt`](devoirs/devoir2.txt) | Vague 2 terrain (2/membre), sondage maquette IA / prétotypage, tableau concurrence, BMC v2, prototype | Après S3–S4 |
+| **Devoirs** | [`devoir3.txt`](devoirs/devoir3.txt) | Prix (3 façons), double entonnoir, revenus/coûts, budget prototype finale, **pitch 7 min**, BMC v3 (garder `v1`–`v2`) | Après S5–S6 |
+| **Évaluation** | [`fiche-ue.pdf`](evaluation/fiche-ue.pdf) | Fiche UE `TEM1002-NTEA_IA` (3 ECTS, 45 h, non remédiable, absence = 0/25, pondérations 15 % / 10 % / 40 % / 35 %) | 2026–2027 |
+| **Évaluation** | [`Travail Ecrit consignes.pdf`](evaluation/Travail%20Ecrit%20consignes.pdf) | Plan imposé en 6 parties (idée, équipe + email, chapitres par case BMC + nom/logo, technique, conclusion, annexes) | **Février 2027** |
+| **Évaluation** | [`Evaluation Orale Projet Startech.pdf`](evaluation/Evaluation%20Orale%20Projet%20Startech.pdf) | Grille jury /20 : Clarté/structure Exposé, Utilité/fiabilité/qualité projet, Défense orale | Pitchs Q1 & Q2 |
+| **Idéation** | [`Comment trouver une idée.pdf`](ideation-et-outils/Comment%20trouver%20une%20idée.pdf) | Auto-diagnostic (intérêts, forces, compétences, réseau, expériences, marchés) | Amont S1 |
+| **Idéation** | [`Idée de Startup.md`](ideation-et-outils/Idée%20de%20Startup.md) | Synthèse Y Combinator : 4 erreurs (*SISP*, *Tar Pit*…), 10 critères, 3 faux défauts, 7 recettes | Idéation |
+| **Outils** | [`Business-Model-Canvas-Poster-French.pdf`](ideation-et-outils/Business-Model-Canvas-Poster-French.pdf) | Version **PDF haute définition** du poster Strategyzer BMC classique (9 blocs, questions guides complètes) | Transversal |
+| **Outils** | [`business_model_canvas_poster_fr.png`](ideation-et-outils/business_model_canvas_poster_fr.png) | Version PNG du poster Strategyzer BMC classique (9 blocs) *(version VentureLab 9 + 4 blocs dans [`docs/schemas/bmc-for-change-template.drawio.svg`](../docs/schemas/bmc-for-change-template.drawio.svg))* | Transversal |
+
+---
+
+## 2. Visuels concepts & données terrain du projet vélo (ajoutés par l'équipe)
+
+| Fichier (chemin relatif depuis la racine) | Description | Réutilisation |
+| :--- | :--- | :--- |
+| [`928490133_1107046488836816_524695747840001484_n.jpg`](928490133_1107046488836816_524695747840001484_n.jpg) | **Concept A (rails de selle + sangles)** : feu stop + clignotants chevrons + témoin 4 LED + pochette chambre à air/batterie + adaptateur batterie dérailleur + module GPS interne + télécommande guidon 2 boutons | Brief Blender, étude tech, maquette web |
+| [`929939451_1127892043475870_666130925859017241_n.jpg`](929939451_1127892043475870_666130925859017241_n.jpg) | **Concept B (collier rigide sur tige de selle — piste privilégiée)** : collier à inserts multiples, support court rigide, témoin de charge, pochette zippée (chambre à air + batterie SRAM AXS), trappe supérieure batterie AXS clipsée, télécommande sans fil | Brief Blender (référence principale), étude tech |
+| [`931777778_1621071972633548_4967931427364776232_n.jpg`](931777778_1621071972633548_4967931427364776232_n.jpg) | **Concept C (mise en situation route/ville crépuscule)** : module vertical sur tige de selle + ailettes clignotants + petite sacoche triangulaire dessous | Brief Blender (ambiance), landing page, pitch |
+| [`Copie de Questionnaire sur un feu stop intelligent pour vélo(1-17).xlsx`](Copie%20de%20Questionnaire%20sur%20un%20feu%20stop%20intelligent%20pour%20vélo%281-17%29.xlsx) | **Sondage terrain Vague 1 (17 répondants valides)** — **⚠️ contient noms & emails (RGPD)** ; synthèse anonymisée dans [`projet/03-terrain-et-clients/synthese-sondage-v1.md`](../projet/03-terrain-et-clients/synthese-sondage-v1.md) | Analyse marché, VPC, BMC v1 |

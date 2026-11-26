@@ -8,4 +8,5 @@ Ce dossier accompagne la **Séance 1** (et la préparation de la Séance 2).
 3. Formuler la **Raison d'Être** et le **Positionnement triple impact** (Économique, Environnemental, Social) du projet retenu.
 
 ## Fichiers
-- [`grille-evaluation-idees.md`](grille-evaluation-idees.md) : tableau de notation et filtrage des pistes d'idées.
+- [`grille-evaluation-idees.md`](grille-evaluation-idees.md) : tableau de notation YC et filtrage du dispositif arrière vélo modulaire.
+- [`etude-technologie-et-produit.md`](etude-technologie-et-produit.md) : comparatif capteurs de freinage (IMU 6 axes vs Hall), énergie SRAM AXS, GPS, réglementation BE/UE et pistes d'amélioration.

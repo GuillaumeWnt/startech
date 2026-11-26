@@ -31,8 +31,8 @@ def generer_animation_double_entonnoir(sortie: Path) -> Path:
         ax.set_xlim(0, max_vol)
         ax.set_yticks(y_pos)
         ax.set_yticklabels(etapes, fontsize=9)
-        ax.set_xlabel("Nombre de prospects / clients")
-        ax.set_title("Double Entonnoir Startech : Acquérir (bleu) puis Fidéliser (vert)")
+        ax.set_xlabel("Volume annuel (vélocistes partenaires)")
+        ax.set_title("Double Entonnoir Dispositif Vélo : Acquérir (bleu) puis Fidéliser (vert)")
         ax.grid(axis="x", linestyle=":", alpha=0.5)
 
         actifs = min(frame + 1, len(etapes))

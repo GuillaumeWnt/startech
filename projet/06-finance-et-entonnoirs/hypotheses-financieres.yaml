@@ -1,65 +1,101 @@
 # ==============================================================================
-# HYPOTHÈSES FINANCIÈRES STARTECH — SOURCE DE VÉRITÉ UNIQUE
+# HYPOTHÈSES FINANCIÈRES STARTECH — DISPOSITIF ARRIÈRE VÉLO INTELLIGENT
 # ==============================================================================
-# IMPORTANT : Les valeurs ci-dessous forment un JEU D'EXEMPLE ILLUSTRATIF
-# (calibré pour tester les scripts et le notebook dès l'installation).
-# Remplacer ces valeurs par les chiffres réels de votre projet dès que
-# l'idée, le produit et le canal de distribution sont définis.
+# Source de vérité unique lue par :
+#   - code/src/startech_tools/finance.py
+#   - code/notebooks/01-modele-financier-startech.ipynb
+#   - code/notebooks/02-animations-et-visualisations.ipynb
+#   - code/animations/scripts/demo_double_entonnoir.py
+#
+# NOTE : Hypothèses v1 calibrées sur la veille marché cycle Belgique/Europe
+# (nov. 2026) pour la version Pack Pro (Feu stop IMU + Clignotants + Pochette
+# amovible + Module GPS antivol). À affiner après devis fournisseurs & GOTB V2.
 # ==============================================================================
 
 projet:
-  nom: "Modele Demonstrateur Startech (Exemple a remplacer)"
+  nom: "Dispositif Arriere Velo Intelligent (Pack Pro Modulaire - Hypothese v1)"
   devise: "EUR"
-  tva: 0.21
-  est_exemple_demonstration: true
+  tva: 0.21  # TVA standard Belgique
+  est_exemple_demonstration: false
+
+# Décomposition du coût variable unitaire (BOM petite/moyenne série 500-1000 u.)
+bom_unitaire_htva:
+  - poste: "PCB + MCU BLE (ESP32-C3/nRF52) + IMU 6 axes + driver LED"
+    cout: 6.50
+  - poste: "LED haute intensite (stop + clignotants) + optique etanche"
+    cout: 3.50
+  - poste: "Batterie Li-ion 2500 mAh + BMS + port USB-C etanche"
+    cout: 4.20
+  - poste: "Telecommande sans fil guidon (boitier + PCB + pile)"
+    cout: 3.00
+  - poste: "Module GNSS + LTE-M + antenne + eSIM (version Pro)"
+    cout: 11.50
+  - poste: "Boitier IP65 + collier rigide tige de selle + inserts"
+    cout: 5.80
+  - poste: "Pochette textile etanche amovible (chambre a air / outils)"
+    cout: 4.00
+  - poste: "Assemblage, tests QC & packaging"
+    cout: 4.50
 
 chaine_valeur:
-  # Exemple de produit vendu via un grossiste et un revendeur (type foreuse/equipement).
-  # En vente directe (B2B ou B2C sans intermediaire), laisser marges_intermediaires: []
-  prix_client_final_ttc: 121.00
+  # Canal B2B2C principal : vente directe aux vélocistes / magasins cycle en Belgique
+  # (sans grossiste intermédiaire afin de préserver la marge producteur).
+  prix_client_final_ttc: 139.00
   marges_intermediaires:
-    - nom: "Distributeur / Revendeur"
-      taux: 0.30
-      type: "margin"  # "margin" = marge sur prix de vente aval ; "markup" = taux de majoration
-    - nom: "Grossiste / Integrateur"
-      taux: 0.15
-      type: "margin"
+    - nom: "Velociste / Magasin cycle"
+      taux: 0.35
+      type: "margin"  # Marge brute détaillée sur prix de vente HTVA (standard cycle 30-40 %)
 
 pricing:
-  # Croisement des 3 methodes vues en Seance 5 :
-  # 1) Cout + marge, 2) Remonter la chaine (calcule auto), 3) Valeur percue
-  cout_variable_unitaire_htva: 24.00
-  taux_marge_sur_cout_cible: 1.40  # ex. 1.40 => prix = cout * (1 + 1.40) = 57.60 EUR
-  prix_valeur_percue_htva: 68.00
-  prix_producteur_retenu_htva: 59.50
+  # Croisement des 3 méthodes (Séance 5 Startech) sur le Pack Pro :
+  cout_variable_unitaire_htva: 43.00  # Somme exacte du BOM ci-dessus
+  taux_marge_sur_cout_cible: 0.75     # Coût + 75 % => plancher ~75.25 EUR HTVA
+  prix_valeur_percue_htva: 82.00      # Équivalent 3 produits séparés (~210 EUR TTC) ramené producteur
+  prix_producteur_retenu_htva: 75.00  # Prix facturé au vélociste (client direct)
 
 acquisition_et_ltv:
-  # Calcules sur votre CLIENT DIRECT (celui qui signe le bon de commande)
-  depenses_marketing_ventes_annuelles: 6000.0
-  clients_directs_acquis_par_an: 40
-  frequence_achat_annuelle: 1.5
+  # ATTENTION AU PIÈGE DE LA FOREUSE (Séance 5) :
+  # En B2B2C via vélocistes, notre CLIENT DIRECT est le vélociste (magasin vélo),
+  # pas le cycliste final ! Le CAC et la LTV ci-dessous portent donc sur 1 vélociste.
+  type_client_direct: "Velociste partenaire (B2B)"
+  depenses_marketing_ventes_annuelles: 9000.0  # Salons vélo, démarchage, kits démo, temps commercial
+  clients_directs_acquis_par_an: 15            # 15 nouveaux magasins partenaires / an
+  frequence_achat_annuelle: 18.0               # 18 boîtiers commandés par magasin / an (1,5 / mois)
+  duree_vie_client_annees: 3.0                 # Relation commerciale moyenne de 3 ans
+  revenu_recurrent_annuel_htva: 120.0          # Réassort accessoires (colliers 2e vélo, pochettes, adaptateurs AXS)
+
+# Scénario alternatif : Vente directe en ligne au cycliste (D2C e-commerce)
+# Permet de comparer les deux modèles économiques dans le notebook financier.
+scenario_direct_b2c:
+  type_client_direct: "Cycliste final (D2C e-commerce)"
+  prix_producteur_htva: 114.88                 # 139 EUR TTC / 1.21 (aucune marge revendeur)
+  cout_logistique_unitaire_htva: 6.50          # Emballage + livraison Colis BE/FR
+  depenses_marketing_ventes_annuelles: 10500.0 # Pub réseaux sociaux, créateurs vélo, SEO
+  clients_directs_acquis_par_an: 300           # CAC = 35 EUR / cycliste
+  frequence_achat_annuelle: 0.3333             # 1 achat sur 3 ans (~1 unité / client)
   duree_vie_client_annees: 3.0
-  revenu_recurrent_annuel_htva: 35.0  # SAV, consommables, maintenance, abonnement
+  revenu_recurrent_annuel_htva: 15.0           # Abonnement GPS (~30 EUR/an) avec ~50 % d'adoption après 1re année
 
 structure_couts:
-  couts_fixes_annuels: 28000.0
+  # Coûts fixes annuels phase démarrage / lancement Belgique (hors gros salaires dirigeants au départ)
+  couts_fixes_annuels: 24000.0  # Outillage amorti, certification CE/RED amortie, serveur/app, assurances, R&D
 
 double_entonnoir:
-  # Entonnoir 1 : Acquérir (depense le CAC)
+  # Entonnoir 1 : Acquérir des vélocistes partenaires (dépense le CAC B2B)
   acquerir:
-    - etape: "Prospects touches"
-      volume: 1000
-    - etape: "Interesses"
-      volume: 240
-    - etape: "Devis / Essais"
-      volume: 90
-    - etape: "Clients acquis"
-      volume: 40
-  # Entonnoir 2 : Fideliser (multiplie la LTV)
-  fideliser:
-    - etape: "Clients acquis"
-      volume: 40
-    - etape: "Rachetent / Recommandent"
+    - etape: "Velocistes identifies (BE/FR)"
+      volume: 180
+    - etape: "Rendez-vous / Demos produit"
+      volume: 55
+    - etape: "Tests boutique / Devis"
       volume: 28
-    - etape: "Services recurrents (SAV/Abo)"
-      volume: 22
+    - etape: "Velocistes clients acquis"
+      volume: 15
+  # Entonnoir 2 : Fideliser les velocistes (multiplie la LTV > 3 x CAC)
+  fideliser:
+    - etape: "Velocistes clients acquis"
+      volume: 15
+    - etape: "Reassorts reguliers (18 u./an)"
+      volume: 12
+    - etape: "Accessoires & packs Pro (AXS/GPS)"
+      volume: 9

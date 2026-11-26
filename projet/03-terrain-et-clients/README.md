@@ -11,5 +11,6 @@ Ce dossier regroupe les guides d'entretien, les personas et les synthèses anony
 - Dans [`interviews/`](interviews/), utiliser exclusivement des fiches anonymisées (`E01-secteur-date.md`).
 
 ## Fichiers
+- [`synthese-sondage-v1.md`](synthese-sondage-v1.md) : analyse **anonymisée** des 17 réponses réelles du questionnaire vélo V1.
 - [`guide-entretien-mom-test-spin.md`](guide-entretien-mom-test-spin.md) : trame d'entretien prête pour le terrain.
 - [`template-persona.md`](template-persona.md) : modèle de fiche Persona (1 à 3 personas).

@@ -1,4 +1,4 @@
-"""Calculs financiers Startech (Séance 5 : chaîne de valeur, pricing, CAC, LTV, point mort)."""
+"""Calculs financiers Startech (Séance 5 : BOM, chaîne de valeur, pricing, CAC, LTV, point mort)."""
 
 from __future__ import annotations
 
@@ -29,10 +29,7 @@ def charger_hypotheses(chemin: Path | str | None = None) -> dict[str, Any]:
     ``projet/06-finance-et-entonnoirs/hypotheses-financieres.yaml`` en remontant
     l'arborescence depuis le répertoire courant.
     """
-    if chemin is not None:
-        cible = Path(chemin)
-    else:
-        cible = _trouver_fichier_hypotheses()
+    cible = Path(chemin) if chemin is not None else _trouver_fichier_hypotheses()
 
     if not cible.exists():
         raise FileNotFoundError(f"Fichier d'hypothèses financières introuvable : {cible}")
@@ -59,6 +56,17 @@ def _trouver_fichier_hypotheses() -> Path:
         if test.exists():
             return test
     return Path.cwd() / relatif
+
+
+def calculer_cout_bom(postes: list[dict[str, Any]]) -> float:
+    """Additionne les postes unitaires HTVA de la nomenclature matérielle (BOM)."""
+    total = 0.0
+    for item in postes:
+        cout = float(item["cout"])
+        if cout < 0:
+            raise ValueError(f"Coût BOM négatif interdit pour : {item.get('poste', '?')}")
+        total += cout
+    return round(total, 2)
 
 
 def remonter_chaine_valeur(
@@ -117,6 +125,38 @@ def remonter_chaine_valeur(
         "prix_producteur_htva": round(prix_courant, 2),
         "etapes": etapes,
     }
+
+
+def comparer_canaux_distribution(
+    prix_client_final_ttc: float,
+    tva: float,
+    cout_variable_unitaire: float,
+    canaux: dict[str, list[dict[str, Any]]],
+) -> list[dict[str, Any]]:
+    """Compare plusieurs canaux de distribution (direct, vélociste, grossiste+magasin).
+
+    Retourne pour chaque canal le prix producteur HTVA, la marge brute unitaire et
+    le pourcentage du prix TTC effectivement conservé par le producteur.
+    """
+    resultats: list[dict[str, Any]] = []
+    for nom_canal, marges in canaux.items():
+        res = remonter_chaine_valeur(prix_client_final_ttc, tva, marges)
+        prix_prod = res["prix_producteur_htva"]
+        marge_unit = round(prix_prod - cout_variable_unitaire, 2)
+        part_ttc = (
+            round(100.0 * prix_prod / prix_client_final_ttc, 1)
+            if prix_client_final_ttc > 0
+            else 0.0
+        )
+        resultats.append(
+            {
+                "canal": nom_canal,
+                "prix_producteur_htva": prix_prod,
+                "marge_unitaire_htva": marge_unit,
+                "part_du_ttc_pct": part_ttc,
+            }
+        )
+    return resultats
 
 
 def prix_cout_plus_marge(cout_unitaire: float, taux_marge_sur_cout: float) -> float:

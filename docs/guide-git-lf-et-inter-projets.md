@@ -47,9 +47,9 @@ flowchart LR
     E -- "4. Integre dans code/3d/exports ou livrables/" --> S
 ```
 
-#### Déroulé concret en 3 étapes (simple et scalable à tous vos projets)
-1. **Dans `startech` :** l'agent Startech rédige un fichier `brief-<outil>.md` contenant tout le contexte utile (dimensions, contraintes, contenu, charte, **chemin exact de destination** des fichiers finaux).
-   - *Option A (dans les dossiers existants, zéro dossier en plus) :* `code/3d/brief-blender.md`, `livrables/rapport-ecrit/brief-latex.md`.
-   - *Option B (un seul dossier dédié si vous préférez tout centraliser) :* `echanges/vers-blender/brief.md`, `echanges/vers-latex/brief.md`.
+#### Déroulé concret en 3 étapes (convention retenue pour ce dépôt)
+1. **Dans `startech` :** l'agent Startech remplit le brief dédié déjà en place (sans ajouter de dossier supplémentaire à la racine) :
+   - pour la 3D : [`code/3d/brief-blender.md`](../code/3d/brief-blender.md)
+   - pour la mise en page PDF : [`livrables/rapport-ecrit/brief-latex.md`](../livrables/rapport-ecrit/brief-latex.md)
 2. **Dans le dépôt spécialisé (`latex/` ou `blender/`) :** vous donnez simplement à l'agent le chemin absolu du brief (ex. `Lis c:\Users\guill\dev\M1\startech\code\3d\brief-blender.md`). L'agent crée son projet **à sa place normale** (`latex/projets/startech-rapport/` ou `blender/projets/startech-produit/`), **sans créer de dossier spécial `startech/` à la racine**.
 3. **Retour vers `startech` :** une fois le rendu `.png`/`.glb` ou le `.pdf` validé, seul le livrable final est copié dans `code/3d/exports/` ou `livrables/rapport-ecrit/`. Les sources lourdes (`.blend`, `.tex`, `build/`) restent proprement dans leur dépôt spécialisé.

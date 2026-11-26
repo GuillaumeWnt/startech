@@ -19,7 +19,7 @@ Ce dossier sert à centraliser les **visuels 3D du produit retenu** :
 
 ### Option A — Utiliser un projet Blender dédié séparé (recommandé pour un gros modèle 3D)
 Si tu as déjà un dépôt/workspace Blender dédié avec ses propres outils/MCP :
-1. Prépare un brief clair des dimensions, fonctions et esthétique du produit dans Startech (voir [`docs/guide-git-lf-et-inter-projets.md`](../../docs/guide-git-lf-et-inter-projets.md)).
+1. Complète le contrat d'échange [`brief-blender.md`](brief-blender.md) dès que l'objet 3D est défini (voir [`docs/guide-git-lf-et-inter-projets.md`](../../docs/guide-git-lf-et-inter-projets.md)).
 2. Réalise la modélisation `.blend` dans ton projet Blender.
 3. Copie uniquement les **exports finaux** (`.png` et `.glb`) dans `code/3d/exports/`.
 

@@ -2,6 +2,7 @@
 
 from startech_tools.finance import (
     calculer_cac,
+    calculer_configuration_modulaire,
     calculer_cout_bom,
     calculer_ltv,
     calculer_point_mort,
@@ -16,6 +17,7 @@ from startech_tools.finance import (
 __all__ = [
     "__version__",
     "calculer_cac",
+    "calculer_configuration_modulaire",
     "calculer_cout_bom",
     "calculer_ltv",
     "calculer_point_mort",

@@ -33,7 +33,7 @@
 
 - **Désirable (pour qui ?) :** Vélotafeurs/VAE (sécurité trafic + antivol GPS + dépannage) et cyclistes route/gravel (feu stop peloton + rangement compact + option batterie AXS). Intérêt initial **7,47 / 10** sur N = 17.
 - **Faisable (avec quoi ?) :** Prototype démontrable en électronique embarquée (ESP32/nRF52 + IMU 6 axes + LED haute puissance + télécommande sans fil + boîtier imprimé 3D sur collier tige de selle). Détails dans [`etude-technologie-et-produit.md`](etude-technologie-et-produit.md).
-- **Viable (comment ?) :** Prix public cible **~129 € TTC** (pack complet / version Pro) + **abonnement GPS optionnel ~30 €/an** permettant de sécuriser `LTV > 3 × CAC`. Détails dans [`projet/06-finance-et-entonnoirs/hypotheses-financieres.yaml`](../06-finance-et-entonnoirs/hypotheses-financieres.yaml).
+- **Viable (comment ?) :** Tarification **modulaire progressive** (« **À partir de 49 € TTC** » pour la base feu stop IMU → modules à la carte : `+25 €` clignotants, `+20 €` pochette, `+15 €` dock AXS, `+45 €` GPS → **Pack Complet Pro groupé à 139 € TTC** vs 154 € à la carte, économie 15 €) + **abonnement GPS optionnel 29 €/an** (1re année incluse) permettant de sécuriser `LTV > 3 × CAC`. En canal vélociste, la marge détaillant (35 %) et le suivi par **clients mystères** (retour coach) évitent que le produit ne serve de simple « produit vitrine ». Source chiffrée unique : [`projet/06-finance-et-entonnoirs/hypotheses-financieres.yaml`](../06-finance-et-entonnoirs/hypotheses-financieres.yaml).
 
 ## 4. Raison d'Être & Positionnement Triple Impact (*BMC for Change*)
 

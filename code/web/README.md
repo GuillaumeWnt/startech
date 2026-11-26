@@ -1,57 +1,62 @@
-# Site Web & Prétotype (`code/web/`)
+# Site Web & Studio Prétotype 3D (`code/web/`)
 
-Ce dossier sert à créer une **page web de présentation ou de test marché (prétotype)** pour montrer votre idée à de vrais clients (notamment pour le **Devoir 2** : sonder le marché à partir d'une maquette).
-
----
-
-## 1. Ce qui est déjà prêt : `prototype-landing/`
-
-Le sous-dossier [`prototype-landing/`](prototype-landing/) contient un site web complet **sans aucune installation supplémentaire** :
-- `index.html` : la structure et les textes de la page (titre, problème, 3 bénéfices, zone visuel 3D, formulaire de sondage).
-- `styles.css` : la mise en page, les couleurs et les boutons.
-- `app.js` : le comportement du formulaire (enregistre les réponses localement dans le navigateur et permet de les exporter en fichier `.csv`).
+Ce dossier héberge la **landing page et le configurateur 3D temps réel** du projet Startech (**Signal R1 — Plateforme Arrière Modulaire pour Vélo**), conçu pour les tests marché face-à-face (**Devoir 2 / GOTB Vague 2**) sans aucune installation Node/build requise.
 
 ---
 
-## 2. Comment voir la page web dans ton navigateur ?
+## 1. Architecture de `prototype-landing/`
 
-### Méthode A — La plus simple dans VS Code (recommandée, sans terminal)
-1. Vérifie que l'extension **Live Preview** (`ms-vscode.live-server`) est installée.
-2. Fais un clic droit sur `code/web/prototype-landing/index.html` → **Show Preview**.
-3. La page s'affiche directement dans un onglet VS Code et se met à jour dès que tu sauvegardes.
+| Fichier | Rôle |
+| :--- | :--- |
+| [`prototype-landing/index.html`](prototype-landing/index.html) | Structure sémantique HTML5, `<script type="importmap">` Three.js ESM, configurateur modulaire, tableau comparatif, sondage Vague 2 et modale native `<dialog>` fiche technique. |
+| [`prototype-landing/styles.css`](prototype-landing/styles.css) | Design system studio sombre (`@layer`, tokens CSS 4 niveaux, `color-scheme`, container queries `@container`, sélecteurs `:has()`, validation `:user-invalid`, transitions top-layer `@starting-style`, scroll-driven animations avec fallbacks et support Forced Colors Mode). |
+| [`prototype-landing/config.js`](prototype-landing/config.js) | Catalogue modulaire unique côté front-end (aligné sur [`projet/06-finance-et-entonnoirs/hypotheses-financieres.yaml`](../../projet/06-finance-et-entonnoirs/hypotheses-financieres.yaml)) : Base **49 € TTC** + 4 modules à la carte + détection automatique de la remise **Pack Pro Complet (139 € TTC au lieu de 154 €)**. |
+| [`prototype-landing/scene3d.js`](prototype-landing/scene3d.js) | Moteur 3D temps réel Three.js (`OrbitControls`, environnement studio PMREM procédural, tige de selle carbone inclinée 73° + selle, montage/démontage animé de chaque module, vue intérieure transparente X-Ray de la pochette, vue éclatée CAO, bascule Studio Nuit / Clair) + **fallback vectoriel 2.5D synchronisé** en cas d'absence de WebGL ou d'accès hors-ligne. |
+| [`prototype-landing/app.js`](prototype-landing/app.js) | Orchestration du configurateur, compteurs en direct (prix TTC, poids g, autonomie h, économie vs achat séparé ~210 €), pré-remplissage automatique du sondage Vague 2, validation accessible ARIA, stockage local (`localStorage`) et export `.local.csv` conforme RGPD. |
 
-### Méthode B — Avec le terminal Python (`http.server`)
-Lance cette commande depuis la racine du projet :
+---
+
+## 2. Comment lancer le site localement ?
+
+### Méthode A — Avec le terminal Python (`uv`, recommandée)
+
+Depuis la racine du dépôt (`c:\Users\guill\dev\M1\startech`) :
 
 ```powershell
 uv run python -m http.server 8000 --bind 127.0.0.1 --directory code/web/prototype-landing
 ```
 
-**Comportement normal à connaître :**
-- Le terminal affiche `Serving HTTP on 127.0.0.1 port 8000 (http://127.0.0.1:8000/) ...` **et reste bloqué en attente**.
-- **Ce n'est pas un bug et le programme n'a pas échoué !** Un serveur web reste volontairement actif en permanence pour répondre au navigateur.
-- Pour voir le site : fais **`Ctrl + Clic`** sur `http://127.0.0.1:8000/` (ou tape cette adresse dans Chrome/Edge/Firefox).
-- Quand tu as fini de tester : clique dans le terminal et appuie sur **`Ctrl + C`** pour arrêter le serveur et récupérer la main.
+- Ouvre ensuite **`http://127.0.0.1:8000/`** dans Chrome, Edge ou Firefox.
+- Le terminal reste volontairement actif tant que le serveur tourne ; appuie sur **`Ctrl + C`** pour l'arrêter.
+
+### Méthode B — Dans VS Code avec Live Preview
+
+1. Assure-toi que l'extension **Live Preview** (`ms-vscode.live-server`) est installée.
+2. Fais un clic droit sur `code/web/prototype-landing/index.html` → **Show Preview**.
+
+> **Note importante :** ne pas ouvrir `index.html` en double-cliquant directement en `file://`, car les modules JavaScript ES (`<script type="module">`) exigent un serveur HTTP local (`http://127.0.0.1:...` ou Live Preview).
 
 ---
 
-## 3. Intégrer un visuel ou un modèle 3D
+## 3. Fonctionnalités du configurateur 3D temps réel
 
-- **Image simple (PNG/JPG) :** place le rendu dans `code/web/prototype-landing/assets/` puis ajoute `<img src="assets/mon-produit.png" alt="Mon produit">` dans `index.html`.
-- **Modèle 3D interactif (`.glb`) :** place le fichier `.glb` exporté depuis Blender dans `assets/` et utilise la balise `<model-viewer>` ou Three.js pour permettre à l'utilisateur de faire tourner le produit à la souris.
+- **Prix d'appel clair (« À partir de 49 € TTC ») :** démarre sur la **Base Signal R1** (75 g, 24 h : feu stop IMU 6 axes + collier alu CNC + témoin 4 LED + USB-C).
+- **Assemblage animé à la carte :**
+  - **+ Clignotants & télécommande (+25 € / +35 g)** : ailettes chevrons ambre G/D + télécommande guidon sans fil.
+  - **+ Pochette étanche clippable (+20 € / +70 g)** : sacoche Cordura 0,5 L sous le boîtier avec **Vue intérieure transparente** révélant chambre à air enroulée, démonte-pneus et cartouche CO2.
+  - **+ Adaptateur batterie SRAM AXS (+15 € / +20 g)** : dock supérieur verrouillé + cartouche AXS secours mutuel (+6 h).
+  - **+ Module GPS antivol (+45 € / +25 g)** : module GNSS/LTE-M + alarme 85 dB + halo radar cyan (1re année incluse puis 29 €/an).
+- **Remise Pack Pro automatique :** lorsque les 4 modules sont cochés, le prix passe automatiquement de **154 €** (barré) à **139 € TTC** (-15 € bundle, soit -71 € vs ~210 € d'achat séparé).
+- **Commandes de démonstration en direct :** rotation 360° souris/tactile, **Freiner (STOP)**, **Clignotant G / D**, **Vue intérieure pochette**, **Vue éclatée CAO**, **Studio Nuit / Clair**, **Réinitialiser vue** et **Pause animations**.
 
 ---
 
-## 4. Et si plus tard le site devient une vraie application complexe ? (Optionnel)
+## 4. Remplacer le modèle 3D procédural par un export Blender `.glb` (Évolution future)
 
-Pour une simple page vitrine ou un sondage prétotype, **tu n'as pas besoin de cette section**.
+Lorsque le modèle définitif sera exporté dans `code/3d/exports/velo-stop-modele.glb` (avec sous-objets nommés par module selon `code/3d/brief-blender.md`), il pourra être chargé directement dans `scene3d.js` via `GLTFLoader` (`three/addons/loaders/GLTFLoader.js`) en réutilisant la même interface `updateState(appState)`.
 
-Si plus tard l'équipe décide de développer une véritable application web interactive (plusieurs écrans, tableaux de bord en temps réel, composants React/Vue/TypeScript…), il existe un outil appelé **Vite** (fourni via Node.js / `npm`).
+---
 
-Voici ce que font ces deux commandes (à n'utiliser **que** si vous voulez passer à un framework JS moderne) :
-```powershell
-cd code/web                 # 1. Se placer dans le dossier code/web
-npm create vite@latest app  # 2. Demander à npm de générer un nouveau projet web moderne dans code/web/app/
-```
-- `npm` est le gestionnaire de paquets JavaScript (l'équivalent de `uv` pour Python).
-- `create vite@latest app` lance un assistant interactif qui crée un sous-dossier `app/` prêt à coder avec rechargement instantané, sans rien casser dans `prototype-landing/`.
+## 5. Publication en ligne (Non activée à ce stade)
+
+Aucun déploiement en ligne (Spacefast ou autre hébergeur) n'est effectué pour le moment : le site reste 100 % local pour les revues équipe et les entretiens terrain.

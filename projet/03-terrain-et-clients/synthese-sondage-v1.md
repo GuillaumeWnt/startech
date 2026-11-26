@@ -1,6 +1,6 @@
 # Synthèse Anonymisée — Questionnaire Terrain V1 (N = 17 répondants)
 
-> **Source brute :** [`ressources/Copie de Questionnaire sur un feu stop intelligent pour vélo(1-17).xlsx`](../../ressources/Copie%20de%20Questionnaire%20sur%20un%20feu%20stop%20intelligent%20pour%20vélo%281-17%29.xlsx) *(les 17 répondants valides, collectés du 14 au 16 novembre 2026 ; aucune donnée nominative n'est reproduite ici — conformité RGPD)*.
+> **Source brute (anonymisée RGPD) :** [`ressources/Copie de Questionnaire sur un feu stop intelligent pour vélo(1-17).xlsx`](../../ressources/Copie%20de%20Questionnaire%20sur%20un%20feu%20stop%20intelligent%20pour%20vélo%281-17%29.xlsx) *(17 répondants valides, collectés du 14 au 16 novembre 2026 ; **fichier source définitivement anonymisé** — colonnes `Adresse de messagerie`, `Nom`, `Nom2`, `Prénom` et leurs colonnes `Points`/`Feedback` supprimées, zéro nom/prénom/`@` résiduel, formules de moyenne préservées)*.
 
 ---
 
@@ -42,4 +42,4 @@
 ## 4. Prochaines Questions Indispensables (Vague 2 — Prétotypage)
 Ce questionnaire V1 n'a pas encore mesuré **le consentement à payer (prix)** ni testé le **poids/encombrement accepté**. La Vague 2 devra :
 - interroger au moins **8 à 10 vélotafeurs / utilisateurs de VAE** en face à face ;
-- présenter les concepts visuels (`ressources/929939451_...jpg`, `ressources/931777778_...jpg`) et la maquette web (`code/web/prototype-landing/`) pour tester des paliers de prix réels (**79 €**, **119 €**, **149 €** + option abonnement GPS).
+- présenter les concepts visuels ([`../../ressources/929939451_1127892043475870_666130925859017241_n.jpg`](../../ressources/929939451_1127892043475870_666130925859017241_n.jpg), [`../../ressources/931777778_1621071972633548_4967931427364776232_n.jpg`](../../ressources/931777778_1621071972633548_4967931427364776232_n.jpg)) et le configurateur modulaire (`code/web/prototype-landing/index.html`) pour tester la tarification progressive réelle (**Base 49 €**, **+Clignotants 74 €**, **Pack Urbain 94 €**, **Pack Complet Pro 139 €** vs 154 € à la carte + abonnement GPS **29 €/an** après 1re année incluse).

@@ -14,7 +14,7 @@ Aucun acteur majeur ne combine aujourd'hui **à la fois** feu stop intelligent, 
 
 | Produit / Marque | Catégorie | Feu stop auto | Clignotants (téléc.) | Rangement / Batterie secours | Traceur GPS / Antivol | Prix public TTC constaté | Abonnement | Forces / Limites principales |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Notre Concept (Core / Pro modulaire)** | **Tout-en-un modulaire tige de selle** | ✅ | ✅ *(sans fil)* | ✅ *(pochette clippable + option AXS)* | ✅ *(version Pro / option)* | **89 € (Core) / 139 € (Pro)** *(hypothèse)* | **0 € (Core) / ~30 €/an (GPS Pro)** | **Force :** 1 seul support rigide propre sous selle, 1 charge USB-C, modulable. **Défi :** poids, autonomie, simplicité, certification CE. |
+| **Notre Concept (Plateforme modulaire 49 €+)** | **Tout-en-un modulaire tige de selle** | ✅ *(inclus dès 49 €)* | ✅ *(module +25 €, téléc. sans fil)* | ✅ *(pochette +20 €, dock AXS +15 €)* | ✅ *(module GPS +45 €)* | **À partir de 49 €** *(74 € +Cligno · 94 € +Pochette · **139 € Pack Pro complet** vs 154 € à la carte)* | **0 € (sans GPS) / 29 €/an** *(1re année incluse)* | **Force :** prix d'appel accessible (49 €), 1 seul support rigide sous selle, 1 charge USB-C, évolution à la carte. **Défi :** poids complet (225 g), autonomie, simplicité, risque « produit vitrine » en boutique. |
 | **Cosmo Ride** *(Cosmo Connected)* | Feu connecté urbain | ✅ | ✅ | ❌ | ⚠️ *(alerte chute via smartphone, pas GPS antivol autonome)* | **60 – 70 €** | 0 € *(options app)* | Pionnier urbain, détection de chute appréciée ; pas de rangement ni d'antivol GPS autonome. |
 | **Sigma Blaze** *(Flash / Link)* | Feu stop simple | ✅ | ❌ | ❌ | ❌ | **30 – 45 €** | 0 € | Homologué **StVZO**, léger (25 g), très fiable et abordable ; aucune autre fonction. |
 | **Magicshine Seemee 200 / 300** | Feu arrière ultra-puissant | ✅ | ❌ | ❌ | ❌ | **45 – 75 €** | 0 € | Très lumineux (200–300 lm), projection lumineuse au sol (*Optitracing*) ; pas de clignotants ni GPS/rangement. |
@@ -53,12 +53,22 @@ Le sondage V1 (`projet/03-terrain-et-clients/synthese-sondage-v1.md`) montre deu
 
 D'après la veille sectorielle cycle Belgique/Europe, les détaillants physiques prennent classiquement **30 % à 40 % de marge brute** sur les accessoires vélo (hors TVA 21 %).
 
-- **Exemple en canal B2B2C (Vélociste sans grossiste) :**
-  - Prix public affiché TTC : **129,00 €** → HTVA (TVA 21 % BE) = **106,61 €**
-  - Marge vélociste (35 % sur PV HTVA) : **-37,31 €** → **Notre prix producteur HTVA = 69,30 €**
-- **Exemple en canal B2B2C (Grossiste 15 % + Détaillant 35 %) :**
-  - **Notre prix producteur HTVA ≈ 58,90 €** *(soit moins de la moitié du prix public TTC !)*
-- **Exemple en canal Direct (D2C e-commerce) :**
-  - Prix public TTC **129,00 €** → **Notre revenu net HTVA = 106,61 €** *(mais CAC marketing plus élevé et gestion logistique unitaire à supporter).*
+- **Palier d'entrée — Socle Base (`49,00 € TTC`, BOM `18,00 € HTVA`) :**
+  - **Direct D2C :** HTVA = **40,50 €** → marge brute producteur = **22,50 €** *(avant logistique)*.
+  - **Canal Vélociste (marge 35 % sur PV HTVA) :** marge vélociste = **14,17 €** → **prix producteur HTVA = 26,32 €** → marge producteur = **8,32 €**.
+- **Palier phare — Pack Complet Pro groupé (`139,00 € TTC`, BOM `43,00 € HTVA`, vs `154,00 €` à la carte) :**
+  - **Canal B2B2C (Vélociste sans grossiste, marge 35 %) :** HTVA = **114,88 €** · Marge vélociste = **40,21 €** → **prix producteur HTVA = 74,67 €** (marge brute unitaire = **31,67 €**).
+  - **Canal B2B2C (Grossiste 15 % + Détaillant 35 %) :** **prix producteur HTVA ≈ 63,47 €** *(moins de la moitié du prix public TTC !)*.
+  - **Canal Direct (D2C e-commerce) :** revenu net HTVA = **114,88 €** → marge brute = **71,88 €** *(mais CAC marketing et logistique unitaire à supporter)*.
 
-Ces scénarios sont chiffrés et comparés automatiquement dans [`projet/06-finance-et-entonnoirs/hypotheses-financieres.yaml`](../06-finance-et-entonnoirs/hypotheses-financieres.yaml) et [`code/notebooks/01-modele-financier-startech.ipynb`](../../code/notebooks/01-modele-financier-startech.ipynb).
+Ces scénarios et l'ensemble des paliers modulaires (`49 €`, `74 €`, `94 €`, `139 €`) sont chiffrés et comparés automatiquement dans [`projet/06-finance-et-entonnoirs/hypotheses-financieres.yaml`](../06-finance-et-entonnoirs/hypotheses-financieres.yaml) et [`code/notebooks/01-modele-financier-startech.ipynb`](../../code/notebooks/01-modele-financier-startech.ipynb).
+
+---
+
+## 4. Risque Distribution B2B2C : le Piège du « Produit Vitrine » & Parade « Clients Mystères »
+
+> **Avertissement du coach Startech :** même avec un concept très différenciant sur papier, un magasin vélo peut référencer notre produit uniquement comme **« produit d'appel / vitrine »** pour attirer des curieux, puis **rediriger systématiquement l'acheteur vers une marque concurrente** (Garmin, Sigma, Cosmo, Knog) plus rentable ou plus familière pour le vendeur.
+
+- **Pourquoi la modularité (`À partir de 49 €`) aide à contrer ce risque :** un prix d'entrée accessible à **49 € TTC** limite la friction de premier achat en boutique tout en laissant au vélociste **35 % de marge brute** (soit **40,21 € HTVA** par Pack Pro vendu) et un **potentiel de ventes additionnelles** (modules `+Clignotants`, `+Pochette`, `+AXS`, `+GPS` lors de visites ultérieures).
+- **Vérification terrain obligatoire (« Clients Mystères ») :** envoyer des **copains complices** en boutique et par téléphone pour tester anonymement ce que les vendeurs conseillent réellement face aux concurrents. Voir le protocole complet, les scripts et les seuils de décision dans [`guide-entretien-mom-test-spin.md`](../03-terrain-et-clients/guide-entretien-mom-test-spin.md).
+- **Plan B stratégique si redirection > 30 % :** prioriser la **vente directe D2C** (via le configurateur 3D en ligne) et les **partenariats flottes / leasing vélo entreprise (B2B)** où l'intermédiaire vendeur ne détourne pas le choix final.

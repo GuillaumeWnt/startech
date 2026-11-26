@@ -7,9 +7,10 @@
 #   - code/notebooks/02-animations-et-visualisations.ipynb
 #   - code/animations/scripts/demo_double_entonnoir.py
 #
-# NOTE : Hypothèses v1 calibrées sur la veille marché cycle Belgique/Europe
-# (nov. 2026) pour la version Pack Pro (Feu stop IMU + Clignotants + Pochette
-# amovible + Module GPS antivol). À affiner après devis fournisseurs & GOTB V2.
+# NOTE : Hypothèses v1.1 calibrées sur la veille marché cycle Belgique/Europe
+# (nov. 2026) : tarification modulaire progressive (« À partir de 49 € TTC »
+# pour le socle Base feu stop IMU + modules à la carte jusqu'au Pack Complet
+# Pro 139 € TTC en bundle vs 154 € à la carte). À affiner après devis & GOTB V2.
 # ==============================================================================
 
 projet:
@@ -99,3 +100,77 @@ double_entonnoir:
       volume: 12
     - etape: "Accessoires & packs Pro (AXS/GPS)"
       volume: 9
+
+# ==============================================================================
+# CATALOGUE MODULAIRE PROGRESSIF (« À partir de 49 € TTC » + modules à la carte)
+# ==============================================================================
+# Somme des BOM de tous les modules = 18.00 + 6.50 + 4.50 + 2.50 + 11.50 = 43.00 EUR HTVA
+# (aligné au centime près sur bom_unitaire_htva / pricing.cout_variable_unitaire_htva).
+# Pack complet à la carte = 154.00 EUR TTC ; Pack Complet Pro groupé = 139.00 EUR TTC (-15 EUR).
+catalogue_modulaire:
+  prix_depart_ttc: 49.00
+  prix_pack_complet_carte_ttc: 154.00
+  prix_pack_complet_bundle_ttc: 139.00
+  remise_pack_complet_ttc: 15.00
+  marge_velociste_defaut: 0.35
+  modules:
+    - id: "base"
+      nom: "Socle Base — Feu stop intelligent IMU"
+      obligatoire: true
+      prix_ttc: 49.00
+      bom_htva: 18.00
+      poids_g: 75
+      autonomie_h: 24
+      impact_autonomie_h: 0
+      abonnement_annuel_ttc: 0.00
+      description: "Feu stop intelligent IMU 6 axes + Collier rigide aluminium tige de selle + Témoin 4 LED + Port USB-C étanche IP65"
+    - id: "clignotants"
+      nom: "Module Clignotants & Télécommande guidon"
+      obligatoire: false
+      prix_ttc: 25.00
+      bom_htva: 6.50
+      poids_g: 35
+      impact_autonomie_h: -2
+      abonnement_annuel_ttc: 0.00
+      description: "Module clignotants directionnels chevrons ambre gauche/droite + télécommande sans fil guidon (BLE / RF 2,4 GHz)"
+    - id: "pochette"
+      nom: "Pochette Étanche Clippable"
+      obligatoire: false
+      prix_ttc: 20.00
+      bom_htva: 4.50
+      poids_g: 70
+      impact_autonomie_h: 0
+      abonnement_annuel_ttc: 0.00
+      description: "Pochette semi-rigide Cordura étanche clippable sous le boîtier (chambre à air, démonte-pneus, kit dépannage)"
+    - id: "adaptateur_axs"
+      nom: "Adaptateur Batterie SRAM AXS"
+      obligatoire: false
+      prix_ttc: 15.00
+      bom_htva: 2.50
+      poids_g: 20
+      impact_autonomie_h: 6
+      abonnement_annuel_ttc: 0.00
+      description: "Dock/adaptateur batterie de réserve dérailleur SRAM AXS (rangement, recharge et secours mutuel DC-DC)"
+    - id: "gps"
+      nom: "Module GPS Antivol GNSS + Alarme 85 dB"
+      obligatoire: false
+      prix_ttc: 45.00
+      bom_htva: 11.50
+      poids_g: 25
+      impact_autonomie_h: -4
+      abonnement_annuel_ttc: 29.00
+      premiere_annee_incluse: true
+      description: "Module traceur GPS antivol GNSS + LTE-M + eSIM + alarme sonore 85 dB (1re année incluse puis 29 EUR/an)"
+  paliers_reference:
+    - nom: "Base (Feu stop seul)"
+      modules: ["base"]
+      prix_ttc: 49.00
+    - nom: "Core + Clignotants"
+      modules: ["base", "clignotants"]
+      prix_ttc: 74.00
+    - nom: "Pack Urbain (Base + Clignotants + Pochette)"
+      modules: ["base", "clignotants", "pochette"]
+      prix_ttc: 94.00
+    - nom: "Pack Complet Pro (Bundle 5 modules)"
+      modules: ["base", "clignotants", "pochette", "adaptateur_axs", "gps"]
+      prix_ttc: 139.00

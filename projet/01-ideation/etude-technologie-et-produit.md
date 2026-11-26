@@ -50,7 +50,7 @@ flowchart LR
 | **C. Capteur magnétique (effet Hall / Reed) sur levier de frein** | Un micro-aimant sur le levier déclenche un capteur dès le début de course | **Zéro faux positif**, réactivité instantanée avant même la décélération | Montage pénible (collage/collier sur chaque levier), incompatible avec certains cocottes route/hydrauliques, nécessite 2 liaisons sans fil ou câbles vers l'arrière | Trop de friction utilisateur (contredit le verbatim terrain *« très simple d'utilisation »*) |
 | **D. Hybride (IMU 6 axes + capteur levier optionnel)** | IMU par défaut + capteur levier en accessoire | Cumule zéro faux positif et facilité | Surcoût BOM + complexité UX | Inutile si le filtrage IMU 6 axes est bien calibré |
 
-> **Point fort mécanique (Concept B vs Concept A) :** monter le boîtier sur un **collier rigide à inserts sur la tige de selle** (`ressources/929939451_...jpg`) élimine les oscillations parasites d'une sacoche souple suspendue par sangles (`ressources/928490133_...jpg`), ce qui améliore directement le rapport signal/bruit de l'IMU !
+> **Point fort mécanique (Concept B vs Concept A) :** monter le boîtier sur un **collier rigide à inserts sur la tige de selle** ([`../../ressources/929939451_1127892043475870_666130925859017241_n.jpg`](../../ressources/929939451_1127892043475870_666130925859017241_n.jpg)) élimine les oscillations parasites d'une sacoche souple suspendue par sangles ([`../../ressources/928490133_1107046488836816_524695747840001484_n.jpg`](../../ressources/928490133_1107046488836816_524695747840001484_n.jpg)), ce qui améliore directement le rapport signal/bruit de l'IMU !
 
 ---
 
@@ -61,7 +61,7 @@ flowchart LR
 - **Ergonomie sécurité :**
   - **2 boutons tactiles utilisables avec des gants d'hiver** + retour discret au guidon (micro-LED témoin ou bip sur le boîtier) pour savoir que le clignotant est actif.
   - **Extinction automatique** après 10–15 s **ou** dès que le gyroscope détecte la fin du virage (comme sur une voiture !).
-  - **Écartement visuel :** pour que les clignotants soient lisibles à 30–50 m derrière le vélo, prévoir des **chevrons ambre bien écartés** (ou ailettes latérales comme sur `ressources/931777778_...jpg`) + animation défilante vers gauche/droite.
+  - **Écartement visuel :** pour que les clignotants soient lisibles à 30–50 m derrière le vélo, prévoir des **chevrons ambre bien écartés** (ou ailettes latérales comme sur [`../../ressources/931777778_1621071972633548_4967931427364776232_n.jpg`](../../ressources/931777778_1621071972633548_4967931427364776232_n.jpg)) + animation défilante vers gauche/droite.
 
 ### B. Énergie, Batterie de Secours & Compatibilité Dérailleur SRAM AXS
 - **Calcul de dimensionnement critique (attention piège !) :**
@@ -76,8 +76,8 @@ flowchart LR
 | Option Tracking | Portée | Autonomie | Coût BOM estimé | Abonnement client | Impact BMC / LTV |
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | **1. Réseau communautaire** *(Apple Find My / Google Find My Device)* | Villes / zones peuplées (via smartphones passants) | Mois (BLE ultra-low power) | ~3–5 € *(déjà dans le MCU BLE + certification)* | **0 €/an** | Très rassurant sans abonnement, mais pas de suivi temps réel en zone rurale et pas de revenu récurrent |
-| **2. GNSS + Cellulaire basse conso** *(LTE-M / NB-IoT + eSIM)* | Couverture nationale/européenne temps réel | 2 à 6 semaines en veille (selon fréquence pings) | ~12–18 € (module GNSS/LTE-M + antenne + eSIM) | **~29 à 39 €/an** *(1re année offerte ?)* | ⭐ **Crée un flux de revenus récurrents** qui booste la **LTV > 3 × CAC** ! |
-| **3. Bi-mode (BLE Find My + LTE-M sur version Pro)** | Meilleur des deux mondes | Optimisée (GPS allumé uniquement si alerte mouvement) | Modulaire selon gamme | 0 € (Core) / 30 €/an (Pro) | ⭐ **Positionnement gamme Core + Pro très malin** |
+| **2. GNSS + Cellulaire basse conso** *(LTE-M / NB-IoT + eSIM)* | Couverture nationale/européenne temps réel | 2 à 6 semaines en veille (selon fréquence pings) | ~11,50 € (module GNSS/LTE-M + antenne + eSIM + buzzer) | **29 €/an** *(1re année incluse)* | ⭐ **Crée un flux de revenus récurrents** qui booste la **LTV > 3 × CAC** ! |
+| **3. Bi-mode (BLE Find My + LTE-M sur option GPS)** | Meilleur des deux mondes | Optimisée (GPS allumé uniquement si alerte mouvement) | Modulaire (+11,50 € BOM) | 0 € (sans GPS) / **29 €/an** *(1re année incluse)* | ⭐ **Option à la carte (+45 € TTC) ou Pack Pro groupé** |
 
 ### D. Fixation Mécanique, Antivol du Boîtier & Réglementation
 - **Collier tige de selle rigide à inserts élastomères :** compatible diamètres standards **27,2 / 30,9 / 31,6 mm** + option adaptateur profil **D-shape / aéro** (très répandu sur les vélos route modernes !).
@@ -95,10 +95,24 @@ flowchart LR
 ### Attention au piège du produit trop complexe
 Vouloir tout imposer dans un seul bloc non modulaire crée 3 risques majeurs : **poids excessif** (> 300 g sous la selle), **prix trop élevé** pour un cycliste qui ne veut qu'un feu stop, et **délai/coût de prototypage** trop lourd pour la finale Startech.
 
-### Solution recommandée : une Plateforme Modulaire en 3 Briques
-1. **Socle Core (~89 € TTC) :** Feu stop auto (IMU 6 axes) + Clignotants sans fil + Télécommande guidon + Témoin 4 LED + Batterie USB-C 2500 mAh + Collier rigide tige de selle. → *Répond immédiatement au Top 3 du sondage (71 %, 59 %, 59 %).*
-2. **Module Rangement Clippable (+25 € ou inclus en pack) :** Sacoche semi-rigide étanche clippée sous le boîtier (chambre à air, démonte-pneus, cartouche CO2, option adaptateur batterie SRAM AXS). → *Évite qu'une sacoche externe masque le feu !*
-3. **Version Pro Antivol (+50 € matériel + ~30 €/an abonnement après 1re année) :** Module GNSS + LTE-M + alarme sonore 85 dB + alerte smartphone en cas de mouvement ou de **chute** (fonction sécurité gratuite à coût nul puisqu'on a déjà l'IMU 6 axes !).
+### Solution recommandée : Plateforme Modulaire Progressive (« À partir de 49 € TTC »)
+
+Pour lever la barrière prix et permettre à chaque cycliste (route léger ou vélotafeur équipé) de composer son boîtier sur mesure — puis d'ajouter des modules plus tard (levier d'**upsell / fidélisation** du double entonnoir) —, la plateforme repose sur un **socle Base universel à 49 € TTC** doté d'interfaces mécaniques/électriques étanches (glissières/clips IP65 + bus d'alimentation/communication protégé) accueillant **4 modules à la carte**.
+
+Source financière unique : [`projet/06-finance-et-entonnoirs/hypotheses-financieres.yaml`](../06-finance-et-entonnoirs/hypotheses-financieres.yaml) (`catalogue_modulaire`).
+
+| ID module | Composants clés | Prix TTC | BOM HTVA | Poids | Autonomie / Abonnement |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **`base`** *(inclus, obligatoire)* | Feu stop intelligent IMU 6 axes + Collier rigide tige de selle + Témoin 4 LED + Port USB-C IP65 | **49,00 €** | 18,00 € | 75 g | **~24 h** · 0 €/an |
+| **`clignotants`** *(option)* | Module ailettes/chevrons directionnels ambre G/D + télécommande sans fil guidon | **+25,00 €** | +6,50 € | +35 g | -2 h · 0 €/an |
+| **`pochette`** *(option)* | Pochette semi-rigide étanche clippable (chambre à air, démonte-pneus, kit dépannage) | **+20,00 €** | +4,50 € | +70 g | 0 h · 0 €/an |
+| **`adaptateur_axs`** *(option)* | Dock/adaptateur batterie de réserve dérailleur SRAM AXS (rangement + secours mutuel DC-DC) | **+15,00 €** | +2,50 € | +20 g | +6 h (secours) · 0 €/an |
+| **`gps`** *(option)* | Module traceur GPS antivol GNSS + LTE-M + eSIM + alarme sonore 85 dB (+ détection chute IMU) | **+45,00 €** | +11,50 € | +25 g | -4 h · **1re année incluse puis 29 €/an** |
+| **Pack Complet à la carte** | Les 5 modules achetés séparément | **154,00 €** | **43,00 €** | **225 g** | ~24 h (avec secours AXS) |
+| **⭐ Pack Complet Pro (Bundle)** | Les 5 modules groupés (**-15 € d'avantage bundle**) | **139,00 €** | **43,00 €** | **225 g** | 1re année GPS incluse puis 29 €/an |
+
+- **Paliers de gamme clés :** Base seule (**49 €**, 75 g) → Core + Clignotants (**74 €**, 110 g) → Pack Urbain + Pochette (**94 €**, 180 g) → Pack Complet Pro (**139 €** groupé vs 154 € à la carte, 225 g).
+- **Intérêt prototypage & 3D :** chaque module correspond à un bloc matériel **et** à un sous-objet/mesh indépendant dans le modèle `.glb` ([`code/3d/brief-blender.md`](../../code/3d/brief-blender.md)) pour alimenter directement le configurateur 3D interactif (`code/web/prototype-landing/index.html`).
 
 ### Idées Bonus à Évaluer (Vague 2 / Roadmap V2)
 - **Projection lumineuse au sol** lors du freinage (*zone de sécurité rouge* ou pictogramme, inspiré d'un verbatim du sondage V1 et de *Magicshine Optitracing*).

@@ -264,3 +264,149 @@ def calculer_point_mort(
         "unites_seuil": unites_seuil,
         "ca_seuil_htva": ca_seuil,
     }
+
+
+def calculer_configuration_modulaire(
+    modules_selectionnes: list[str],
+    catalogue: list[dict[str, Any]],
+    tva: float = 0.21,
+    prix_pack_complet_ttc: float | None = None,
+    marge_velociste: float = 0.35,
+) -> dict[str, Any]:
+    """Calcule les indicateurs économiques et physiques d'une configuration modulaire.
+
+    Évalue n'importe quelle combinaison de modules (ex. Base seule à 49 €,
+    Base + Clignotants à 74 €, Pack Urbain à 94 €, ou Pack Complet à 154 € à la carte
+    vs 139 € en tarif bundle lorsque ``prix_pack_complet_ttc`` est fourni).
+
+    Paramètres
+    ----------
+    modules_selectionnes:
+        Liste ordonnée d'identifiants de modules sélectionnés (sans doublon).
+        Tous les modules marqués ``obligatoire: true`` dans ``catalogue`` doivent
+        être présents.
+    catalogue:
+        Liste des modules du catalogue (chaque dictionnaire doit au moins contenir
+        ``id``, ``prix_ttc``, ``bom_htva`` et ``poids_g``).
+    tva:
+        Taux de TVA applicable (défaut : ``0.21`` pour la Belgique).
+    prix_pack_complet_ttc:
+        Tarif public TTC forfaitaire (bundle) appliqué uniquement si l'ensemble des
+        modules du catalogue est sélectionné. Si ``None``, le tarif à la carte
+        (somme des prix unitaires) est toujours conservé.
+    marge_velociste:
+        Taux de marque (convention ``margin``) prélevé par le vélociste en canal B2B
+        (défaut : ``0.35``).
+    """
+    if not catalogue:
+        raise ValueError("Le catalogue modulaire ne peut pas être vide.")
+    if not modules_selectionnes:
+        raise ValueError("Au moins un module doit être sélectionné.")
+    if tva < 0:
+        raise ValueError("Le taux de TVA doit être positif ou nul.")
+    if not 0.0 <= marge_velociste < 1.0:
+        raise ValueError(f"Taux de marge vélociste invalide : {marge_velociste}")
+    if prix_pack_complet_ttc is not None and prix_pack_complet_ttc < 0:
+        raise ValueError("Le prix TTC du pack complet doit être positif ou nul.")
+
+    index_catalogue: dict[str, dict[str, Any]] = {}
+    obligatoires: list[str] = []
+    for module in catalogue:
+        mod_id = str(module["id"])
+        if mod_id in index_catalogue:
+            raise ValueError(f"Identifiant de module dupliqué dans le catalogue : {mod_id}")
+        if float(module["prix_ttc"]) < 0:
+            raise ValueError(f"Prix TTC négatif interdit pour le module : {mod_id}")
+        if float(module["bom_htva"]) < 0:
+            raise ValueError(f"Coût BOM négatif interdit pour le module : {mod_id}")
+        if float(module.get("poids_g", 0)) < 0:
+            raise ValueError(f"Poids négatif interdit pour le module : {mod_id}")
+        index_catalogue[mod_id] = module
+        if bool(module.get("obligatoire", False)):
+            obligatoires.append(mod_id)
+
+    vus: set[str] = set()
+    modules_retenus: list[dict[str, Any]] = []
+    for mod_id in modules_selectionnes:
+        if mod_id in vus:
+            raise ValueError(f"Module sélectionné en double : {mod_id}")
+        if mod_id not in index_catalogue:
+            raise ValueError(f"Module inconnu dans le catalogue : {mod_id}")
+        vus.add(mod_id)
+        modules_retenus.append(index_catalogue[mod_id])
+
+    manquants = [mod_id for mod_id in obligatoires if mod_id not in vus]
+    if manquants:
+        raise ValueError(
+            f"Module(s) obligatoire(s) manquant(s) dans la sélection : {', '.join(manquants)}"
+        )
+
+    prix_carte_ttc = round(sum(float(m["prix_ttc"]) for m in modules_retenus), 2)
+    est_pack_complet = vus == set(index_catalogue)
+    bundle_applique = est_pack_complet and prix_pack_complet_ttc is not None
+    prix_public_ttc = (
+        round(float(prix_pack_complet_ttc), 2)
+        if bundle_applique and prix_pack_complet_ttc is not None
+        else prix_carte_ttc
+    )
+    remise_bundle_ttc = round(prix_carte_ttc - prix_public_ttc, 2) if bundle_applique else 0.0
+
+    cout_bom_htva = round(sum(float(m["bom_htva"]) for m in modules_retenus), 2)
+
+    chaine_d2c = remonter_chaine_valeur(prix_public_ttc, tva, [])
+    prix_public_htva = chaine_d2c["prix_client_final_htva"]
+    marge_brute_d2c_htva = round(prix_public_htva - cout_bom_htva, 2)
+    taux_marge_d2c_pct = (
+        round(100.0 * marge_brute_d2c_htva / prix_public_htva, 1) if prix_public_htva > 0 else 0.0
+    )
+
+    chaine_b2b = remonter_chaine_valeur(
+        prix_public_ttc,
+        tva,
+        [{"nom": "Velociste", "taux": marge_velociste, "type": "margin"}],
+    )
+    prix_producteur_velociste_htva = chaine_b2b["prix_producteur_htva"]
+    marge_brute_velociste_htva = round(prix_producteur_velociste_htva - cout_bom_htva, 2)
+    taux_marge_velociste_pct = (
+        round(100.0 * marge_brute_velociste_htva / prix_producteur_velociste_htva, 1)
+        if prix_producteur_velociste_htva > 0
+        else 0.0
+    )
+
+    poids_brut = sum(float(m.get("poids_g", 0)) for m in modules_retenus)
+    poids_total_g: int | float = (
+        int(poids_brut) if poids_brut.is_integer() else round(poids_brut, 1)
+    )
+
+    autonomie_brut = sum(
+        float(m.get("autonomie_h", 0)) + float(m.get("impact_autonomie_h", 0))
+        for m in modules_retenus
+    )
+    autonomie_clamped = max(0.0, autonomie_brut)
+    autonomie_estimee_h: int | float = (
+        int(autonomie_clamped) if autonomie_clamped.is_integer() else round(autonomie_clamped, 1)
+    )
+
+    abonnement_annuel_ttc = round(
+        sum(float(m.get("abonnement_annuel_ttc", 0.0)) for m in modules_retenus), 2
+    )
+
+    return {
+        "modules_selectionnes": list(modules_selectionnes),
+        "noms_modules": [str(m.get("nom", m["id"])) for m in modules_retenus],
+        "est_pack_complet": est_pack_complet,
+        "bundle_applique": bundle_applique,
+        "prix_carte_ttc": prix_carte_ttc,
+        "remise_bundle_ttc": remise_bundle_ttc,
+        "prix_public_ttc": prix_public_ttc,
+        "prix_public_htva": prix_public_htva,
+        "cout_bom_htva": cout_bom_htva,
+        "marge_brute_d2c_htva": marge_brute_d2c_htva,
+        "taux_marge_d2c_pct": taux_marge_d2c_pct,
+        "prix_producteur_velociste_htva": prix_producteur_velociste_htva,
+        "marge_brute_velociste_htva": marge_brute_velociste_htva,
+        "taux_marge_velociste_pct": taux_marge_velociste_pct,
+        "poids_total_g": poids_total_g,
+        "autonomie_estimee_h": autonomie_estimee_h,
+        "abonnement_annuel_ttc": abonnement_annuel_ttc,
+    }

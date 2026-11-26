@@ -1,8 +1,8 @@
-# Plan d'exécution — Adaptation du Workspace au Produit Vélo Startech
+# Plan d'exécution — Anonymisation RGPD, Modularité 49 €+, Garde-fou Coach & Règle Schémas
 
-- [x] Étape 1 : Inspecter tous les nouveaux fichiers ajoutés dans `ressources/` (images, schémas) et mener la recherche concurrentielle & technologique sur le dispositif vélo
-- [x] Étape 2 : Mettre à jour `ressources/README.md` et corriger/ajuster `docs/schemas/bmc-for-change-template.drawio.svg` si nécessaire selon le nouveau schéma
-- [x] Étape 3 : Rédiger la matrice concurrentielle sourcée (`projet/05-concurrence-et-marche/matrice-concurrence.md`), l'étude technologique & pistes d'amélioration (`projet/01-ideation/etude-technologie-et-produit.md`) et pré-remplir la grille d'évaluation d'idée
-- [x] Étape 4 : Adapter le modèle financier vélo (`hypotheses-financieres.yaml`), le module `finance.py` (comparatif canal direct vs distributeur + BOM), les tests `pytest`, les 2 notebooks `.ipynb` et l'animation GIF
-- [x] Étape 5 : Personnaliser le site prétotype (`code/web/prototype-landing/`), compléter `code/3d/brief-blender.md` (avec chemins relatifs vers les images de référence) et adapter le script Blender `exemple_scene_blender.py`
-- [x] Étape 6 : Mettre à jour `docs/historique.md` et exécuter la validation complète (`ruff`, `pytest`, 2 notebooks, animation, vérification liens relatifs et Git)
+- [x] Étape 1 : Ajouter la section `catalogue_modulaire` dans `projet/06-finance-et-entonnoirs/hypotheses-financieres.yaml` (sans casser les clés existantes) et notifier `@finance-dev` et `@web-studio`
+- [x] Étape 2 : Ajouter la règle validée de référencement des schémas/images externes dans `.agents/rules/redaction-et-schemas.md`
+- [x] Étape 3 : Anonymiser définitivement `ressources/Copie de Questionnaire sur un feu stop intelligent pour vélo(1-17).xlsx` via `uv run python`, vérifier zéro PII (`@`/noms/prénoms) + conservation des 17 réponses & formules, et mettre à jour `ressources/README.md` et `projet/03-terrain-et-clients/synthese-sondage-v1.md`
+- [x] Étape 4 : Intégrer le retour du coach (piège « produit vitrine » + protocole « clients mystères ») dans `guide-entretien-mom-test-spin.md`, `matrice-concurrence.md`, `devoir-2-checklist.md` et `devoir-3-checklist.md`
+- [x] Étape 5 : Aligner l'architecture et la tarification modulaire (« À partir de 49 € » + modules à la carte + objets 3D distincts `.glb`) dans `etude-technologie-et-produit.md`, `grille-evaluation-idees.md` et `code/3d/brief-blender.md`
+- [x] Étape 6 : Mettre à jour `docs/historique.md`, vérifier tous les liens relatifs Markdown et exécuter les validations finales avant remise à `@verifier`

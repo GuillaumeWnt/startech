@@ -3,172 +3,821 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Startech Vélo — Feu Stop Intelligent, Clignotants &amp; Module Tout-en-Un</title>
+    <meta name="color-scheme" content="dark" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1119'/%3E%3Cpath d='M5 16L10.5 11v10L5 16z' fill='%23ff9f0a'/%3E%3Crect x='12.5' y='11.5' width='7' height='9' rx='2' fill='%23ff2e43'/%3E%3Cpath d='M27 16l-5.5-5v10L27 16z' fill='%23ff9f0a'/%3E%3Crect x='12.5' y='7' width='7' height='2.2' rx='1.1' fill='%2322c55e'/%3E%3C/svg%3E"
+    />
+    <title>Signal R1 Modulaire — Configurateur 3D | Startech Vélo</title>
+    <meta
+      name="description"
+      content="Configurez en 3D temps réel votre plateforme arrière intelligente pour vélo : feu stop IMU 6 axes dès 49 € TTC, clignotants sans fil, pochette étanche, dock SRAM AXS et GPS antivol."
+    />
+
+    <!-- Préconnexions optimisées (guide performance) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS critique minimal anti-FOUC -->
+    <style>
+      html,
+      body {
+        background-color: #080a0f;
+        color: #f4f7fc;
+        margin: 0;
+      }
+    </style>
     <link rel="stylesheet" href="styles.css" />
+
+    <!-- Import map Three.js ESM fiable -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
   </head>
+
   <body>
-    <header class="topbar">
-      <div class="container topbar-inner">
-        <span class="brand">Startech · Projet Feu Arrière Vélo</span>
-        <nav class="nav">
-          <a href="#simulateur">Démo interactive</a>
-          <a href="#benefices">Pourquoi nous</a>
-          <a href="#gamme">Gamme &amp; Prix</a>
-          <a href="#pretotype" class="btn-nav">Donner mon avis</a>
+    <a href="#main-content" class="skip-link visually-hidden">Aller au contenu principal</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#configurateur" class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M4 12L8 8.5V15.5L4 12Z"
+                fill="#FF9F0A"
+              />
+              <rect x="9.5" y="9" width="5" height="6" rx="1.5" fill="#FF2E43" />
+              <path
+                d="M20 12L16 8.5V15.5L20 12Z"
+                fill="#FF9F0A"
+              />
+              <rect x="9.5" y="5.5" width="5" height="1.8" rx="0.9" fill="#22C55E" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">STARTECH · SIGNAL R1</span>
+            <span class="brand-sub">Plateforme Arrière Modulaire</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Principale">
+          <a href="#configurateur">Studio 3D</a>
+          <a href="#ingenierie">Ingénierie</a>
+          <a href="#paliers">Paliers &amp; Prix</a>
+          <a href="#pretotype" class="nav-cta">Sondage V2</a>
         </nav>
       </div>
     </header>
 
     <main>
-      <section class="hero">
-        <div class="container hero-grid">
-          <div>
-            <p class="badge">Prétotype Startech · Sécurité Cycliste Tout-en-Un</p>
-            <h1>Un vrai feu stop et des clignotants sur votre vélo, sans sacrifier votre sacoche de selle.</h1>
-            <p class="subtitle">
-              Fixé rigidement sur votre tige de selle, un seul bloc compact réunit feu de freinage
-              automatique, clignotants sans fil, rangement chambre à air / kit dépannage et traceur
-              GPS antivol en option.
-            </p>
-            <div class="hero-actions">
-              <a href="#simulateur" class="btn-primary">Tester la signalisation</a>
-              <a href="#pretotype" class="btn-secondary">Participer au test marché (1 min)</a>
+      <!-- =================================================================== -->
+      <!-- HERO & STUDIO CONFIGURATEUR 3D TEMPS RÉEL                           -->
+      <!-- =================================================================== -->
+      <section id="configurateur" class="hero-studio">
+        <div class="container">
+          <div class="hero-intro">
+            <div class="hero-copy">
+              <p class="eyebrow-pill">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span>À partir de 49 € TTC · Modulaire &amp; Évolutif</span>
+              </p>
+              <h1 id="main-content" tabindex="-1">
+                Un feu stop intelligent qui s'adapte à votre vélo, module par module.
+              </h1>
+              <p class="hero-lead">
+                Démarrez avec l'essentiel ultra-rigide à <strong>49 € TTC</strong>, puis clipsez en
+                un clic clignotants sans fil, pochette étanche, dock batterie SRAM AXS ou GPS
+                antivol. Observez l'assemblage 3D évoluer en direct.
+              </p>
+            </div>
+
+            <div class="preset-bar" role="group" aria-label="Configurations rapides">
+              <button type="button" class="preset-btn" data-preset="base" aria-pressed="true">
+                Base · 49 €
+              </button>
+              <button type="button" class="preset-btn" data-preset="urbain" aria-pressed="false">
+                Urbain · 94 €
+              </button>
+              <button type="button" class="preset-btn" data-preset="pro" aria-pressed="false">
+                Pack Pro · 139 € (-15 €)
+              </button>
             </div>
           </div>
 
-          <div class="hero-card" id="simulateur">
-            <p class="sim-title">Simulateur visuel du bloc arrière (tige de selle)</p>
-            <div class="lamp-unit" aria-label="Simulation du feu arrière intelligent">
-              <div class="battery-strip" title="Témoin batterie 4 LED">
-                <span></span><span></span><span></span><span></span>
-              </div>
-              <div class="lamp-face">
-                <div id="turn-left" class="chevron left" aria-label="Clignotant gauche">◄</div>
-                <div id="stop-light" class="stop-bar" aria-label="Feu de position et feu stop">
-                  <span id="stop-label">POSITION</span>
+          <div class="studio-grid">
+            <!-- COLONNE GAUCHE : SCÈNE 3D INTERACTIVE -->
+            <div class="stage-shell">
+              <div class="stage-hud-top">
+                <span id="render-mode-badge" class="render-badge">● Initialisation Studio 3D…</span>
+                <div id="active-modules-hud" class="hud-tags" aria-label="Modules montés">
+                  <span class="hud-tag hud-tag-base">Base 49 €</span>
                 </div>
-                <div id="turn-right" class="chevron right" aria-label="Clignotant droite">►</div>
+                <button
+                  type="button"
+                  id="open-specs-btn"
+                  class="hud-chip-btn"
+                  command="show-modal"
+                  commandfor="specs-dialog"
+                >
+                  Fiche technique
+                </button>
               </div>
-              <div class="pouch-module">Pochette clippable : chambre à air · outils · batterie secours</div>
+
+              <div class="scene-viewport" id="scene-viewport">
+                <div
+                  id="scene-canvas-host"
+                  class="scene-canvas-host"
+                  role="img"
+                  aria-label="Visualisation 3D interactive du dispositif arrière Startech Signal R1 fixé sur tige de selle carbone"
+                ></div>
+                <div id="scene-fallback-host" class="scene-fallback-host" hidden></div>
+
+                <div class="viewport-overlay-bottom">
+                  <span class="orbit-hint">Glisser : rotation 360° · Molette : zoom</span>
+                  <span id="signal-status-pill" class="signal-pill" data-braking="false">
+                    POSITION · 4 LED
+                  </span>
+                </div>
+              </div>
+
+              <div class="stage-controls" role="group" aria-label="Commandes de démonstration 3D">
+                <button
+                  type="button"
+                  id="btn-brake"
+                  class="ctrl-btn ctrl-btn-stop"
+                  aria-pressed="false"
+                >
+                  ● Freiner (STOP)
+                </button>
+                <button
+                  type="button"
+                  id="btn-left"
+                  class="ctrl-btn ctrl-btn-amber"
+                  aria-pressed="false"
+                >
+                  ◄ Clignotant G
+                </button>
+                <button
+                  type="button"
+                  id="btn-right"
+                  class="ctrl-btn ctrl-btn-amber"
+                  aria-pressed="false"
+                >
+                  Clignotant D ►
+                </button>
+                <button type="button" id="btn-xray" class="ctrl-btn" aria-pressed="false">
+                  Vue intérieure pochette
+                </button>
+                <button type="button" id="btn-explode" class="ctrl-btn" aria-pressed="false">
+                  Vue éclatée
+                </button>
+                <button type="button" id="btn-lighting" class="ctrl-btn" aria-pressed="false">
+                  ☾ Studio Nuit
+                </button>
+                <button type="button" id="btn-reset-cam" class="ctrl-btn">Réinitialiser vue</button>
+                <button type="button" id="btn-pause-motion" class="ctrl-btn">⏸ Pause anim.</button>
+              </div>
             </div>
-            <div class="sim-controls">
-              <button type="button" id="btn-left" class="sim-btn">◄ Clignotant G</button>
-              <button type="button" id="btn-brake" class="sim-btn sim-btn-stop">Freiner (STOP)</button>
-              <button type="button" id="btn-right" class="sim-btn">Clignotant D ►</button>
-            </div>
-            <p class="muted sim-note">
-              Visuel 3D final à intégrer depuis <code>code/3d/exports/</code> (modèle <code>.glb</code> ou rendu <code>.png</code>).
+
+            <!-- COLONNE DROITE : COMPTEURS & CONFIGURATEUR MODULAIRE -->
+            <aside class="configurator-panel" aria-label="Configurateur modulaire et tarif">
+              <div class="telemetry-card">
+                <div class="telemetry-top">
+                  <span id="config-tier-name" class="tier-title">Base Signal R1</span>
+                  <span id="bundle-badge" class="bundle-badge" data-state="base">
+                    À partir de 49 € TTC · Base modulaire
+                  </span>
+                </div>
+
+                <div class="price-row">
+                  <span id="price-struck" class="price-struck" hidden>154 €</span>
+                  <output
+                    id="total-price"
+                    class="price-main"
+                    for="mod-clignotants mod-pochette mod-axs mod-gps"
+                  >
+                    49 €
+                  </output>
+                  <span class="price-tax">TTC</span>
+                </div>
+
+                <p id="gps-sub-note" class="gps-sub-note" hidden>
+                  Traceur GNSS + LTE-M : <strong>1re année incluse</strong>, puis 29 €/an sans
+                  engagement.
+                </p>
+
+                <div class="telemetry-strip">
+                  <div class="metric-box">
+                    <span class="metric-label">Poids total</span>
+                    <strong id="total-weight" class="metric-value">75 g</strong>
+                    <span class="metric-sub">sur tige de selle</span>
+                  </div>
+                  <div class="metric-box">
+                    <span class="metric-label">Autonomie</span>
+                    <strong id="total-autonomy" class="metric-value">24 h</strong>
+                    <span class="metric-sub">USB-C 2 500 mAh</span>
+                  </div>
+                  <div class="metric-box">
+                    <span class="metric-label">Économie</span>
+                    <strong id="total-savings" class="metric-value metric-value-savings">-6 €</strong>
+                    <span id="savings-context" class="metric-sub">vs ~55 € séparé</span>
+                  </div>
+                </div>
+              </div>
+
+              <fieldset class="module-fieldset">
+                <legend class="module-legend">
+                  Composez votre plateforme (clic = montage 3D en direct)
+                </legend>
+
+                <!-- Socle Base inclus -->
+                <div class="module-card module-card-base">
+                  <div class="module-row-top">
+                    <div>
+                      <span class="module-title">Base Signal R1 · Feu Stop IMU 6 axes</span>
+                    </div>
+                    <div class="module-price-col">
+                      <span class="module-price">49 €</span>
+                      <span class="module-state-pill">INCLUS</span>
+                    </div>
+                  </div>
+                  <p class="module-desc">
+                    Détection de freinage automatique filtrée (zéro câble frein), collier rigide
+                    aluminium CNC avec inserts (27,2 / 30,9 / 31,6 mm), témoin 4 LED vertes et port
+                    USB-C étanche IP65.
+                  </p>
+                  <div class="module-specs">
+                    <span class="spec-chip">75 g</span>
+                    <span class="spec-chip">24 h</span>
+                    <span class="spec-chip">IMU 6 axes</span>
+                    <span class="spec-chip">IP65</span>
+                  </div>
+                </div>
+
+                <!-- Module 1 : Clignotants -->
+                <div class="module-card module-card-option" data-accent="amber">
+                  <label class="module-label" for="mod-clignotants">
+                    <span class="module-row-top">
+                      <span class="module-check-head">
+                        <input
+                          type="checkbox"
+                          id="mod-clignotants"
+                          name="clignotants"
+                          class="module-checkbox"
+                        />
+                        <span class="module-title">Clignotants directionnels &amp; télécommande</span>
+                      </span>
+                      <span class="module-price-col">
+                        <span class="module-price">+25 €</span>
+                        <span class="module-state-pill" data-module-state="clignotants">+ Ajouter</span>
+                      </span>
+                    </span>
+                    <span class="module-desc">
+                      Deux ailettes chevrons ambre G/D qui se clipsent sur les flancs + commande
+                      sans fil au guidon utilisable avec gants d'hiver (extinction auto fin de
+                      virage).
+                    </span>
+                    <span class="module-specs">
+                      <span class="spec-chip">+35 g</span>
+                      <span class="spec-chip">Chevrons ambre ◄ ►</span>
+                      <span class="spec-chip">Télécommande BLE</span>
+                    </span>
+                  </label>
+                </div>
+
+                <!-- Module 2 : Pochette étanche -->
+                <div class="module-card module-card-option" data-accent="neutral">
+                  <label class="module-label" for="mod-pochette">
+                    <span class="module-row-top">
+                      <span class="module-check-head">
+                        <input
+                          type="checkbox"
+                          id="mod-pochette"
+                          name="pochette"
+                          class="module-checkbox"
+                        />
+                        <span class="module-title">Pochette étanche clippable</span>
+                      </span>
+                      <span class="module-price-col">
+                        <span class="module-price">+20 €</span>
+                        <span class="module-state-pill" data-module-state="pochette">+ Ajouter</span>
+                      </span>
+                    </span>
+                    <span class="module-desc">
+                      Sacoche semi-rigide Cordura 0,5 L zippée étanche sous le boîtier (chambre à
+                      air, démonte-pneus, cartouche CO2) sans jamais masquer le feu arrière.
+                    </span>
+                    <span class="module-specs">
+                      <span class="spec-chip">+70 g</span>
+                      <span class="spec-chip">Cordura IP65</span>
+                      <span class="spec-chip">Vue X-Ray dispo</span>
+                    </span>
+                  </label>
+                </div>
+
+                <!-- Module 3 : Adaptateur SRAM AXS -->
+                <div class="module-card module-card-option" data-accent="emerald">
+                  <label class="module-label" for="mod-axs">
+                    <span class="module-row-top">
+                      <span class="module-check-head">
+                        <input
+                          type="checkbox"
+                          id="mod-axs"
+                          name="adaptateur_axs"
+                          class="module-checkbox"
+                        />
+                        <span class="module-title">Adaptateur batterie SRAM AXS</span>
+                      </span>
+                      <span class="module-price-col">
+                        <span class="module-price">+15 €</span>
+                        <span class="module-state-pill" data-module-state="adaptateur_axs">+ Ajouter</span>
+                      </span>
+                    </span>
+                    <span class="module-desc">
+                      Dock supérieur verrouillé pour batterie de dérailleur SRAM eTap AXS de
+                      secours : recharge sur la batterie principale ou dépannage du feu (+6 h).
+                    </span>
+                    <span class="module-specs">
+                      <span class="spec-chip">+20 g</span>
+                      <span class="spec-chip">+6 h secours</span>
+                      <span class="spec-chip">7,4 V DC-DC</span>
+                    </span>
+                  </label>
+                </div>
+
+                <!-- Module 4 : GPS Antivol -->
+                <div class="module-card module-card-option" data-accent="cyan">
+                  <label class="module-label" for="mod-gps">
+                    <span class="module-row-top">
+                      <span class="module-check-head">
+                        <input
+                          type="checkbox"
+                          id="mod-gps"
+                          name="gps"
+                          class="module-checkbox"
+                        />
+                        <span class="module-title">Module GPS antivol GNSS + alarme 85 dB</span>
+                      </span>
+                      <span class="module-price-col">
+                        <span class="module-price">+45 €</span>
+                        <span class="module-state-pill" data-module-state="gps">+ Ajouter</span>
+                      </span>
+                    </span>
+                    <span class="module-desc">
+                      Module GNSS + LTE-M verrouillé par vis antivol Torx, alarme sonore 85 dB sur
+                      mouvement suspect et alerte chute. 1re année incluse puis 29 €/an.
+                    </span>
+                    <span class="module-specs">
+                      <span class="spec-chip">+25 g</span>
+                      <span class="spec-chip">GNSS + LTE-M</span>
+                      <span class="spec-chip">Alarme 85 dB</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="config-cta-block">
+                <a href="#pretotype" id="cta-save-config" class="btn-primary btn-full">
+                  Valider cette configuration dans le sondage V2 →
+                </a>
+                <p class="micro-note">
+                  Votre sélection 3D est synchronisée automatiquement dans le formulaire ci-dessous.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- INGÉNIERIE & PREUVES PRODUIT                                        -->
+      <!-- =================================================================== -->
+      <section id="ingenierie" class="section section-deferred">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Architecture Ingénieur · Master Automatisation</p>
+            <h2>Conçu pour éliminer les 4 irritants majeurs des accessoires vélo.</h2>
+            <p class="section-lead">
+              Issu de notre enquête terrain (17 cyclistes) et de nos choix matériels : zéro sangle
+              qui vibre, zéro sacoche qui cache le feu, zéro faux positif sur les pavés belges.
             </p>
           </div>
-        </div>
-      </section>
 
-      <section id="benefices" class="section">
-        <div class="container">
-          <h2>Pourquoi remplacer 3 accessoires par 1 plateforme modulaire ?</h2>
-          <div class="cards-3">
-            <article class="card">
-              <h3>1. Compris instantanément par les automobilistes</h3>
+          <div class="bento-grid">
+            <article class="bento-card reveal-card">
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" />
+                  <circle cx="12" cy="12" r="4" />
+                </svg>
+              </div>
+              <h3>Freinage IMU 6 axes sans faux positifs</h3>
               <p>
-                Détection de freinage automatique par capteur inertiel filtré (zéro câble sur les
-                freins) + clignotants chevrons ambre commandés au guidon avec arrêt automatique.
+                Accéléromètre + gyroscope avec filtre de Kalman soustrayant la pente et les chocs
+                pavés. Universel freins disques, hydrauliques ou patins, sans aucun câble.
               </p>
             </article>
-            <article class="card">
-              <h3>2. Plus aucune sacoche qui masque le feu</h3>
+
+            <article class="bento-card reveal-card">
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="8" />
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 4v3M12 17v3" />
+                </svg>
+              </div>
+              <h3>Collier rigide CNC &amp; vis antivol Torx</h3>
               <p>
-                Fixation rigide sur tige de selle avec pochette étanche amovible intégrée dessous
-                (chambre à air, démonte-pneus, option adaptateur batterie SRAM AXS).
+                Double bride aluminium avec inserts élastomères (27,2 / 30,9 / 31,6 mm + adaptateur
+                aéro). La rigidité mécanique maximise la précision de l'IMU et dissuade le vol.
               </p>
             </article>
-            <article class="card">
-              <h3>3. Sérénité face au vol &amp; autonomie claire</h3>
+
+            <article class="bento-card reveal-card">
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="6" width="16" height="12" rx="3" />
+                  <path d="M4 11h16M10 11v2M14 11v2" />
+                </svg>
+              </div>
+              <h3>Pochette dessous = visibilité 100 % libre</h3>
               <p>
-                Témoin 4 LED toujours visible, recharge USB-C unique et option traceur GPS antivol
-                intégré dans le boîtier verrouillé.
+                La sacoche Cordura étanche 0,5 L se clipse sous le rail du boîtier : votre chambre à
+                air et vos démonte-pneus voyagent au sec sans jamais obstruer la barre stop.
+              </p>
+            </article>
+
+            <article class="bento-card reveal-card">
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <h3>Un seul port USB-C &amp; antivol connecté</h3>
+              <p>
+                Témoin 4 LED toujours lisible, batterie 2 500 mAh, option secours SRAM AXS et module
+                GNSS + LTE-M avec alarme 85 dB et détection de chute intégrée.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="gamme" class="section section-alt">
+      <!-- =================================================================== -->
+      <!-- PALIERS MODULAIRES & COMPARATIF VALEUR (~210 € VS 139 €)            -->
+      <!-- =================================================================== -->
+      <section id="paliers" class="section section-alt section-deferred">
         <div class="container">
-          <h2>Comparatif indicatif (Hypothèse de test marché)</h2>
-          <p class="muted">
-            Acheter séparément un feu stop + clignotants (~65 €), une sacoche de selle (~35 €) et un
-            traceur GPS (~110 €) revient à environ <strong>210 € TTC</strong> et 3 supports/chargeurs.
-          </p>
-          <div class="cards-3">
-            <article class="card">
-              <p class="badge">Pack Core</p>
-              <h3>~89 € TTC</h3>
-              <p>Feu stop auto + Clignotants + Télécommande guidon + Témoin 4 LED + Fixation rigide tige de selle.</p>
+          <div class="section-header">
+            <p class="section-kicker">Tarification Progressive Transparente</p>
+            <h2>Commencez léger à 49 €, complétez quand vous le souhaitez.</h2>
+            <p class="section-lead">
+              Un seul écosystème évolutif qui évite le « couteau suisse » imposé et coûte jusqu'à
+              <strong>71 € de moins</strong> que l'achat séparé de 3 accessoires (~210 € TTC).
+            </p>
+          </div>
+
+          <div class="tiers-grid">
+            <article class="tier-card reveal-card">
+              <div>
+                <p class="section-kicker">Palier 1 · L'Essentiel</p>
+                <h3>Base Signal R1</h3>
+                <div class="tier-price-line">
+                  <span class="tier-price">49 €</span>
+                  <span class="price-tax">TTC · 75 g</span>
+                </div>
+                <ul class="tier-list">
+                  <li>Feu stop automatique IMU 6 axes (mode fixe conforme FR/DE/BE)</li>
+                  <li>Collier aluminium CNC + 3 inserts tige de selle</li>
+                  <li>Témoin batterie 4 LED + recharge USB-C (24 h)</li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                class="btn-secondary btn-full"
+                data-preset="base"
+                data-scroll-studio="true"
+              >
+                Charger dans le studio 3D
+              </button>
             </article>
-            <article class="card card-highlight">
-              <p class="badge">Pack Pro Modulaire</p>
-              <h3>~139 € TTC</h3>
-              <p>Pack Core + Pochette étanche amovible (chambre/outils) + Module GPS antivol intégré (option abo ~30 €/an).</p>
+
+            <article class="tier-card reveal-card">
+              <div>
+                <p class="section-kicker">Palier 2 · Vélotaf &amp; Gravel</p>
+                <h3>Pack Urbain</h3>
+                <div class="tier-price-line">
+                  <span class="tier-price">94 €</span>
+                  <span class="price-tax">TTC · 180 g</span>
+                </div>
+                <ul class="tier-list">
+                  <li>Toute la Base Signal R1 (49 €)</li>
+                  <li>+ Ailettes clignotants ambre &amp; télécommande guidon (+25 €)</li>
+                  <li>+ Pochette étanche Cordura 0,5 L clippable dessous (+20 €)</li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                class="btn-secondary btn-full"
+                data-preset="urbain"
+                data-scroll-studio="true"
+              >
+                Charger dans le studio 3D
+              </button>
             </article>
-            <article class="card">
-              <p class="badge">Option Route / Gravel</p>
-              <h3>Adaptateur AXS</h3>
-              <p>Emplacement sécurisé pour batterie de dérailleur de réserve (ex. SRAM AXS) en complément de la batterie USB-C.</p>
+
+            <article class="tier-card tier-card-featured reveal-card">
+              <div>
+                <p class="section-kicker">Palier 3 · Remise Bundle -15 €</p>
+                <h3>Pack Pro Complet</h3>
+                <div class="tier-price-line">
+                  <span class="price-struck">154 €</span>
+                  <span class="tier-price">139 €</span>
+                  <span class="price-tax">TTC · 225 g</span>
+                </div>
+                <ul class="tier-list">
+                  <li>Tous les modules inclus : Base + Clignotants + Pochette + Dock AXS + GPS</li>
+                  <li>Alarme 85 dB + traceur GNSS/LTE-M (1re année incluse, puis 29 €/an)</li>
+                  <li><strong>71 € économisés</strong> vs achat séparé (~210 € TTC)</li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                class="btn-primary btn-full"
+                data-preset="pro"
+                data-scroll-studio="true"
+              >
+                Assembler le Pack Pro en 3D
+              </button>
             </article>
+          </div>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <caption>Comparatif valeur : 3 accessoires séparés vs Plateforme Startech Signal R1</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Critère</th>
+                  <th scope="col">Achat séparé classique</th>
+                  <th scope="col">Signal R1 · Base (49 €)</th>
+                  <th scope="col">Signal R1 · Pack Pro (139 €)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Budget total estimé (TTC)</th>
+                  <td>~210 € (feu/cligno + sacoche + GPS)</td>
+                  <td>49 € (évolutif à la carte)</td>
+                  <td class="compare-highlight">139 € (-71 € vs séparé)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Supports sur la tige de selle</th>
+                  <td>3 fixations (conflit sacoche/feu)</td>
+                  <td>1 collier alu rigide CNC</td>
+                  <td class="compare-highlight">1 seul collier rigide CNC</td>
+                </tr>
+                <tr>
+                  <th scope="row">Chargeurs / batteries à gérer</th>
+                  <td>2 à 3 câbles différents</td>
+                  <td>1 port USB-C étanche</td>
+                  <td class="compare-highlight">1 port USB-C (+ secours AXS)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Protection vol &amp; chute</th>
+                  <td>Boîtier déclipsable en 1 sec</td>
+                  <td>Vis antivol Torx + IMU</td>
+                  <td class="compare-highlight">Torx + GNSS + Alarme 85 dB</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
-      <section id="pretotype" class="section">
-        <div class="container narrow">
-          <h2>Sondage Prétotype — Votre avis compte (Vague 2)</h2>
-          <p class="muted">
-            Ce formulaire stocke les réponses <strong>uniquement en local</strong> dans ce navigateur
-            (aucun envoi externe, conforme RGPD) pour nos entretiens face à face.
-          </p>
-          <form id="pretotype-form" class="form-card">
-            <label>
-              Votre pratique principale
-              <select name="profil" required>
-                <option value="velotaf-vae">Vélotaf / Vélo électrique (VAE)</option>
-                <option value="route-gravel">Vélo de route / Gravel</option>
-                <option value="vtt-loisir">VTT / Loisir</option>
-                <option value="velociste">Professionnel / Vélociste</option>
-              </select>
-            </label>
-            <label>
-              Version qui vous intéresse le plus
-              <select name="version" required>
-                <option value="core-89">Pack Core (Feu stop + Clignotants) ~89 €</option>
-                <option value="pro-139">Pack Pro (Tout-en-un + Pochette + GPS) ~139 €</option>
-                <option value="feu-seul">Feu stop seul sans clignotants (~45 €)</option>
-                <option value="non-interesse">Pas intéressé</option>
-              </select>
-            </label>
-            <label>
-              Prix maximum que vous seriez prêt à payer pour votre version choisie (EUR)
-              <input type="number" name="prix_max" min="0" max="300" step="5" placeholder="Ex. 120" required />
-            </label>
-            <label>
-              Remarque, frein principal (poids, fixation, autonomie, abonnement…)
-              <textarea name="commentaire" rows="3" placeholder="Note recueillie en face à face..."></textarea>
-            </label>
-            <div class="form-actions">
-              <button type="submit" class="btn-primary">Enregistrer l'essai (local)</button>
-              <button type="button" id="export-csv" class="btn-secondary">Exporter les essais (.local.csv)</button>
+      <!-- =================================================================== -->
+      <!-- SONDAGE PRÉTOTYPE VAGUE 2 (PRÉ-REMPLI + LOCALSTORAGE + CSV RGPD)    -->
+      <!-- =================================================================== -->
+      <section id="pretotype" class="section section-deferred">
+        <div class="container-narrow">
+          <div class="section-header">
+            <p class="section-kicker">Test Marché Terrain · GOTB Vague 2</p>
+            <h2 id="survey-heading">Votre avis sur cette configuration compte vraiment.</h2>
+            <p class="section-lead">
+              Ce sondage de prétotypage fonctionne <strong>100 % en local dans votre navigateur</strong>
+              (aucune donnée nominative, aucun serveur externe, export <code>.local.csv</code> pour nos
+              entretiens Startech).
+            </p>
+          </div>
+
+          <div class="survey-shell">
+            <div id="survey-config-summary" class="survey-sync-box" aria-live="polite">
+              <span class="summary-kicker">Configuration 3D pré-remplie</span>
+              <strong>Base Signal R1 · 49 € TTC</strong>
+              <span class="summary-meta">Base Signal R1 · 75 g · ~24 h</span>
             </div>
-          </form>
-          <p id="form-status" class="status" aria-live="polite"></p>
+
+            <form id="pretotype-form" class="survey-form" aria-labelledby="survey-heading">
+              <input type="hidden" id="survey-modules-hidden" name="modules_configures" value="base" />
+              <input type="hidden" id="survey-price-hidden" name="prix_configure_ttc" value="49" />
+
+              <!-- 4 options mutuellement exclusives -> boutons radio visibles (guide forms) -->
+              <fieldset class="radio-fieldset">
+                <legend>Votre pratique cycliste principale <span aria-hidden="true">*</span></legend>
+                <div class="radio-grid">
+                  <label class="radio-option" for="prof-velotaf">
+                    <input
+                      type="radio"
+                      id="prof-velotaf"
+                      name="profil"
+                      value="velotaf-vae"
+                      checked
+                      required
+                    />
+                    <span>Vélotaf / VAE</span>
+                  </label>
+                  <label class="radio-option" for="prof-route">
+                    <input
+                      type="radio"
+                      id="prof-route"
+                      name="profil"
+                      value="route-gravel"
+                      required
+                    />
+                    <span>Route / Gravel</span>
+                  </label>
+                  <label class="radio-option" for="prof-vtt">
+                    <input
+                      type="radio"
+                      id="prof-vtt"
+                      name="profil"
+                      value="vtt-loisir"
+                      required
+                    />
+                    <span>VTT / Loisir</span>
+                  </label>
+                  <label class="radio-option" for="prof-pro">
+                    <input
+                      type="radio"
+                      id="prof-pro"
+                      name="profil"
+                      value="velociste"
+                      required
+                    />
+                    <span>Vélociste / Pro</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field-group">
+                <label for="survey-version">
+                  Palier qui correspond le mieux à votre besoin <span aria-hidden="true">*</span>
+                </label>
+                <span id="version-hint" class="field-hint">
+                  Synchronisé automatiquement avec vos choix dans le studio 3D.
+                </span>
+                <select
+                  id="survey-version"
+                  name="version"
+                  required
+                  aria-describedby="version-hint"
+                >
+                  <option value="base-49">Base Signal R1 (Feu stop IMU seul) — 49 € TTC</option>
+                  <option value="clignotants-74">Base + Clignotants sans fil — 74 € TTC</option>
+                  <option value="urbain-94">Pack Urbain (Base + Clignotants + Pochette) — 94 € TTC</option>
+                  <option value="pro-139">Pack Pro Complet (Tout-en-un + AXS + GPS) — 139 € TTC</option>
+                  <option value="sur-mesure">Ma configuration sur mesure à la carte</option>
+                  <option value="non-interesse">Pas intéressé par ce produit</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="prix-max">
+                  Prix maximum que vous seriez prêt à payer (€ TTC) <span aria-hidden="true">*</span>
+                </label>
+                <span id="prix-max-hint" class="field-hint">
+                  Indiquez un montant entre 0 € et 300 € (pré-rempli selon votre configuration 3D).
+                </span>
+                <input
+                  type="number"
+                  id="prix-max"
+                  name="prix_max"
+                  min="0"
+                  max="300"
+                  step="1"
+                  inputmode="numeric"
+                  enterkeyhint="next"
+                  value="49"
+                  required
+                  aria-describedby="prix-max-hint"
+                  data-error="prix-max-error"
+                  aria-invalid="false"
+                />
+                <div id="prix-max-error" class="error-msg">
+                  <span role="img" aria-label="Erreur">⚠</span> Veuillez saisir un montant compris
+                  entre 0 € et 300 €.
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="commentaire">
+                  Remarque, frein principal ou fonctionnalité attendue (optionnel)
+                </label>
+                <span id="commentaire-hint" class="field-hint">
+                  Retour anonyme uniquement (ne saisissez ni nom, ni email, ni téléphone).
+                </span>
+                <textarea
+                  id="commentaire"
+                  name="commentaire"
+                  rows="3"
+                  maxlength="500"
+                  aria-describedby="commentaire-hint"
+                  placeholder="Ex. J'aime l'idée de démarrer à 49 € puis d'ajouter la pochette plus tard..."
+                ></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">Enregistrer cet avis (local)</button>
+                <button type="button" id="export-csv" class="btn-secondary">
+                  Exporter les avis (.local.csv)
+                </button>
+                <span id="saved-count-badge" class="saved-badge">Aucun essai local</span>
+              </div>
+
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="container">
-        <p>Maquette Prétotype Startech · HENALLUX Arlon · Données de test enregistrées uniquement en local.</p>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          <strong>Startech · Signal R1</strong> — Maquette Prétotype 3D · HENALLUX Arlon (1MA · UE
+          TEM1002-NTEA_IA).
+        </p>
+        <p>Zéro cookie tiers · Stockage local navigateur uniquement (RGPD).</p>
       </div>
     </footer>
 
-    <script src="app.js"></script>
+    <!-- ===================================================================== -->
+    <!-- MODALE NATIVE <dialog> : FICHE TECHNIQUE & DÉTAIL CONFIGURATION       -->
+    <!-- ===================================================================== -->
+    <dialog id="specs-dialog" closedby="any" aria-labelledby="specs-dialog-title">
+      <div class="dialog-inner">
+        <div class="dialog-header">
+          <div>
+            <p class="section-kicker">Spécifications CAO &amp; Électronique</p>
+            <h1 id="specs-dialog-title" class="dialog-title">Fiche technique · Signal R1</h1>
+          </div>
+        </div>
+
+        <div>
+          <h3>Votre configuration actuelle</h3>
+          <ul id="specs-summary-list" class="dialog-list"></ul>
+          <p id="specs-summary-total"></p>
+        </div>
+
+        <div class="dialog-specs-grid">
+          <div class="dialog-spec-cell">
+            <span>Encombrement base</span>
+            <strong>95 × 45 × 55 mm</strong>
+          </div>
+          <div class="dialog-spec-cell">
+            <span>Tiges compatibles</span>
+            <strong>27,2 / 30,9 / 31,6 mm + Aéro</strong>
+          </div>
+          <div class="dialog-spec-cell">
+            <span>Étanchéité &amp; Fixation</span>
+            <strong>IP65 · Vis Torx antivol</strong>
+          </div>
+          <div class="dialog-spec-cell">
+            <span>Conformité cible UE</span>
+            <strong>CE · RoHS · UN38.3 · Mode fixe</strong>
+          </div>
+        </div>
+
+        <form method="dialog" class="dialog-footer">
+          <button type="submit" id="specs-close-btn" value="close" class="btn-primary" autofocus>
+            Fermer la fiche
+          </button>
+        </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
   </body>
 </html>

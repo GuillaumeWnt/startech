@@ -9,4 +9,6 @@ Ce dossier accompagne la **Séance 1** (et la préparation de la Séance 2).
 
 ## Fichiers
 - [`grille-evaluation-idees.md`](grille-evaluation-idees.md) : tableau de notation YC et filtrage du dispositif arrière vélo modulaire.
-- [`etude-technologie-et-produit.md`](etude-technologie-et-produit.md) : comparatif capteurs de freinage (IMU 6 axes vs Hall), énergie SRAM AXS, GPS, réglementation BE/UE et pistes d'amélioration.
+- [`etude-technologie-et-produit.md`](etude-technologie-et-produit.md) : comparatif capteurs de freinage (IMU 6 axes vs Hall), énergie SRAM AXS, GPS, réglementation BE/UE et architecture modulaire.
+- [`choix-modules-prix-et-alternatives.md`](choix-modules-prix-et-alternatives.md) : justification détaillée des 5 modules et de la tarification progressive (« À partir de 49 € TTC » → Pack Pro 139 €), alternatives techniques/commerciales étudiées et datasheet masses (à vide et chargé).
+- [`impact-poids-cycliste.md`](impact-poids-cycliste.md) : modélisation physique chiffrée de l'impact du poids (75 g / 225 g / 395 g) sur la vitesse, les chronos en côte et la maniabilité en danseuse (amateur, sportif, pro).

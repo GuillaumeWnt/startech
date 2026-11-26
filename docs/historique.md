@@ -2,17 +2,16 @@
 
 ```mermaid
 flowchart LR
-    S0["Socle Ancien : Docs & Socle"] --> S1["Évolution Récente : Projet Vélo"] --> S2["Session Courante : RGPD, Modularité 49 €+ & Protocole Coach"]
+    S0["Socle Ancien : Docs & Socle"] --> S1["Évolution Récente : Projet Vélo & RGPD"] --> S2["Session Courante : Brief 3D Pro, Choix Modules/Prix & Physique Poids"]
 ```
 
 ## Socle Ancien *(compacté)*
-- Initialisation Git, classement des 12 originaux dans `ressources/`, environnement `uv`, `.vscode/`, gouvernance `.agents/`, refonte pédagogique des guides (`README.md`, `docs/`, `projet/`, `code/`) et 3 schémas `.drawio.svg`.
+- Initialisation Git, classement des 12 originaux dans `ressources/`, environnement `uv`, `.vscode/`, gouvernance `.agents/`, guides pédagogiques, 3 schémas `.drawio.svg` et première maquette vélo.
 
 ## Évolution Récente *(synthétique)*
-- Intégration des visuels concept vélo, du poster BMC PDF et du sondage terrain V1 (`N = 17`), veille concurrentielle (`matrice-concurrence.md`), étude technologique (`etude-technologie-et-produit.md`), socle financier vélo (`hypotheses-financieres.yaml`, `finance.py`, `pytest`, 2 notebooks, animation) et première maquette web / `brief-blender.md`.
+- Anonymisation RGPD définitive de l'Excel sondage (`N = 17`, 0 PII), règle schémas externes dans `.agents/rules/redaction-et-schemas.md`, protocole coach « clients mystères / produit vitrine », `catalogue_modulaire` (`49 €` → `139 €` Pack Pro) dans `hypotheses-financieres.yaml`, `calculer_configuration_modulaire` + tests `pytest` + refonte Studio 3D WebGL (`code/web/`).
 
 ## Session Courante *(détaillée)*
-- **Règle validée :** ajout dans `.agents/rules/redaction-et-schemas.md` de l'obligation de référencer par chemin relatif exact tout schéma/image externe non intégrable.
-- **Anonymisation RGPD définitive :** suppression des 8 colonnes nominatives (`Adresse de messagerie`, `Nom`, `Nom2`, `Prénom` + colonnes `Points`/`Feedback` associées) et métadonnées auteur dans `ressources/Copie de Questionnaire sur un feu stop intelligent pour vélo(1-17).xlsx` (`Table1` `A1:AD19`, 17 réponses et formules de moyenne préservées, 0 `@`/PII vérifié) ; notes RGPD mises à jour dans `ressources/README.md` et `synthese-sondage-v1.md`.
-- **Retour coach (« produit vitrine ») :** intégration du garde-fou distribution vélocistes et du protocole terrain « clients mystères » (copains complices en boutique et par téléphone) dans `guide-entretien-mom-test-spin.md`, `matrice-concurrence.md`, `devoir-2-checklist.md` et `devoir-3-checklist.md`.
-- **Modularité progressive (« À partir de 49 € ») :** ajout de `catalogue_modulaire` dans `hypotheses-financieres.yaml` (5 modules : Base 49 € + Clignotants 25 € + Pochette 20 € + AXS 15 € + GPS 45 € = 154 € à la carte / 139 € Pack Pro, BOM 43 €, 225 g) et alignement complet dans `etude-technologie-et-produit.md`, `grille-evaluation-idees.md`, `matrice-concurrence.md` et `code/3d/brief-blender.md` (sous-objets/meshes distincts `.glb` pour le configurateur 3D temps réel).
+- **Brief Blender industriel (`code/3d/brief-blender.md`) :** explicitation de l'incohérence des 3 croquis `ressources/` et consigne d'harmonisation industrielle pro, spécification complète de la pièce centrale d'assemblage modulaire (queues d'aronde, loquets, pions de centrage, joints IP65, pogo-pins, rail inférieur pochette), clarification limite `< 5 Mo` réservée au `.glb` web (zéro limite sur `.blend`/`.png`), et datasheet masses par module (`75 g` → `225 g` à vide / `~395 g` chargé).
+- **Arbitrages produit & prix (`projet/01-ideation/choix-modules-prix-et-alternatives.md`) :** justification module par module (sondage V1, concurrence, BOM, psychologie 49 €+), alternatives techniques/commerciales (Find My vs LTE-M, laser vs ailettes, coque vs Cordura, 18650 vs LiPo, 39/49/59 €), datasheet masses à vide et chargé, lien vers l'étude physique `impact-poids-cycliste.md`.
+- **Navigation & indexation :** mise à jour de `projet/01-ideation/README.md`, `projet/06-finance-et-entonnoirs/README.md`, `docs/plan.md` et `docs/historique.md`.

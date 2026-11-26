@@ -21,8 +21,9 @@ C'est l'outil idéal pour comprendre les calculs financiers, tester des scénari
 
 | Notebook | Ce que tu peux faire dedans |
 | :--- | :--- |
-| [`01-modele-financier-startech.ipynb`](01-modele-financier-startech.ipynb) | Guide complet pas à pas de la **Séance 5** : remontée de la chaîne de valeur (TTC → HTVA → prix producteur), croisement des 3 méthodes de prix, calcul du CAC et de la LTV (`> 3 × CAC`), analyse de sensibilité (*comment rendre le modèle viable*), point mort et double entonnoir. |
+| [`01-modele-financier-startech.ipynb`](01-modele-financier-startech.ipynb) | Guide complet pas à pas de la **Séance 5** : remontée de la chaîne de valeur (TTC → HTVA → prix producteur), croisement des 3 méthodes de prix, calcul du CAC et de la LTV (`> 3 × CAC`), analyse de sensibilité (*comment rendre le modèle viable*), point mort, double entonnoir et **rentabilité par palier modulaire (49 € → 139 €)**. |
 | [`02-animations-et-visualisations.ipynb`](02-animations-et-visualisations.ipynb) | Guide pas à pas pour générer un **GIF animé** explicatif (double entonnoir) et des **graphiques interactifs Plotly** (zoomables et exportables en HTML pour le site web ou le pitch). |
+| [`03-impact-poids-cycliste.ipynb`](03-impact-poids-cycliste.ipynb) | Modélisation physique complète de l'impact du poids du dispositif (**75 g → 225 g → 395 g chargé**) sur la vitesse, le temps de parcours (plat 0 % à col 10 %), les relances urbaines et la maniabilité en danseuse (Amateur / Route Sportif / Pro UCI). |
 
 ---
 

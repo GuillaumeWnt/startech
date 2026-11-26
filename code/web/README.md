@@ -40,7 +40,7 @@ uv run python -m http.server 8000 --bind 127.0.0.1 --directory code/web/prototyp
 
 ## 3. Fonctionnalités du configurateur 3D temps réel
 
-- **Prix d'appel clair (« À partir de 49 € TTC ») :** démarre sur la **Base Signal R1** (75 g, 24 h : feu stop IMU 6 axes + collier alu CNC + témoin 4 LED + USB-C).
+- **Prix d'appel clair (« À partir de 49 € TTC ») & poids en direct :** démarre sur la **Base Signal R1** (`75 g`, `24 h` : feu stop IMU 6 axes + collier alu CNC + témoin 4 LED + USB-C) avec suivi temps réel du poids dans le **HUD 3D** (`Base 49 € · 75 g` → `Pack Pro 139 € · 225 g`), les cartes paliers, le tableau comparatif et la modale **Fiche technique** (distinction poids à vide vs chargé `~395 g` quand la pochette est montée + impact physique calculé sur côte 7 % / 10 km amateur vs pro, aligné sur [`projet/01-ideation/impact-poids-cycliste.md`](../../projet/01-ideation/impact-poids-cycliste.md)).
 - **Assemblage animé à la carte :**
   - **+ Clignotants & télécommande (+25 € / +35 g)** : ailettes chevrons ambre G/D + télécommande guidon sans fil.
   - **+ Pochette étanche clippable (+20 € / +70 g)** : sacoche Cordura 0,5 L sous le boîtier avec **Vue intérieure transparente** révélant chambre à air enroulée, démonte-pneus et cartouche CO2.

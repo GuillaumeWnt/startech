@@ -3,6 +3,10 @@ import { createProductStage } from "./scene3d.js";
 
 const STORAGE_KEY = "startech_velo_pretotype_v2";
 const euroFmt = new Intl.NumberFormat("fr-BE", { maximumFractionDigits: 0 });
+const decFmt = new Intl.NumberFormat("fr-BE", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
 
 // --- État global du Studio & Configurateur ---
 const appState = {
@@ -43,6 +47,7 @@ const els = {
   totalPrice: document.getElementById("total-price"),
   gpsSubNote: document.getElementById("gps-sub-note"),
   totalWeight: document.getElementById("total-weight"),
+  weightSub: document.getElementById("weight-sub"),
   totalAutonomy: document.getElementById("total-autonomy"),
   totalSavings: document.getElementById("total-savings"),
   savingsContext: document.getElementById("savings-context"),
@@ -53,6 +58,9 @@ const els = {
   specsCloseBtn: document.getElementById("specs-close-btn"),
   specsSummaryList: document.getElementById("specs-summary-list"),
   specsSummaryTotal: document.getElementById("specs-summary-total"),
+  specsWeightDetail: document.getElementById("specs-weight-detail"),
+  specsPhysicsMetrics: document.getElementById("specs-physics-metrics"),
+  specsPhysicsNote: document.getElementById("specs-physics-note"),
 
   // Formulaire Sondage Vague 2
   form: document.getElementById("pretotype-form"),
@@ -153,7 +161,41 @@ function updateSpecsDialogContent(cfg) {
       : "";
   els.specsSummaryTotal.innerHTML = `Total configuré : <strong>${euroFmt.format(
     cfg.finalPriceTtc
-  )} € TTC</strong> · ${cfg.totalWeightGrams} g · ~${cfg.totalAutonomyHours} h${discountHtml}`;
+  )} € TTC</strong> · <strong>${cfg.totalWeightGrams} g</strong> à vide · ~${
+    cfg.totalAutonomyHours
+  } h${discountHtml}`;
+
+  if (els.specsWeightDetail) {
+    els.specsWeightDetail.textContent = cfg.loadedWeightGrams
+      ? `Masse à vide : ${cfg.totalWeightGrams} g · Masse indicative chargée : ~${cfg.loadedWeightGrams} g (pochette + chambre à air, démonte-pneus & CO2 ~${CATALOG.pouchLoadedExtraGrams} g).`
+      : `Masse sur tige de selle : ${cfg.totalWeightGrams} g (sans sacoche).`;
+  }
+
+  if (els.specsPhysicsMetrics && els.specsPhysicsNote) {
+    const empty = cfg.climbImpactEmpty;
+    const loaded = cfg.climbImpactLoaded;
+    const amateurExtra = loaded
+      ? `Chargé (~${loaded.weightGrams} g) : +${decFmt.format(loaded.amateurSec)} s`
+      : `+${decFmt.format(empty.amateurWatts)} W à 160 W (92 kg)`;
+    const proExtra = loaded
+      ? `Chargé (~${loaded.weightGrams} g) : +${decFmt.format(loaded.proSec)} s`
+      : `+${decFmt.format(empty.proWatts)} W à 380 W (71,8 kg)`;
+
+    els.specsPhysicsMetrics.innerHTML = `
+      <div class="physics-cell">
+        <span class="physics-cell-label">Amateur · 160 W (${cfg.totalWeightGrams} g)</span>
+        <strong class="physics-cell-val">+${decFmt.format(empty.amateurSec)} s</strong>
+        <span class="physics-cell-sub">${amateurExtra}</span>
+      </div>
+      <div class="physics-cell">
+        <span class="physics-cell-label">Pro UCI · 380 W (${cfg.totalWeightGrams} g)</span>
+        <strong class="physics-cell-val">+${decFmt.format(empty.proSec)} s</strong>
+        <span class="physics-cell-sub">${proExtra}</span>
+      </div>
+    `;
+    els.specsPhysicsNote.textContent =
+      "Sur 10 km plat (0 %), l'écart reste imperceptible (< 0,31 s amateur / < 0,06 s pro pour 225 g). Le collier rigide court (6 cm vs 18 cm) divise par 3 la flexion et par 9 l'inertie de ballottement en danseuse.";
+  }
 }
 
 function syncSurveyWithConfiguration(cfg) {
@@ -229,6 +271,11 @@ function renderApp() {
   }
 
   if (els.totalWeight) els.totalWeight.textContent = `${cfg.totalWeightGrams} g`;
+  if (els.weightSub) {
+    els.weightSub.textContent = cfg.loadedWeightGrams
+      ? `à vide · ~${cfg.loadedWeightGrams} g chargé`
+      : "sur tige de selle";
+  }
   if (els.totalAutonomy) {
     els.totalAutonomy.textContent = cfg.hasAxs
       ? `${cfg.totalAutonomyHours} h (avec secours AXS)`
@@ -241,10 +288,13 @@ function renderApp() {
     els.savingsContext.textContent = `vs ~${euroFmt.format(cfg.separateEquivalentTtc)} € séparé`;
   }
 
-  // Chips HUD sur la scène 3D
+  // Chips HUD sur la scène 3D (badge synthèse prix + poids en direct toujours visible sur 1 ligne)
   if (els.activeModulesHud) {
+    const summaryLabel = `${cfg.shortTierLabel} ${euroFmt.format(cfg.finalPriceTtc)} € · ${
+      cfg.totalWeightGrams
+    } g`;
     const chips = [
-      `<span class="hud-tag hud-tag-base">Base 49 €</span>`,
+      `<span class="hud-tag hud-tag-summary">${summaryLabel}</span>`,
       ...cfg.activeModules.map(
         (m) => `<span class="hud-tag hud-tag-${m.accentToken}">+ ${m.shortName}</span>`
       ),
@@ -708,7 +758,7 @@ async function init() {
       onModeReady(mode) {
         if (els.renderBadge) {
           els.renderBadge.textContent =
-            mode === "webgl" ? "● Studio 3D WebGL Temps Réel" : "● Vue Technique 2.5D Interactive";
+            mode === "webgl" ? "● Studio 3D WebGL" : "● Vue 2.5D Interactive";
         }
       },
     });

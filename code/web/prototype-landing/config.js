@@ -6,6 +6,15 @@ export const CATALOG = Object.freeze({
   currency: "EUR",
   bundleAllPriceTtc: 139,
   separateFullBenchmarkTtc: 210,
+  pouchLoadedExtraGrams: 170,
+  // Coefficients physiques exacts issus de startech_tools/physique_velo.py (côte 7 % · 10 km)
+  climbImpact7Pct10Km: Object.freeze({
+    amateurSecPer100g: 4.59,
+    sportifSecPer100g: 2.848,
+    proSecPer100g: 1.592,
+    amateurWattsPer100g: 0.17,
+    proWattsPer100g: 0.47,
+  }),
   base: Object.freeze({
     id: "base",
     name: "Base Signal R1 (Obligatoire)",
@@ -97,6 +106,24 @@ export const CATALOG = Object.freeze({
 });
 
 /**
+ * Estime l'impact temps/puissance sur une côte de 7 % sur 10 km à partir de la masse (g).
+ * Aligné sur startech_tools/physique_velo.py (précision ±0,01 s sur 75–395 g).
+ * @param {number} weightGrams
+ */
+export function computeClimbImpact(weightGrams) {
+  const c = CATALOG.climbImpact7Pct10Km;
+  const h = weightGrams / 100;
+  return {
+    weightGrams,
+    amateurSec: Number((h * c.amateurSecPer100g).toFixed(2)),
+    sportifSec: Number((h * c.sportifSecPer100g).toFixed(2)),
+    proSec: Number((h * c.proSecPer100g).toFixed(2)),
+    amateurWatts: Number((h * c.amateurWattsPer100g).toFixed(2)),
+    proWatts: Number((h * c.proWattsPer100g).toFixed(2)),
+  };
+}
+
+/**
  * Calcule le récapitulatif tarifaire, pondéral et d'autonomie pour les modules actifs.
  * @param {Set<string>} selectedIds
  */
@@ -116,6 +143,8 @@ export function computeConfiguration(selectedIds) {
 
   const totalWeightGrams =
     CATALOG.base.weightGrams + activeModules.reduce((sum, m) => sum + m.weightGrams, 0);
+  const hasPouch = selectedIds.has("pochette");
+  const loadedWeightGrams = hasPouch ? totalWeightGrams + CATALOG.pouchLoadedExtraGrams : null;
   const totalAutonomyHours = Math.max(
     12,
     CATALOG.base.autonomyHours +
@@ -123,10 +152,12 @@ export function computeConfiguration(selectedIds) {
   );
 
   let tierName = "Base Signal R1";
+  let shortTierLabel = "Base";
   let surveyVersionCode = "base-49";
 
   if (allSelected) {
     tierName = "Pack Pro Complet";
+    shortTierLabel = "Pack Pro";
     surveyVersionCode = "pro-139";
   } else if (
     activeModules.length === 2 &&
@@ -134,12 +165,15 @@ export function computeConfiguration(selectedIds) {
     selectedIds.has("pochette")
   ) {
     tierName = "Pack Urbain";
+    shortTierLabel = "Urbain";
     surveyVersionCode = "urbain-94";
   } else if (activeModules.length === 1 && selectedIds.has("clignotants")) {
     tierName = "Base + Clignotants";
+    shortTierLabel = "Base+Cligno";
     surveyVersionCode = "clignotants-74";
   } else if (activeModules.length > 0) {
     tierName = "Configuration sur mesure";
+    shortTierLabel = "Sur mesure";
     surveyVersionCode = "sur-mesure";
   }
 
@@ -152,12 +186,16 @@ export function computeConfiguration(selectedIds) {
     separateEquivalentTtc,
     savingsVsSeparateTtc,
     totalWeightGrams,
+    loadedWeightGrams,
+    climbImpactEmpty: computeClimbImpact(totalWeightGrams),
+    climbImpactLoaded: loadedWeightGrams ? computeClimbImpact(loadedWeightGrams) : null,
     totalAutonomyHours,
     hasGps: selectedIds.has("gps"),
     hasAxs: selectedIds.has("adaptateur_axs"),
-    hasPouch: selectedIds.has("pochette"),
+    hasPouch,
     hasTurnSignals: selectedIds.has("clignotants"),
     tierName,
+    shortTierLabel,
     surveyVersionCode,
   };
 }

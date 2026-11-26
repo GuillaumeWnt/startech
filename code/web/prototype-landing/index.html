@@ -120,9 +120,9 @@
             <!-- COLONNE GAUCHE : SCÈNE 3D INTERACTIVE -->
             <div class="stage-shell">
               <div class="stage-hud-top">
-                <span id="render-mode-badge" class="render-badge">● Initialisation Studio 3D…</span>
-                <div id="active-modules-hud" class="hud-tags" aria-label="Modules montés">
-                  <span class="hud-tag hud-tag-base">Base 49 €</span>
+                <span id="render-mode-badge" class="render-badge">● Studio 3D WebGL</span>
+                <div id="active-modules-hud" class="hud-tags" aria-label="Configuration et poids en direct">
+                  <span class="hud-tag hud-tag-summary">Base 49 € · 75 g</span>
                 </div>
                 <button
                   type="button"
@@ -222,7 +222,7 @@
                   <div class="metric-box">
                     <span class="metric-label">Poids total</span>
                     <strong id="total-weight" class="metric-value">75 g</strong>
-                    <span class="metric-sub">sur tige de selle</span>
+                    <span id="weight-sub" class="metric-sub">sur tige de selle</span>
                   </div>
                   <div class="metric-box">
                     <span class="metric-label">Autonomie</span>
@@ -497,7 +497,8 @@
                 <h3>Base Signal R1</h3>
                 <div class="tier-price-line">
                   <span class="tier-price">49 €</span>
-                  <span class="price-tax">TTC · 75 g</span>
+                  <span class="price-tax">TTC</span>
+                  <span class="tier-weight-pill">75 g à vide</span>
                 </div>
                 <ul class="tier-list">
                   <li>Feu stop automatique IMU 6 axes (mode fixe conforme FR/DE/BE)</li>
@@ -521,7 +522,8 @@
                 <h3>Pack Urbain</h3>
                 <div class="tier-price-line">
                   <span class="tier-price">94 €</span>
-                  <span class="price-tax">TTC · 180 g</span>
+                  <span class="price-tax">TTC</span>
+                  <span class="tier-weight-pill">180 g à vide · ~350 g chargé</span>
                 </div>
                 <ul class="tier-list">
                   <li>Toute la Base Signal R1 (49 €)</li>
@@ -546,7 +548,8 @@
                 <div class="tier-price-line">
                   <span class="price-struck">154 €</span>
                   <span class="tier-price">139 €</span>
-                  <span class="price-tax">TTC · 225 g</span>
+                  <span class="price-tax">TTC</span>
+                  <span class="tier-weight-pill">225 g à vide · ~395 g chargé</span>
                 </div>
                 <ul class="tier-list">
                   <li>Tous les modules inclus : Base + Clignotants + Pochette + Dock AXS + GPS</li>
@@ -582,6 +585,12 @@
                   <td>~210 € (feu/cligno + sacoche + GPS)</td>
                   <td>49 € (évolutif à la carte)</td>
                   <td class="compare-highlight">139 € (-71 € vs séparé)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Poids total sur tige de selle</th>
+                  <td>~280–340 g à vide (3 blocs + supports)</td>
+                  <td><strong>75 g</strong> (ultraléger route/perf)</td>
+                  <td class="compare-highlight">225 g à vide (~395 g chargé)</td>
                 </tr>
                 <tr>
                   <th scope="row">Supports sur la tige de selle</th>
@@ -788,7 +797,17 @@
         <div>
           <h3>Votre configuration actuelle</h3>
           <ul id="specs-summary-list" class="dialog-list"></ul>
-          <p id="specs-summary-total"></p>
+          <p id="specs-summary-total" class="dialog-total-line"></p>
+          <p id="specs-weight-detail" class="dialog-weight-detail"></p>
+        </div>
+
+        <div class="dialog-physics-card" id="specs-physics-box">
+          <div class="dialog-physics-head">
+            <span class="section-kicker">Impact réel du poids · Côte 7 % sur 10 km</span>
+            <span class="dialog-physics-ref">Étude ingénieur : impact-poids-cycliste.md</span>
+          </div>
+          <div class="dialog-physics-grid" id="specs-physics-metrics"></div>
+          <p id="specs-physics-note" class="dialog-physics-note"></p>
         </div>
 
         <div class="dialog-specs-grid">

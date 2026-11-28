@@ -1,24 +1,23 @@
-# Site Web & Studio Prétotype 3D (`code/web/`)
+# Site Web Scrollytelling 3D (`code/web/`)
 
-Ce dossier héberge la **landing page et le configurateur 3D temps réel** du projet Startech (**Signal R1 — Plateforme Arrière Modulaire pour Vélo**), conçu pour les tests marché face-à-face (**Devoir 2 / GOTB Vague 2**) sans aucune installation Node/build requise.
+Ce dossier héberge la **page vitrine éditoriale & configurateur 3D temps réel** du projet Startech (**SIGNAL R1 — Feu Arrière Modulaire pour Vélo**), exploitant directement les **vrais modèles Blender `.glb` (Draco)** et les **photographies terrain WebP** sans aucune étape de build Node requise.
 
 ---
 
 ## 1. Architecture de `prototype-landing/`
 
-| Fichier | Rôle |
+| Chemin | Rôle |
 | :--- | :--- |
-| [`prototype-landing/index.html`](prototype-landing/index.html) | Structure sémantique HTML5, `<script type="importmap">` Three.js ESM, configurateur modulaire, tableau comparatif, sondage Vague 2 et modale native `<dialog>` fiche technique. |
-| [`prototype-landing/styles.css`](prototype-landing/styles.css) | Design system studio sombre (`@layer`, tokens CSS 4 niveaux, `color-scheme`, container queries `@container`, sélecteurs `:has()`, validation `:user-invalid`, transitions top-layer `@starting-style`, scroll-driven animations avec fallbacks et support Forced Colors Mode). |
-| [`prototype-landing/config.js`](prototype-landing/config.js) | Catalogue modulaire unique côté front-end (aligné sur [`projet/06-finance-et-entonnoirs/hypotheses-financieres.yaml`](../../projet/06-finance-et-entonnoirs/hypotheses-financieres.yaml)) : Base **49 € TTC** + 4 modules à la carte + détection automatique de la remise **Pack Pro Complet (139 € TTC au lieu de 154 €)**. |
-| [`prototype-landing/scene3d.js`](prototype-landing/scene3d.js) | Moteur 3D temps réel Three.js (`OrbitControls`, environnement studio PMREM procédural, tige de selle carbone inclinée 73° + selle, montage/démontage animé de chaque module, vue intérieure transparente X-Ray de la pochette, vue éclatée CAO, bascule Studio Nuit / Clair) + **fallback vectoriel 2.5D synchronisé** en cas d'absence de WebGL ou d'accès hors-ligne. |
-| [`prototype-landing/app.js`](prototype-landing/app.js) | Orchestration du configurateur, compteurs en direct (prix TTC, poids g, autonomie h, économie vs achat séparé ~210 €), pré-remplissage automatique du sondage Vague 2, validation accessible ARIA, stockage local (`localStorage`) et export `.local.csv` conforme RGPD. |
+| [`prototype-landing/index.html`](prototype-landing/index.html) | Structure éditoriale scrollytelling (7 chapitres + galerie photo plein cadre + triptyque 3 colonnes + sondage Vague 2 + modale native `<dialog>`), `<script type="importmap">` Three.js ESM. |
+| [`prototype-landing/styles.css`](prototype-landing/styles.css) | Direction artistique industrielle épurée : noir mat pur (`#111111`), display crème (`#F0ECE3`), accent signal unique (`#FF421A`), zéro carte/bordure dashboard, `@layer`, `color-scheme`, progression CSS `scroll()`, transitions top-layer `@starting-style`, validation `:user-invalid` et Forced Colors Mode. |
+| [`prototype-landing/scene3d.js`](prototype-landing/scene3d.js) | Canvas WebGL fixe plein écran (`alpha: true`) chargeant [`assets/models/velo-stop-modele.glb`](prototype-landing/assets/models/velo-stop-modele.glb) via `GLTFLoader` + `DRACOLoader` + `RoomEnvironment`. Gère l'interpolation continue 60 FPS des 7 chapitres (porte arrière articulée, tiroir batterie LiPo, séparation pochette/kit crevaison, capot AXS, caches affleurants, LED émissives), le **drag-to-spin libre** sans bloquer le scroll, les **6 callouts 2D projetés en temps réel** et le fallback photo studio WebP. |
+| [`prototype-landing/config.js`](prototype-landing/config.js) | Source front-end unique du catalogue modulaire (alignée sur [`projet/06-finance-et-entonnoirs/hypotheses-financieres.yaml`](../../projet/06-finance-et-entonnoirs/hypotheses-financieres.yaml)) et des coefficients physiques côte 7 % (alignés sur [`projet/01-ideation/impact-poids-cycliste.md`](../../projet/01-ideation/impact-poids-cycliste.md)). |
+| [`prototype-landing/app.js`](prototype-landing/app.js) | Moteur de progression de scroll, synchronisation du configurateur libre minimaliste (`49 €` → `139 €` Pack Pro, `75 g` → `225 g` / `~395 g` chargé), démos live (`STOP`, clignotants G/D, ouverture kit pochette), modale datasheet `<dialog>` et sondage Vague 2 (`localStorage` + export `.local.csv` RGPD). |
+| [`prototype-landing/assets/`](prototype-landing/assets/) | Modèles `.glb` Draco (`assets/models/`) et photographies/rendus optimisés WebP + JPG (`assets/photos/`). |
 
 ---
 
-## 2. Comment lancer le site localement ?
-
-### Méthode A — Avec le terminal Python (`uv`, recommandée)
+## 2. Lancer le site localement
 
 Depuis la racine du dépôt (`c:\Users\guill\dev\M1\startech`) :
 
@@ -26,37 +25,26 @@ Depuis la racine du dépôt (`c:\Users\guill\dev\M1\startech`) :
 uv run python -m http.server 8000 --bind 127.0.0.1 --directory code/web/prototype-landing
 ```
 
-- Ouvre ensuite **`http://127.0.0.1:8000/`** dans Chrome, Edge ou Firefox.
-- Le terminal reste volontairement actif tant que le serveur tourne ; appuie sur **`Ctrl + C`** pour l'arrêter.
+- Ouvrir **`http://127.0.0.1:8000/`** dans Chrome, Edge ou Firefox (`Ctrl + C` pour arrêter).
+- Ou clic droit sur `code/web/prototype-landing/index.html` → **Show Preview** (extension VS Code Live Preview).
 
-### Méthode B — Dans VS Code avec Live Preview
-
-1. Assure-toi que l'extension **Live Preview** (`ms-vscode.live-server`) est installée.
-2. Fais un clic droit sur `code/web/prototype-landing/index.html` → **Show Preview**.
-
-> **Note importante :** ne pas ouvrir `index.html` en double-cliquant directement en `file://`, car les modules JavaScript ES (`<script type="module">`) exigent un serveur HTTP local (`http://127.0.0.1:...` ou Live Preview).
+> **Important :** les modules ES et le chargement HTTP des `.glb` exigent un serveur HTTP local (`127.0.0.1`), pas une ouverture directe `file://`.
 
 ---
 
-## 3. Fonctionnalités du configurateur 3D temps réel
+## 3. Séquence de scrollytelling 3D
 
-- **Prix d'appel clair (« À partir de 49 € TTC ») & poids en direct :** démarre sur la **Base Signal R1** (`75 g`, `24 h` : feu stop IMU 6 axes + collier alu CNC + témoin 4 LED + USB-C) avec suivi temps réel du poids dans le **HUD 3D** (`Base 49 € · 75 g` → `Pack Pro 139 € · 225 g`), les cartes paliers, le tableau comparatif et la modale **Fiche technique** (distinction poids à vide vs chargé `~395 g` quand la pochette est montée + impact physique calculé sur côte 7 % / 10 km amateur vs pro, aligné sur [`projet/01-ideation/impact-poids-cycliste.md`](../../projet/01-ideation/impact-poids-cycliste.md)).
-- **Assemblage animé à la carte :**
-  - **+ Clignotants & télécommande (+25 € / +35 g)** : ailettes chevrons ambre G/D + télécommande guidon sans fil.
-  - **+ Pochette étanche clippable (+20 € / +70 g)** : sacoche Cordura 0,5 L sous le boîtier avec **Vue intérieure transparente** révélant chambre à air enroulée, démonte-pneus et cartouche CO2.
-  - **+ Adaptateur batterie SRAM AXS (+15 € / +20 g)** : dock supérieur verrouillé + cartouche AXS secours mutuel (+6 h).
-  - **+ Module GPS antivol (+45 € / +25 g)** : module GNSS/LTE-M + alarme 85 dB + halo radar cyan (1re année incluse puis 29 €/an).
-- **Remise Pack Pro automatique :** lorsque les 4 modules sont cochés, le prix passe automatiquement de **154 €** (barré) à **139 € TTC** (-15 € bundle, soit -71 € vs ~210 € d'achat séparé).
-- **Commandes de démonstration en direct :** rotation 360° souris/tactile, **Freiner (STOP)**, **Clignotant G / D**, **Vue intérieure pochette**, **Vue éclatée CAO**, **Studio Nuit / Clair**, **Réinitialiser vue** et **Pause animations**.
-
----
-
-## 4. Remplacer le modèle 3D procédural par un export Blender `.glb` (Évolution future)
-
-Lorsque le modèle définitif sera exporté dans `code/3d/exports/velo-stop-modele.glb` (avec sous-objets nommés par module selon `code/3d/brief-blender.md`), il pourra être chargé directement dans `scene3d.js` via `GLTFLoader` (`three/addons/loaders/GLTFLoader.js`) en réutilisant la même interface `updateState(appState)`.
+1. **Hero (`0 %`) :** wordmark géant `SIGNAL` derrière le Pack Pro assemblé centré + specs mono en pied de page ; glisser librement à la souris ou au doigt pour tourner le modèle à tout moment.
+2. **01 · Intérieur :** explosion fluide de la géométrie Blender (porte arrière ouverte, tiroir LiPo sorti, pochette scindée révélant chambre à air / CO2 / démonte-pneus, capot AXS ouvert) avec **6 callouts numérotés (`01` à `06`)** projetés depuis la 3D.
+3. **02 · La Base (`49 € TTC · 75 g`) :** repli sur `mod_base` seul + test **Freiner (STOP)** en live sur le matériau LED rouge.
+4. **03 · Clignotants (`+25 €`) :** glissement latéral des ailettes chevrons ambre + télécommande guidon avec tests **◄ Gauche / Droite ►**.
+5. **04 · Pochette (`+20 €`) :** clipsage de la sacoche Cordura 0,5 L sous le boîtier + bouton d'ouverture du kit intérieur.
+6. **05 · AXS & GPS (`+15 € / +45 €`) :** verrouillage supérieur du dock SRAM AXS et du module GNSS 85 dB (Pack Pro **139 € TTC** au lieu de 154 €).
+7. **06 · Configurer :** pastilles minimalistes pour assembler librement les modules en direct, avec prix, poids à vide/chargé, impact côte 7 % et accès à la modale Fiche technique complète.
+8. **Galerie photo & Sondage V2 :** effacement doux du canvas 3D vers la photo plein cadre nocturne, le triptyque 3 colonnes et le sondage local RGPD pré-rempli.
 
 ---
 
-## 5. Publication en ligne (Non activée à ce stade)
+## 4. Publication en ligne
 
-Aucun déploiement en ligne (Spacefast ou autre hébergeur) n'est effectué pour le moment : le site reste 100 % local pour les revues équipe et les entretiens terrain.
+Aucun déploiement en ligne (Spacefast ou autre) n'est déclenché : le prétotype reste 100 % local pour les entretiens terrain et les revues équipe.

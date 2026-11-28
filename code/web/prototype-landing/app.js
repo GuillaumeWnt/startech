@@ -1,5 +1,5 @@
 import { CATALOG, computeConfiguration } from "./config.js";
-import { createProductStage } from "./scene3d.js";
+import { createScrollytellingStage, clamp, lerp, smoothstep } from "./scene3d.js";
 
 const STORAGE_KEY = "startech_velo_pretotype_v2";
 const euroFmt = new Intl.NumberFormat("fr-BE", { maximumFractionDigits: 0 });
@@ -8,59 +8,68 @@ const decFmt = new Intl.NumberFormat("fr-BE", {
   maximumFractionDigits: 2,
 });
 
-// --- État global du Studio & Configurateur ---
-const appState = {
-  modules: new Set(), // État initial : Base seule (49 € TTC)
+// =============================================================================
+// 1. ÉTAT APPLICATIF
+// =============================================================================
+const state = {
+  // Configuration libre (Chapitre 6 + Sondage V2) — démarre sur Base 49 €
+  configModules: new Set(),
+  // Tests interactifs en direct dans les chapitres & configurateur
   braking: false,
-  turnSignal: null, // null | "left" | "right"
-  exploded: false,
-  pouchXray: false,
-  lighting: "night", // "night" | "studio"
-  motionPaused: false,
+  turnSignal: null, // null | 'left' | 'right'
+  pouchOpenDemo: false,
+  configExploded: false,
+  // Suivi édition utilisateur du prix max sondage
   userEditedPriceMax: false,
+  // Chapitre actif courant (0..6 ou 'gallery')
+  activeChapter: "hero",
 };
 
 let stageApi = null;
 
-// --- Références DOM ---
+// =============================================================================
+// 2. RÉFÉRENCES DOM
+// =============================================================================
 const els = {
-  canvasHost: document.getElementById("scene-canvas-host"),
-  fallbackHost: document.getElementById("scene-fallback-host"),
-  renderBadge: document.getElementById("render-mode-badge"),
-  activeModulesHud: document.getElementById("active-modules-hud"),
-  signalStatusPill: document.getElementById("signal-status-pill"),
+  stageCanvasHost: document.getElementById("stage-canvas-host"),
+  stageFallback: document.getElementById("stage-fallback"),
+  calloutSvg: document.getElementById("callout-svg"),
+  calloutNodes: document.getElementById("callout-nodes"),
+  heroWordmark: document.getElementById("hero-wordmark"),
+  storyTrack: document.getElementById("story-track"),
+  gallerySection: document.getElementById("galerie"),
 
-  // Contrôles de scène 3D
-  btnBrake: document.getElementById("btn-brake"),
-  btnLeft: document.getElementById("btn-left"),
-  btnRight: document.getElementById("btn-right"),
-  btnXray: document.getElementById("btn-xray"),
-  btnExplode: document.getElementById("btn-explode"),
-  btnLighting: document.getElementById("btn-lighting"),
-  btnResetCam: document.getElementById("btn-reset-cam"),
-  btnPauseMotion: document.getElementById("btn-pause-motion"),
+  // Navbar
+  navLinks: document.querySelectorAll(".top-nav a[data-nav]"),
+  resetSpinBtn: document.getElementById("btn-reset-spin"),
+  navCta: document.getElementById("nav-cta"),
 
-  // Compteurs temps réel
-  tierName: document.getElementById("config-tier-name"),
-  bundleBadge: document.getElementById("bundle-badge"),
-  priceStruck: document.getElementById("price-struck"),
-  totalPrice: document.getElementById("total-price"),
-  gpsSubNote: document.getElementById("gps-sub-note"),
-  totalWeight: document.getElementById("total-weight"),
-  weightSub: document.getElementById("weight-sub"),
-  totalAutonomy: document.getElementById("total-autonomy"),
-  totalSavings: document.getElementById("total-savings"),
-  savingsContext: document.getElementById("savings-context"),
+  // Contrôles interactifs des chapitres
+  btnDemoBrake: document.getElementById("btn-demo-brake"),
+  brakeLiveLabel: document.getElementById("brake-live-label"),
+  btnDemoLeft: document.getElementById("btn-demo-left"),
+  btnDemoRight: document.getElementById("btn-demo-right"),
+  btnDemoPouch: document.getElementById("btn-demo-pouch"),
 
-  // Modale fiche technique
+  // Configurateur libre minimaliste (Chapitre 6)
+  cfgHeadline: document.getElementById("cfg-headline"),
+  cfgStruck: document.getElementById("cfg-struck"),
+  cfgSubline: document.getElementById("cfg-subline"),
+  cfgPhysicsLine: document.getElementById("cfg-physics-line"),
+  cfgGpsNote: document.getElementById("cfg-gps-note"),
+  cfgBtnBrake: document.getElementById("cfg-btn-brake"),
+  cfgBtnLeft: document.getElementById("cfg-btn-left"),
+  cfgBtnRight: document.getElementById("cfg-btn-right"),
+  cfgBtnExplode: document.getElementById("cfg-btn-explode"),
+
+  // Modale native <dialog> Fiche technique
   specsDialog: document.getElementById("specs-dialog"),
-  openSpecsBtn: document.getElementById("open-specs-btn"),
+  openSpecsBtns: document.querySelectorAll('[commandfor="specs-dialog"]'),
   specsCloseBtn: document.getElementById("specs-close-btn"),
   specsSummaryList: document.getElementById("specs-summary-list"),
   specsSummaryTotal: document.getElementById("specs-summary-total"),
   specsWeightDetail: document.getElementById("specs-weight-detail"),
   specsPhysicsMetrics: document.getElementById("specs-physics-metrics"),
-  specsPhysicsNote: document.getElementById("specs-physics-note"),
 
   // Formulaire Sondage Vague 2
   form: document.getElementById("pretotype-form"),
@@ -74,7 +83,7 @@ const els = {
   savedCountBadge: document.getElementById("saved-count-badge"),
 };
 
-// --- Annonceur live unique (accessible-error-announcement + live feedback) ---
+// Annonceur ARIA polite unique (guide accessible-error-announcement)
 const politeAnnouncer = document.createElement("div");
 politeAnnouncer.setAttribute("aria-live", "polite");
 politeAnnouncer.className = "visually-hidden";
@@ -83,7 +92,7 @@ document.body.append(politeAnnouncer);
 let announceTimer = 0;
 let announcedField = null;
 
-function announcePolite(message, delayMs = 200) {
+function announcePolite(message, delayMs = 220) {
   window.clearTimeout(announceTimer);
   politeAnnouncer.textContent = "";
   announceTimer = window.setTimeout(() => {
@@ -92,57 +101,343 @@ function announcePolite(message, delayMs = 200) {
 }
 
 // =============================================================================
-// 1. SYNCHRONISATION CONFIGURATEUR ↔ 3D ↔ SONDAGE V2
+// 3. CHORÉGRAPHIE DE SCROLLYTELLING CONTINUE (60 FPS)
 // =============================================================================
-function syncCheckboxesFromState() {
+const chapterEls = Array.from(document.querySelectorAll("[data-chapter]"));
+
+/**
+ * Calcule l'état 3D cible à partir de la progression fluide sur les 7 chapitres.
+ * Index 0: Hero | 1: Intérieur (explosé) | 2: Base | 3: Clignotants
+ * Index 4: Pochette | 5: AXS & GPS | 6: Configurateur libre
+ */
+function getChapterKeyframe(idx) {
+  const cfg = state.configModules;
+  switch (idx) {
+    case 0: // Hero plein écran — Pack Pro compact centré sur le wordmark géant
+      return {
+        rotY: -0.44,
+        rotX: 0.08,
+        camDist: 0.61,
+        camY: 0.025,
+        shiftScreenX: 0,
+        showBike: 1,
+        showCligno: 1,
+        showRemote: 0,
+        showPochette: 1,
+        showAxs: 1,
+        showGps: 1,
+        explode: 0,
+        pouchOpen: 0,
+        calloutOpacity: 0,
+      };
+    case 1: // 01 · Intérieur — Vue explosée complète + 6 callouts numérotés
+      return {
+        rotY: -0.56,
+        rotX: 0.12,
+        camDist: 0.80,
+        camY: -0.022,
+        shiftScreenX: 0.105,
+        showBike: 1,
+        showCligno: 1,
+        showRemote: 1,
+        showPochette: 1,
+        showAxs: 1,
+        showGps: 1,
+        explode: 1,
+        pouchOpen: 1,
+        calloutOpacity: 1,
+      };
+    case 2: // 02 · La Base (49 €, 75 g) — Boîtier principal seul rapproché
+      return {
+        rotY: -0.32,
+        rotX: 0.06,
+        camDist: 0.37,
+        camY: 0.025,
+        shiftScreenX: 0.058,
+        showBike: 1,
+        showCligno: 0,
+        showRemote: 0,
+        showPochette: 0,
+        showAxs: 0,
+        showGps: 0,
+        explode: 0,
+        pouchOpen: 0,
+        calloutOpacity: 0,
+      };
+    case 3: // 03 · Clignotants (+25 €) — Ailettes + télécommande guidon
+      return {
+        rotY: -0.18,
+        rotX: 0.08,
+        camDist: 0.45,
+        camY: 0.02,
+        shiftScreenX: 0.068,
+        showBike: 1,
+        showCligno: 1,
+        showRemote: 1,
+        showPochette: 0,
+        showAxs: 0,
+        showGps: 0,
+        explode: 0,
+        pouchOpen: 0,
+        calloutOpacity: 0,
+      };
+    case 4: // 04 · Pochette étanche (+20 €) — Sacoche Cordura clipsée dessous
+      return {
+        rotY: -0.62,
+        rotX: -0.08,
+        camDist: state.pouchOpenDemo ? 0.68 : 0.54,
+        camY: state.pouchOpenDemo ? -0.052 : -0.025,
+        shiftScreenX: 0.072,
+        showBike: 1,
+        showCligno: 1,
+        showRemote: 0,
+        showPochette: 1,
+        showAxs: 0,
+        showGps: 0,
+        explode: 0,
+        pouchOpen: state.pouchOpenDemo ? 1 : 0,
+        calloutOpacity: 0,
+      };
+    case 5: // 05 · AXS & GPS (+15 € / +45 €) — Pack Pro Complet 139 €
+      return {
+        rotY: -0.46,
+        rotX: 0.24,
+        camDist: 0.55,
+        camY: 0.035,
+        shiftScreenX: 0.072,
+        showBike: 1,
+        showCligno: 1,
+        showRemote: 0,
+        showPochette: 1,
+        showAxs: 1,
+        showGps: 1,
+        explode: 0,
+        pouchOpen: 0,
+        calloutOpacity: 0,
+      };
+    case 6: // 06 · Configurateur libre — Suit les interrupteurs utilisateur
+    default:
+      return {
+        rotY: -0.46,
+        rotX: 0.12,
+        camDist: state.configExploded ? 0.74 : cfg.has("pochette") ? 0.62 : 0.48,
+        camY: cfg.has("pochette") ? 0.02 : 0.028,
+        shiftScreenX: 0.08,
+        showBike: 1,
+        showCligno: cfg.has("clignotants") ? 1 : 0,
+        showRemote: cfg.has("clignotants") && state.configExploded ? 1 : 0,
+        showPochette: cfg.has("pochette") ? 1 : 0,
+        showAxs: cfg.has("adaptateur_axs") ? 1 : 0,
+        showGps: cfg.has("gps") ? 1 : 0,
+        explode: state.configExploded ? 1 : 0,
+        pouchOpen: state.configExploded && cfg.has("pochette") ? 1 : 0,
+        calloutOpacity: 0,
+      };
+  }
+}
+
+function mixKeyframes(a, b, t) {
+  const s = smoothstep(0, 1, t);
+  return {
+    rotY: lerp(a.rotY, b.rotY, s),
+    rotX: lerp(a.rotX, b.rotX, s),
+    camDist: lerp(a.camDist, b.camDist, s),
+    camY: lerp(a.camY, b.camY, s),
+    shiftScreenX: lerp(a.shiftScreenX, b.shiftScreenX, s),
+    showBike: lerp(a.showBike, b.showBike, s),
+    showCligno: lerp(a.showCligno, b.showCligno, s),
+    showRemote: lerp(a.showRemote, b.showRemote, s),
+    showPochette: lerp(a.showPochette, b.showPochette, s),
+    showAxs: lerp(a.showAxs, b.showAxs, s),
+    showGps: lerp(a.showGps, b.showGps, s),
+    explode: lerp(a.explode, b.explode, s),
+    pouchOpen: lerp(a.pouchOpen, b.pouchOpen, s),
+    calloutOpacity: lerp(a.calloutOpacity, b.calloutOpacity, s),
+  };
+}
+
+function updateScrollChoreography() {
+  const vh = Math.max(1, window.innerHeight);
+  const scrollY = window.scrollY;
+
+  // Position continue sur la suite des 7 chapitres (0.0 -> 6.0)
+  let continuousIdx = 0;
+  for (let i = 0; i < chapterEls.length; i++) {
+    const el = chapterEls[i];
+    const top = el.offsetTop;
+    const height = Math.max(1, el.offsetHeight);
+    if (scrollY >= top) {
+      continuousIdx = i + clamp((scrollY - top) / height, 0, 1);
+    }
+  }
+  continuousIdx = clamp(continuousIdx, 0, chapterEls.length - 1);
+
+  const i0 = Math.floor(continuousIdx);
+  const i1 = Math.min(chapterEls.length - 1, i0 + 1);
+  const frac = continuousIdx - i0;
+
+  // Plateau confortable au centre de chaque chapitre (transition fluide entre 55% et 100%)
+  const blend = smoothstep(0.42, 0.96, frac);
+  const frame = mixKeyframes(getChapterKeyframe(i0), getChapterKeyframe(i1), blend);
+
+  // Effacement progressif du wordmark géant du Hero dès le début du scroll
+  if (els.heroWordmark) {
+    const heroFade = 1 - smoothstep(0.05, 0.48, continuousIdx);
+    els.heroWordmark.style.opacity = heroFade.toFixed(3);
+  }
+
+  // Effacement doux du canvas 3D fixe lorsque la galerie photo entre dans le viewport
+  let stageOpacity = 1;
+  if (els.gallerySection) {
+    const rect = els.gallerySection.getBoundingClientRect();
+    stageOpacity = smoothstep(vh * 0.25, vh * 0.92, rect.top);
+  }
+
+  // Chapitre actif pour la barre de navigation
+  const roundedIdx = Math.round(continuousIdx);
+  const chapterKey =
+    stageOpacity < 0.3 ? "galerie" : chapterEls[roundedIdx]?.dataset.chapter || "hero";
+
+  if (chapterKey !== state.activeChapter) {
+    state.activeChapter = chapterKey;
+    updateNavActive(chapterKey);
+    // Clignotant démonstration automatique doux à l'entrée du chapitre 3 (si rien d'actif)
+    if (chapterKey === "clignotants" && state.turnSignal === null) {
+      state.turnSignal = "left";
+      updateDemoButtonsUi();
+    } else if (chapterKey !== "clignotants" && chapterKey !== "configurer" && state.turnSignal) {
+      state.turnSignal = null;
+      updateDemoButtonsUi();
+    }
+  }
+
+  stageApi?.updateTarget({
+    ...frame,
+    stageOpacity,
+    braking: state.braking,
+    turnSignal: state.turnSignal,
+  });
+}
+
+function updateNavActive(chapterKey) {
+  let navTarget = "";
+  if (chapterKey === "interieur") navTarget = "interieur";
+  else if (["base", "clignotants", "pochette", "axs-gps"].includes(chapterKey)) navTarget = "modules";
+  else if (chapterKey === "configurer") navTarget = "configurer";
+  else if (chapterKey === "galerie") navTarget = "galerie";
+
+  els.navLinks.forEach((link) => {
+    const isCurrent = link.dataset.nav === navTarget;
+    if (isCurrent) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+// =============================================================================
+// 4. SYNCHRONISATION CONFIGURATEUR ↔ MODALE DATASHEET ↔ SONDAGE V2
+// =============================================================================
+function updateDemoButtonsUi() {
+  els.btnDemoBrake?.setAttribute("aria-pressed", String(state.braking));
+  els.cfgBtnBrake?.setAttribute("aria-pressed", String(state.braking));
+  if (els.brakeLiveLabel) {
+    els.brakeLiveLabel.textContent = state.braking
+      ? "STOP ACTIF · Pleine puissance LED rouge"
+      : "Position · 75 g · +1,19 s Pro / +3,44 s Amateur (côte 7 %)";
+  }
+
+  const leftOn = state.turnSignal === "left";
+  const rightOn = state.turnSignal === "right";
+  els.btnDemoLeft?.setAttribute("aria-pressed", String(leftOn));
+  els.btnDemoRight?.setAttribute("aria-pressed", String(rightOn));
+  els.cfgBtnLeft?.setAttribute("aria-pressed", String(leftOn));
+  els.cfgBtnRight?.setAttribute("aria-pressed", String(rightOn));
+
+  els.btnDemoPouch?.setAttribute("aria-pressed", String(state.pouchOpenDemo));
+  if (els.btnDemoPouch) {
+    els.btnDemoPouch.textContent = state.pouchOpenDemo
+      ? "Refermer la pochette"
+      : "Ouvrir le kit intérieur";
+  }
+
+  els.cfgBtnExplode?.setAttribute("aria-pressed", String(state.configExploded));
+}
+
+function renderConfigurationUi() {
   for (const mod of CATALOG.modules) {
     const input = document.getElementById(mod.inputId);
-    if (input) {
-      input.checked = appState.modules.has(mod.id);
-    }
-    const statusText = document.querySelector(`[data-module-state="${mod.id}"]`);
-    if (statusText) {
-      const on = appState.modules.has(mod.id);
-      statusText.textContent = on ? "✓ Monté" : "+ Ajouter";
+    if (input) input.checked = state.configModules.has(mod.id);
+  }
+
+  const cfg = computeConfiguration(state.configModules);
+
+  // Titre monumental style BLIP ("Base · 49 €" -> "Pack Pro · 139 €")
+  if (els.cfgHeadline) {
+    els.cfgHeadline.textContent = `${cfg.tierName} · ${euroFmt.format(cfg.finalPriceTtc)} €`;
+  }
+  if (els.cfgStruck) {
+    if (cfg.bundleDiscountTtc > 0) {
+      els.cfgStruck.hidden = false;
+      els.cfgStruck.innerHTML = `<s>${euroFmt.format(cfg.aLaCartePriceTtc)} €</s> · -${
+        cfg.bundleDiscountTtc
+      } € Pack Pro`;
+    } else {
+      els.cfgStruck.hidden = true;
     }
   }
+  if (els.navCta) {
+    els.navCta.textContent = `Tester · ${euroFmt.format(cfg.finalPriceTtc)} €`;
+  }
+
+  // Sous-lignes télémétrie & impact physique côte 7 %
+  if (els.cfgSubline) {
+    const weightTxt = cfg.loadedWeightGrams
+      ? `${cfg.totalWeightGrams} g à vide (~${cfg.loadedWeightGrams} g chargé)`
+      : `${cfg.totalWeightGrams} g sur tige de selle`;
+    const autoTxt = cfg.hasAxs
+      ? `${cfg.totalAutonomyHours} h (avec secours AXS)`
+      : `${cfg.totalAutonomyHours} h USB-C`;
+    els.cfgSubline.textContent = `${weightTxt} · Autonomie ${autoTxt} · Économie -${euroFmt.format(
+      cfg.savingsVsSeparateTtc
+    )} € vs ~${euroFmt.format(cfg.separateEquivalentTtc)} € séparé.`;
+  }
+
+  if (els.cfgPhysicsLine) {
+    const e = cfg.climbImpactEmpty;
+    const loadedPart = cfg.climbImpactLoaded
+      ? ` · Chargé : +${decFmt.format(cfg.climbImpactLoaded.amateurSec)} s / +${decFmt.format(
+          cfg.climbImpactLoaded.proSec
+        )} s`
+      : "";
+    els.cfgPhysicsLine.textContent = `Impact côte 7 % (10 km) : +${decFmt.format(
+      e.amateurSec
+    )} s Amateur · +${decFmt.format(e.proSec)} s Pro${loadedPart}`;
+  }
+
+  if (els.cfgGpsNote) {
+    els.cfgGpsNote.hidden = !cfg.hasGps;
+  }
+
+  // Préréglages actifs
+  document.querySelectorAll("[data-preset]").forEach((btn) => {
+    const preset = CATALOG.presets[btn.dataset.preset];
+    if (!preset) return;
+    const match =
+      preset.modules.length === state.configModules.size &&
+      preset.modules.every((id) => state.configModules.has(id));
+    btn.setAttribute("aria-pressed", String(match));
+  });
+
+  // Mise à jour Modale Fiche technique
+  updateSpecsDialog(cfg);
+
+  // Mise à jour Sondage Prétotype V2
+  syncSurveyWithConfiguration(cfg);
+
+  // Synchroniser scène 3D
+  updateScrollChoreography();
 }
 
-function updateSignalButtonsUi() {
-  els.btnBrake?.setAttribute("aria-pressed", String(appState.braking));
-  els.btnLeft?.setAttribute("aria-pressed", String(appState.turnSignal === "left"));
-  els.btnRight?.setAttribute("aria-pressed", String(appState.turnSignal === "right"));
-  els.btnXray?.setAttribute("aria-pressed", String(appState.pouchXray));
-  els.btnExplode?.setAttribute("aria-pressed", String(appState.exploded));
-  els.btnLighting?.setAttribute("aria-pressed", String(appState.lighting === "studio"));
-
-  if (els.btnLighting) {
-    els.btnLighting.textContent =
-      appState.lighting === "studio" ? "☀ Studio Clair" : "☾ Studio Nuit";
-  }
-  if (els.btnExplode) {
-    els.btnExplode.textContent = appState.exploded ? "Assemblage compact" : "Vue éclatée";
-  }
-  if (els.btnPauseMotion) {
-    // Pas d'aria-pressed quand le libellé change (motion / WCAG 2.2.2)
-    els.btnPauseMotion.textContent = appState.motionPaused ? "▶ Reprendre anim." : "⏸ Pause anim.";
-  }
-
-  // Pilule de télémétrie lumineuse sur la scène 3D
-  if (els.signalStatusPill) {
-    const tokens = [];
-    if (appState.braking) tokens.push("FREINAGE STOP");
-    else tokens.push("POSITION · 4 LED");
-    if (appState.turnSignal === "left") tokens.push("◄ CLIGNO G");
-    if (appState.turnSignal === "right") tokens.push("CLIGNO D ►");
-    if (appState.pouchXray) tokens.push("VUE INTÉRIEURE");
-    if (appState.modules.has("gps")) tokens.push("GNSS ARMÉ");
-    els.signalStatusPill.textContent = tokens.join(" · ");
-    els.signalStatusPill.dataset.braking = String(appState.braking);
-  }
-}
-
-function updateSpecsDialogContent(cfg) {
+function updateSpecsDialog(cfg) {
   if (!els.specsSummaryList || !els.specsSummaryTotal) return;
   const rows = [
     `<li><strong>${CATALOG.base.name}</strong> — ${CATALOG.base.priceTtc} € · ${CATALOG.base.weightGrams} g · ${CATALOG.base.autonomyHours} h</li>`,
@@ -155,61 +450,58 @@ function updateSpecsDialogContent(cfg) {
   ];
   els.specsSummaryList.innerHTML = rows.join("");
 
-  const discountHtml =
-    cfg.bundleDiscountTtc > 0
-      ? ` <span class="badge-discount">Remise Pack Pro -${cfg.bundleDiscountTtc} € incluse</span>`
-      : "";
+  const discountTxt =
+    cfg.bundleDiscountTtc > 0 ? ` (remise Pack Pro -${cfg.bundleDiscountTtc} € incluse)` : "";
   els.specsSummaryTotal.innerHTML = `Total configuré : <strong>${euroFmt.format(
     cfg.finalPriceTtc
-  )} € TTC</strong> · <strong>${cfg.totalWeightGrams} g</strong> à vide · ~${
+  )} € TTC</strong>${discountTxt} · <strong>${cfg.totalWeightGrams} g</strong> à vide · ~${
     cfg.totalAutonomyHours
-  } h${discountHtml}`;
+  } h.`;
 
   if (els.specsWeightDetail) {
     els.specsWeightDetail.textContent = cfg.loadedWeightGrams
-      ? `Masse à vide : ${cfg.totalWeightGrams} g · Masse indicative chargée : ~${cfg.loadedWeightGrams} g (pochette + chambre à air, démonte-pneus & CO2 ~${CATALOG.pouchLoadedExtraGrams} g).`
-      : `Masse sur tige de selle : ${cfg.totalWeightGrams} g (sans sacoche).`;
+      ? `Masse chargée indicative : ~${cfg.loadedWeightGrams} g (pochette + chambre à air, démonte-pneus & CO2 ~${CATALOG.pouchLoadedExtraGrams} g).`
+      : `Configuration légère sans sacoche : ${cfg.totalWeightGrams} g sur tige de selle.`;
   }
 
-  if (els.specsPhysicsMetrics && els.specsPhysicsNote) {
+  if (els.specsPhysicsMetrics) {
     const empty = cfg.climbImpactEmpty;
     const loaded = cfg.climbImpactLoaded;
-    const amateurExtra = loaded
-      ? `Chargé (~${loaded.weightGrams} g) : +${decFmt.format(loaded.amateurSec)} s`
-      : `+${decFmt.format(empty.amateurWatts)} W à 160 W (92 kg)`;
-    const proExtra = loaded
-      ? `Chargé (~${loaded.weightGrams} g) : +${decFmt.format(loaded.proSec)} s`
-      : `+${decFmt.format(empty.proWatts)} W à 380 W (71,8 kg)`;
-
     els.specsPhysicsMetrics.innerHTML = `
-      <div class="physics-cell">
-        <span class="physics-cell-label">Amateur · 160 W (${cfg.totalWeightGrams} g)</span>
-        <strong class="physics-cell-val">+${decFmt.format(empty.amateurSec)} s</strong>
-        <span class="physics-cell-sub">${amateurExtra}</span>
+      <div class="spec-metric">
+        <span>Amateur · 160 W (${cfg.totalWeightGrams} g)</span>
+        <strong>+${decFmt.format(empty.amateurSec)} s</strong>
+        <small>${
+          loaded
+            ? `Chargé ~${loaded.weightGrams} g : +${decFmt.format(loaded.amateurSec)} s`
+            : `+${decFmt.format(empty.amateurWatts)} W`
+        }</small>
       </div>
-      <div class="physics-cell">
-        <span class="physics-cell-label">Pro UCI · 380 W (${cfg.totalWeightGrams} g)</span>
-        <strong class="physics-cell-val">+${decFmt.format(empty.proSec)} s</strong>
-        <span class="physics-cell-sub">${proExtra}</span>
+      <div class="spec-metric">
+        <span>Pro UCI · 380 W (${cfg.totalWeightGrams} g)</span>
+        <strong>+${decFmt.format(empty.proSec)} s</strong>
+        <small>${
+          loaded
+            ? `Chargé ~${loaded.weightGrams} g : +${decFmt.format(loaded.proSec)} s`
+            : `+${decFmt.format(empty.proWatts)} W`
+        }</small>
       </div>
     `;
-    els.specsPhysicsNote.textContent =
-      "Sur 10 km plat (0 %), l'écart reste imperceptible (< 0,31 s amateur / < 0,06 s pro pour 225 g). Le collier rigide court (6 cm vs 18 cm) divise par 3 la flexion et par 9 l'inertie de ballottement en danseuse.";
   }
 }
 
 function syncSurveyWithConfiguration(cfg) {
   const activeNames = [CATALOG.base.shortName, ...cfg.activeModules.map((m) => m.shortName)];
   if (els.surveySummary) {
+    const loadedTxt = cfg.loadedWeightGrams ? ` (~${cfg.loadedWeightGrams} g chargé)` : "";
     els.surveySummary.innerHTML = `
-      <span class="summary-kicker">Configuration 3D pré-remplie</span>
+      <span class="mono-kicker">Configuration 3D pré-remplie</span>
       <strong>${cfg.tierName} · ${euroFmt.format(cfg.finalPriceTtc)} € TTC</strong>
-      <span class="summary-meta">${activeNames.join(" + ")} · ${cfg.totalWeightGrams} g · ~${
+      <span class="muted-meta">${activeNames.join(" + ")} · ${cfg.totalWeightGrams} g${loadedTxt} · ${
       cfg.totalAutonomyHours
     } h</span>
     `;
   }
-
   if (els.surveyModulesInput) {
     els.surveyModulesInput.value = ["base", ...cfg.activeModules.map((m) => m.id)].join(",");
   }
@@ -219,123 +511,44 @@ function syncSurveyWithConfiguration(cfg) {
   if (els.surveyVersion) {
     els.surveyVersion.value = cfg.surveyVersionCode;
   }
-  if (els.prixMaxInput && !appState.userEditedPriceMax) {
+  if (els.prixMaxInput && !state.userEditedPriceMax) {
     els.prixMaxInput.value = String(cfg.finalPriceTtc);
   }
 }
 
-function renderApp() {
-  // Si les clignotants ou la pochette sont retirés, couper leurs modes exclusifs
-  if (!appState.modules.has("clignotants") && appState.turnSignal) {
-    appState.turnSignal = null;
-  }
-  if (!appState.modules.has("pochette") && appState.pouchXray) {
-    appState.pouchXray = false;
-  }
-
-  syncCheckboxesFromState();
-  const cfg = computeConfiguration(appState.modules);
-
-  // Mise à jour des compteurs temps réel
-  if (els.tierName) els.tierName.textContent = cfg.tierName;
-  if (els.totalPrice) els.totalPrice.textContent = `${euroFmt.format(cfg.finalPriceTtc)} €`;
-
-  if (els.priceStruck) {
-    if (cfg.bundleDiscountTtc > 0) {
-      els.priceStruck.hidden = false;
-      els.priceStruck.textContent = `${euroFmt.format(cfg.aLaCartePriceTtc)} €`;
-    } else {
-      els.priceStruck.hidden = true;
-    }
-  }
-
-  if (els.bundleBadge) {
-    if (cfg.bundleDiscountTtc > 0) {
-      els.bundleBadge.textContent = `Pack Pro Complet · -${cfg.bundleDiscountTtc} € offerts`;
-      els.bundleBadge.dataset.state = "bundle";
-    } else if (cfg.activeModules.length === 0) {
-      els.bundleBadge.textContent = "À partir de 49 € TTC · Base modulaire";
-      els.bundleBadge.dataset.state = "base";
-    } else {
-      const remaining = CATALOG.modules.length - cfg.activeModules.length;
-      els.bundleBadge.textContent =
-        remaining === 1
-          ? "Plus que 1 module pour débloquer -15 € (Pack Pro 139 €)"
-          : `${cfg.activeModules.length} module(s) ajouté(s) · À la carte`;
-      els.bundleBadge.dataset.state = "custom";
-    }
-  }
-
-  if (els.gpsSubNote) {
-    els.gpsSubNote.hidden = !cfg.hasGps;
-  }
-
-  if (els.totalWeight) els.totalWeight.textContent = `${cfg.totalWeightGrams} g`;
-  if (els.weightSub) {
-    els.weightSub.textContent = cfg.loadedWeightGrams
-      ? `à vide · ~${cfg.loadedWeightGrams} g chargé`
-      : "sur tige de selle";
-  }
-  if (els.totalAutonomy) {
-    els.totalAutonomy.textContent = cfg.hasAxs
-      ? `${cfg.totalAutonomyHours} h (avec secours AXS)`
-      : `${cfg.totalAutonomyHours} h`;
-  }
-  if (els.totalSavings) {
-    els.totalSavings.textContent = `-${euroFmt.format(cfg.savingsVsSeparateTtc)} €`;
-  }
-  if (els.savingsContext) {
-    els.savingsContext.textContent = `vs ~${euroFmt.format(cfg.separateEquivalentTtc)} € séparé`;
-  }
-
-  // Chips HUD sur la scène 3D (badge synthèse prix + poids en direct toujours visible sur 1 ligne)
-  if (els.activeModulesHud) {
-    const summaryLabel = `${cfg.shortTierLabel} ${euroFmt.format(cfg.finalPriceTtc)} € · ${
-      cfg.totalWeightGrams
-    } g`;
-    const chips = [
-      `<span class="hud-tag hud-tag-summary">${summaryLabel}</span>`,
-      ...cfg.activeModules.map(
-        (m) => `<span class="hud-tag hud-tag-${m.accentToken}">+ ${m.shortName}</span>`
-      ),
-    ];
-    els.activeModulesHud.innerHTML = chips.join("");
-  }
-
-  // Préréglages actifs
-  document.querySelectorAll("[data-preset]").forEach((btn) => {
-    const presetKey = btn.dataset.preset;
-    const preset = CATALOG.presets[presetKey];
-    if (!preset) return;
-    const matches =
-      preset.modules.length === appState.modules.size &&
-      preset.modules.every((id) => appState.modules.has(id));
-    btn.setAttribute("aria-pressed", String(matches));
-  });
-
-  updateSignalButtonsUi();
-  updateSpecsDialogContent(cfg);
-  syncSurveyWithConfiguration(cfg);
-
-  // Mettre à jour le rendu 3D / 2.5D
-  stageApi?.updateState(appState);
-}
-
 // =============================================================================
-// 2. ÉVÉNEMENTS DU CONFIGURATEUR ET DES CONTRÔLES 3D
+// 5. INTERACTIONS (SCROLL, CONFIGURATEUR, DÉMOS, RESET DRAG)
 // =============================================================================
+let scrollTicking = false;
+window.addEventListener(
+  "scroll",
+  () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(() => {
+      scrollTicking = false;
+      updateScrollChoreography();
+    });
+  },
+  { passive: true }
+);
+
 for (const mod of CATALOG.modules) {
-  const checkbox = document.getElementById(mod.inputId);
-  checkbox?.addEventListener("change", () => {
-    if (checkbox.checked) {
-      appState.modules.add(mod.id);
-    } else {
-      appState.modules.delete(mod.id);
+  const input = document.getElementById(mod.inputId);
+  input?.addEventListener("change", () => {
+    if (input.checked) state.configModules.add(mod.id);
+    else state.configModules.delete(mod.id);
+
+    if (!state.configModules.has("clignotants") && state.activeChapter === "configurer") {
+      state.turnSignal = null;
+      updateDemoButtonsUi();
     }
-    renderApp();
-    const cfg = computeConfiguration(appState.modules);
+    renderConfigurationUi();
+    const cfg = computeConfiguration(state.configModules);
     announcePolite(
-      `${mod.name} ${checkbox.checked ? "ajouté" : "retiré"}. Total ${cfg.finalPriceTtc} euros TTC, ${cfg.totalWeightGrams} grammes.`
+      `${mod.shortName} ${input.checked ? "activé" : "retiré"} : ${cfg.finalPriceTtc} euros TTC, ${
+        cfg.totalWeightGrams
+      } grammes.`
     );
   });
 }
@@ -344,70 +557,54 @@ document.querySelectorAll("[data-preset]").forEach((btn) => {
   btn.addEventListener("click", () => {
     const preset = CATALOG.presets[btn.dataset.preset];
     if (!preset) return;
-    appState.modules = new Set(preset.modules);
-    if (!appState.modules.has("pochette")) appState.pouchXray = false;
-    renderApp();
-    if (btn.dataset.scrollStudio === "true") {
-      document.getElementById("configurateur")?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "auto"
-          : "smooth",
-      });
-    }
-    const cfg = computeConfiguration(appState.modules);
-    announcePolite(`Configuration ${preset.label} chargée : ${cfg.finalPriceTtc} euros TTC.`);
+    state.configModules = new Set(preset.modules);
+    renderConfigurationUi();
+    const cfg = computeConfiguration(state.configModules);
+    announcePolite(`Configuration ${preset.label} : ${cfg.finalPriceTtc} euros TTC.`);
   });
 });
 
-els.btnBrake?.addEventListener("click", () => {
-  appState.braking = !appState.braking;
-  renderApp();
-});
-
-function toggleTurn(side) {
-  if (!appState.modules.has("clignotants")) {
-    appState.modules.add("clignotants");
-    announcePolite("Module Clignotants ajouté (+25 €) pour activer le test directionnel.");
-  }
-  appState.turnSignal = appState.turnSignal === side ? null : side;
-  renderApp();
+function toggleBrake() {
+  state.braking = !state.braking;
+  updateDemoButtonsUi();
+  updateScrollChoreography();
 }
 
-els.btnLeft?.addEventListener("click", () => toggleTurn("left"));
-els.btnRight?.addEventListener("click", () => toggleTurn("right"));
-
-els.btnXray?.addEventListener("click", () => {
-  if (!appState.modules.has("pochette")) {
-    appState.modules.add("pochette");
-    appState.pouchXray = true;
-    announcePolite("Pochette étanche ajoutée (+20 €) en vue intérieure transparente.");
-  } else {
-    appState.pouchXray = !appState.pouchXray;
+function toggleTurn(side, ensureInConfig = false) {
+  if (ensureInConfig && !state.configModules.has("clignotants")) {
+    state.configModules.add("clignotants");
+    renderConfigurationUi();
   }
-  renderApp();
+  state.turnSignal = state.turnSignal === side ? null : side;
+  updateDemoButtonsUi();
+  updateScrollChoreography();
+}
+
+els.btnDemoBrake?.addEventListener("click", toggleBrake);
+els.cfgBtnBrake?.addEventListener("click", toggleBrake);
+els.btnDemoLeft?.addEventListener("click", () => toggleTurn("left", false));
+els.btnDemoRight?.addEventListener("click", () => toggleTurn("right", false));
+els.cfgBtnLeft?.addEventListener("click", () => toggleTurn("left", true));
+els.cfgBtnRight?.addEventListener("click", () => toggleTurn("right", true));
+
+els.btnDemoPouch?.addEventListener("click", () => {
+  state.pouchOpenDemo = !state.pouchOpenDemo;
+  updateDemoButtonsUi();
+  updateScrollChoreography();
 });
 
-els.btnExplode?.addEventListener("click", () => {
-  appState.exploded = !appState.exploded;
-  renderApp();
+els.cfgBtnExplode?.addEventListener("click", () => {
+  state.configExploded = !state.configExploded;
+  updateDemoButtonsUi();
+  updateScrollChoreography();
 });
 
-els.btnLighting?.addEventListener("click", () => {
-  appState.lighting = appState.lighting === "night" ? "studio" : "night";
-  renderApp();
-});
-
-els.btnResetCam?.addEventListener("click", () => {
-  stageApi?.resetCamera();
-});
-
-els.btnPauseMotion?.addEventListener("click", () => {
-  appState.motionPaused = !appState.motionPaused;
-  renderApp();
+els.resetSpinBtn?.addEventListener("click", () => {
+  stageApi?.resetUserRotation();
 });
 
 // =============================================================================
-// 3. MODALE NATIVE <dialog> + TOP-LAYER EXIT FALLBACK (dialog & animate-to-from-top-layer)
+// 6. MODALE NATIVE <dialog> + TOP-LAYER EXIT FALLBACK (dialog / animate-to-from-top-layer)
 // =============================================================================
 let supportsDisplayTransition;
 function canTransitionDisplay() {
@@ -437,7 +634,7 @@ async function closeTopLayerDialog(dialog) {
     if (animations.length > 0) {
       await Promise.race([
         Promise.allSettled(animations.map((a) => a.finished)),
-        new Promise((resolve) => window.setTimeout(resolve, 600)),
+        new Promise((resolve) => window.setTimeout(resolve, 500)),
       ]);
     }
     if (!dialog.hasAttribute("data-closing")) return;
@@ -447,14 +644,14 @@ async function closeTopLayerDialog(dialog) {
 }
 
 if (els.specsDialog) {
-  // Fallback Invoker Commands (command / commandfor) quand absent
   if (!("commandForElement" in HTMLButtonElement.prototype)) {
-    els.openSpecsBtn?.addEventListener("click", () => {
-      if (!els.specsDialog.open) els.specsDialog.showModal();
+    els.openSpecsBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!els.specsDialog.open) els.specsDialog.showModal();
+      });
     });
   }
 
-  // Fallback light dismiss (closedby="any") quand absent (ex. Safari)
   if (!("closedBy" in HTMLDialogElement.prototype)) {
     const isOutside = (e, dialog) => {
       const r = dialog.getBoundingClientRect();
@@ -484,13 +681,12 @@ if (els.specsDialog) {
   });
 
   els.specsDialog.addEventListener("close", () => {
-    // Réinitialiser returnValue (prévention fuite d'état — guide dialog)
     els.specsDialog.returnValue = "";
   });
 }
 
 // =============================================================================
-// 4. VALIDATION ACCESSIBLE (:user-invalid + ARIA SYNC + FALLBACK)
+// 7. VALIDATION ACCESSIBLE FORMULAIRE (:user-invalid + ARIA SYNC + FALLBACK)
 // =============================================================================
 function linkError(el, shown) {
   const errorId = el.dataset.error;
@@ -615,7 +811,7 @@ function setupFormAccessibility(form) {
 }
 
 // =============================================================================
-// 5. SONDAGE PRÉTOTYPE VAGUE 2 (localStorage + Export .local.csv)
+// 8. SONDAGE PRÉTOTYPE VAGUE 2 (localStorage + Export .local.csv)
 // =============================================================================
 function loadEntries() {
   try {
@@ -630,25 +826,24 @@ function updateSavedCount() {
   const count = loadEntries().length;
   if (els.savedCountBadge) {
     els.savedCountBadge.textContent =
-      count === 0 ? "Aucun essai local" : `${count} essai(s) enregistré(s) localement`;
+      count === 0 ? "0 essai local" : `${count} essai(s) local(aux)`;
   }
 }
 
 els.prixMaxInput?.addEventListener("input", () => {
-  appState.userEditedPriceMax = true;
+  state.userEditedPriceMax = true;
 });
 
 els.form?.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!els.form.checkValidity()) {
     els.form.reportValidity();
-    const firstInvalid = els.form.querySelector(":invalid");
-    firstInvalid?.focus();
+    els.form.querySelector(":invalid")?.focus();
     return;
   }
 
   const data = new FormData(els.form);
-  const cfg = computeConfiguration(appState.modules);
+  const cfg = computeConfiguration(state.configModules);
   const entries = loadEntries();
 
   entries.push({
@@ -663,13 +858,13 @@ els.form?.addEventListener("submit", (event) => {
   });
 
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-  appState.userEditedPriceMax = false;
+  state.userEditedPriceMax = false;
   els.form.reset();
-  renderApp();
+  renderConfigurationUi();
   updateSavedCount();
 
   if (els.formStatus) {
-    els.formStatus.textContent = `✓ Avis enregistré localement (${entries.length} réponse(s) au total, stockage navigateur uniquement).`;
+    els.formStatus.textContent = `✓ Avis enregistré localement (${entries.length} réponse(s), navigateur uniquement).`;
     els.formStatus.dataset.tone = "success";
   }
 });
@@ -678,12 +873,11 @@ els.exportBtn?.addEventListener("click", () => {
   const entries = loadEntries();
   if (!entries.length) {
     if (els.formStatus) {
-      els.formStatus.textContent = "ℹ Enregistrez d'abord au moins un essai avant d'exporter le CSV.";
+      els.formStatus.textContent = "Enregistrez d'abord au moins un avis avant l'export CSV.";
       els.formStatus.dataset.tone = "info";
     }
     return;
   }
-
   const headers = [
     "date",
     "profil",
@@ -709,61 +903,36 @@ els.exportBtn?.addEventListener("click", () => {
   URL.revokeObjectURL(url);
 
   if (els.formStatus) {
-    els.formStatus.textContent = `✓ Fichier pretotype-velo-sondage.local.csv téléchargé (${entries.length} ligne(s)).`;
+    els.formStatus.textContent = `✓ pretotype-velo-sondage.local.csv téléchargé (${entries.length} ligne(s)).`;
     els.formStatus.dataset.tone = "success";
   }
 });
 
 // =============================================================================
-// 6. FALLBACK SCROLL-DRIVEN REVEAL (IntersectionObserver uniquement si non supporté)
-// =============================================================================
-function setupScrollRevealFallback() {
-  const supportsViewTimeline = window.CSS?.supports?.(
-    "(animation-timeline: view()) and (animation-range: entry)"
-  );
-  const noReducedMotion = window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches;
-  if (supportsViewTimeline || !noReducedMotion) return;
-
-  const targets = document.querySelectorAll(".reveal-card");
-  if (!targets.length || !("IntersectionObserver" in window)) return;
-
-  targets.forEach((el) => el.classList.add("reveal-pending"));
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("reveal-visible");
-          observer.unobserve(entry.target);
-        }
-      }
-    },
-    { threshold: 0.14 }
-  );
-  targets.forEach((el) => observer.observe(el));
-}
-
-// =============================================================================
-// 7. INITIALISATION PRINCIPALE
+// 9. INITIALISATION
 // =============================================================================
 async function init() {
   setupFormAccessibility(els.form);
-  setupScrollRevealFallback();
   updateSavedCount();
-  renderApp();
+  updateDemoButtonsUi();
+  renderConfigurationUi();
 
-  if (els.canvasHost && els.fallbackHost) {
-    stageApi = await createProductStage({
-      canvasHost: els.canvasHost,
-      fallbackHost: els.fallbackHost,
-      onModeReady(mode) {
-        if (els.renderBadge) {
-          els.renderBadge.textContent =
-            mode === "webgl" ? "● Studio 3D WebGL" : "● Vue 2.5D Interactive";
-        }
-      },
-    });
-    stageApi.updateState(appState);
-  }
+  stageApi = await createScrollytellingStage({
+    canvasHost: els.stageCanvasHost,
+    fallbackEl: els.stageFallback,
+    calloutSvg: els.calloutSvg,
+    calloutNodesContainer: els.calloutNodes,
+    onReady() {
+      updateScrollChoreography();
+    },
+    onUserSpinChange(isSpun) {
+      if (els.resetSpinBtn) {
+        els.resetSpinBtn.dataset.active = String(isSpun);
+      }
+    },
+  });
+
+  updateScrollChoreography();
 }
 
 init();

@@ -1,85 +1,60 @@
 /* ============================================================================
- * STARTECH SIGNAL R1 — Design System Studio Cyclisme Tech
- * Architecture CSS moderne : @layer, design tokens multi-niveaux, color-scheme,
- * container queries, :has(), :user-invalid, top-layer @starting-style,
- * scroll-driven animations avec fallbacks Baseline & Forced Colors Mode.
+ * STARTECH SIGNAL R1 — Édition Scrollytelling 3D Industrielle
+ * Direction artistique : fond noir mat pur (#111111), typographie crème (#F0ECE3),
+ * accent unique rouge-orange signal (#FF421A), zéro boîte dashboard générique.
  * ============================================================================ */
 
-@layer reset, tokens, base, layout, components, utilities;
+@layer reset, tokens, base, stage, editorial, gallery, modal, utilities;
 
 /* -------------------------------------------------------------------------- */
-/* 1. TOKENS MULTI-NIVEAUX (Tier 1 -> Tier 4)                                 */
+/* 1. DESIGN TOKENS                                                           */
 /* -------------------------------------------------------------------------- */
 @layer tokens {
   :root {
     color-scheme: dark;
 
-    /* Tier 1 : Valeurs littérales */
-    --raw-obsidian-950: #080a0f;
-    --raw-obsidian-900: #0d1119;
-    --raw-obsidian-850: #131824;
-    --raw-obsidian-800: #1a2131;
-    --raw-obsidian-700: #283247;
-    --raw-slate-400: #9aa7bd;
-    --raw-slate-300: #c7d1e2;
-    --raw-white-100: #f4f7fc;
+    --raw-matte-black: #111111;
+    --raw-matte-raised: #191918;
+    --raw-hairline: #2a2926;
+    --raw-cream: #f0ece3;
+    --raw-stone: #9b978f;
+    --raw-stone-dim: #75716a;
+    --raw-signal: #ff421a;
+    --raw-signal-hover: #ff5b36;
+    --raw-amber: #ff9f1c;
+    --raw-emerald: #22c55e;
+    --raw-cyan: #22d3ee;
 
-    --raw-crimson-500: #ff2e43;
-    --raw-crimson-400: #ff5868;
-    --raw-amber-500: #ff9f0a;
-    --raw-amber-400: #ffb840;
-    --raw-emerald-500: #22c55e;
-    --raw-emerald-400: #4ade80;
-    --raw-cyan-500: #06b6d4;
-    --raw-cyan-400: #22d3ee;
+    --bg: var(--raw-matte-black);
+    --surface: var(--raw-matte-raised);
+    --ink: var(--raw-cream);
+    --ink-muted: var(--raw-stone);
+    --ink-dim: var(--raw-stone-dim);
+    --accent: var(--raw-signal);
+    --line: var(--raw-hairline);
+    --focus: #f0ece3;
 
-    /* Tier 2 : Tokens sémantiques */
-    --color-bg: var(--raw-obsidian-950);
-    --color-bg-alt: var(--raw-obsidian-900);
-    --color-surface: var(--raw-obsidian-850);
-    --color-surface-raised: var(--raw-obsidian-800);
-    --color-text: var(--raw-white-100);
-    --color-text-secondary: var(--raw-slate-300);
-    --color-text-muted: var(--raw-slate-400);
-
-    --color-signal-stop: var(--raw-crimson-500);
-    --color-signal-amber: var(--raw-amber-500);
-    --color-signal-emerald: var(--raw-emerald-500);
-    --color-signal-cyan: var(--raw-cyan-500);
-    --color-accent: var(--raw-crimson-500);
-    --color-focus: #60a5fa;
-
-    /* Tier 3 : Surfaces, bordures & typographie (color-mix en oklab uniquement) */
-    --ui-border: color-mix(in oklab, var(--raw-slate-400) 24%, transparent);
-    --ui-border-strong: color-mix(in oklab, var(--raw-slate-300) 42%, transparent);
-    --ui-surface-glass: color-mix(in oklab, var(--raw-obsidian-850) 84%, transparent);
-    --ui-shadow-studio: 0 24px 64px -24px rgba(0, 0, 0, 0.78);
-
-    --font-display: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
-    --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-display: "Archivo", "Inter", system-ui, -apple-system, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    --radius-sm: 0.55rem;
-    --radius-md: 0.9rem;
-    --radius-lg: 1.25rem;
-    --radius-pill: 999px;
+    --gutter: clamp(1.25rem, 3.8vw, 3.75rem);
+    --topbar-h: 4rem;
 
-    /* Tier 4 : Composants & Browser UI */
-    --scrollbar-track: #0b0e16;
-    --scrollbar-thumb: #4b5873;
+    --scrollbar-track: #111111;
+    --scrollbar-thumb: #3c3a36;
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-    accent-color: var(--color-signal-stop);
+    accent-color: var(--accent);
   }
 
-  /* Fallback scrollbar WebKit uniquement si scrollbar-color non supporté */
   @supports not (scrollbar-color: auto) {
     :root {
       scrollbar-width: auto;
     }
 
     ::-webkit-scrollbar {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
     }
 
     ::-webkit-scrollbar-track {
@@ -88,13 +63,13 @@
 
     ::-webkit-scrollbar-thumb {
       background: var(--scrollbar-thumb);
-      border-radius: 6px;
+      border-radius: 5px;
     }
   }
 }
 
 /* -------------------------------------------------------------------------- */
-/* 2. RESET CIBLÉ (sans sélecteur global * selon modern-web-guidance css)     */
+/* 2. RESET CIBLÉ (sans sélecteur global *)                                   */
 /* -------------------------------------------------------------------------- */
 @layer reset {
   html,
@@ -104,15 +79,14 @@
   main,
   section,
   article,
-  aside,
   footer,
   div,
+  figure,
+  figcaption,
   form,
   fieldset,
   legend,
   dialog,
-  figure,
-  figcaption,
   ul,
   ol,
   li,
@@ -120,7 +94,6 @@
   h1,
   h2,
   h3,
-  h4,
   button,
   a,
   input,
@@ -130,6 +103,7 @@
   table,
   th,
   td,
+  img,
   canvas,
   svg {
     box-sizing: border-box;
@@ -137,7 +111,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-block-start: 5.5rem;
+    scroll-padding-block-start: var(--topbar-h);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -153,38 +127,32 @@
   h1,
   h2,
   h3,
-  h4,
   p,
   ul,
-  ol,
   figure {
     margin-block: 0;
+  }
+
+  img {
+    display: block;
+    max-inline-size: 100%;
+    height: auto;
   }
 }
 
 /* -------------------------------------------------------------------------- */
-/* 3. BASE & TYPOGRAPHIE                                                      */
+/* 3. BASE & TYPOGRAPHIE ÉDITORIALE SUISSE                                    */
 /* -------------------------------------------------------------------------- */
 @layer base {
   body {
+    background-color: var(--bg);
+    color: var(--ink);
     font-family: var(--font-body);
     font-size: 1rem;
+    font-size-adjust: from-font;
     line-height: 1.55;
-    color: var(--color-text);
-    background-color: var(--color-bg);
-    background-image:
-      radial-gradient(
-        70rem 36rem at 18% -8%,
-        color-mix(in oklab, var(--color-signal-stop) 12%, transparent),
-        transparent 62%
-      ),
-      radial-gradient(
-        60rem 34rem at 86% 4%,
-        color-mix(in oklab, var(--color-signal-cyan) 10%, transparent),
-        transparent 58%
-      );
     text-align: start;
-    overflow-wrap: break-word;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -192,23 +160,11 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.96;
     text-wrap: balance;
-  }
-
-  h1 {
-    /* Max <= 2.5x min pour respecter WCAG 1.4.4 Resize Text */
-    font-size: clamp(1.45rem, 1.05rem + 1.15vw, 2.05rem);
-  }
-
-  h2 {
-    font-size: clamp(1.45rem, 1.05rem + 1.4vw, 2.25rem);
-  }
-
-  h3 {
-    font-size: clamp(1.1rem, 0.98rem + 0.45vw, 1.32rem);
+    font-size-adjust: cap-height from-font;
   }
 
   p {
@@ -219,1109 +175,799 @@
     color: inherit;
   }
 
-  :where(a:any-link, button, input, select, textarea, summary, [tabindex="-1"]):focus-visible {
-    outline: 3px solid var(--color-focus);
+  :where(a:any-link, button, input, select, textarea, [tabindex="-1"]):focus-visible {
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--color-signal-stop) 72%, black);
-    color: var(--raw-white-100);
+    background-color: var(--accent);
+    color: var(--raw-matte-black);
+  }
+
+  .is-spinning-3d {
+    user-select: none;
+    cursor: grabbing;
   }
 }
 
 /* -------------------------------------------------------------------------- */
-/* 4. LAYOUT & SECTIONS                                                       */
+/* 4. NAVIGATION FIXE MINIMALISTE & SCÈNE 3D PLEIN ÉCRAN                      */
 /* -------------------------------------------------------------------------- */
-@layer layout {
-  .container {
-    width: min(100% - 2rem, 82rem);
-    margin-inline: auto;
-  }
-
-  .container-narrow {
-    width: min(100% - 2rem, 52rem);
-    margin-inline: auto;
-  }
-
-  .section {
-    padding-block: clamp(3.25rem, 2.2rem + 3vw, 5.25rem);
-  }
-
-  /* Optimisation rendu sections sous la ligne de flottaison (guide performance) */
-  .section-deferred {
-    content-visibility: auto;
-    contain-intrinsic-block-size: auto 38rem;
-  }
-
-  .section-alt {
-    background-color: var(--color-bg-alt);
-    border-block: 1px solid var(--ui-border);
-  }
-
-  .section-header {
-    display: grid;
-    gap: 0.75rem;
-    max-inline-size: 62ch;
-    margin-block-end: 2.25rem;
-  }
-
-  .section-kicker {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--raw-crimson-400);
-  }
-
-  .section-lead {
-    color: var(--color-text-secondary);
-    font-size: 1.04rem;
-  }
-}
-
-/* -------------------------------------------------------------------------- */
-/* 5. COMPOSANTS                                                              */
-/* -------------------------------------------------------------------------- */
-@layer components {
-  /* Skip link accessible */
+@layer stage {
   .skip-link:focus-visible {
     position: fixed;
     inset-block-start: 0.75rem;
     inset-inline-start: 0.75rem;
-    z-index: 999;
-    padding: 0.75rem 1.2rem;
-    border-radius: var(--radius-sm);
-    background: var(--raw-white-100);
-    color: var(--raw-obsidian-950);
+    z-index: 200;
+    padding: 0.65rem 1.1rem;
+    background: var(--ink);
+    color: var(--bg);
     font-weight: 700;
     text-decoration: none;
   }
 
-  /* --- Topbar --- */
-  .site-header {
-    position: sticky;
+  /* Barre supérieure ultra-épurée (style BLIP) */
+  .topbar {
+    position: fixed;
     inset-block-start: 0;
-    z-index: 40;
-    background: color-mix(in oklab, var(--raw-obsidian-950) 86%, transparent);
-    backdrop-filter: blur(16px);
-    border-block-end: 1px solid var(--ui-border);
-  }
-
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.85rem;
-    min-block-size: 3.45rem;
-    padding-block: 0.35rem;
-    flex-wrap: wrap;
-  }
-
-  @media (max-width: 640px) {
-    .site-header {
-      position: static;
-    }
-  }
-
-  .brand-lockup {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
-    text-decoration: none;
-  }
-
-  .brand-mark {
-    width: 2.1rem;
-    height: 2.1rem;
-    border-radius: 0.55rem;
-    background: linear-gradient(145deg, #222a3c, #0f131d);
-    border: 1px solid var(--ui-border-strong);
+    inset-inline: 0;
+    z-index: 50;
     display: grid;
-    place-items: center;
-    flex-shrink: 0;
-  }
-
-  .brand-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
-  }
-
-  .brand-name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1rem;
-    letter-spacing: 0.04em;
-  }
-
-  .brand-sub {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--color-text-muted);
-  }
-
-  .primary-nav {
-    display: flex;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    gap: 0.35rem;
-    flex-wrap: wrap;
-  }
-
-  .primary-nav a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
-    padding-inline: 0.85rem;
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-    font-size: 0.92rem;
-    font-weight: 500;
-    color: var(--color-text-secondary);
-    transition: color 0.16s ease, background-color 0.16s ease;
-  }
-
-  .primary-nav a:hover {
-    color: var(--color-text);
-    background-color: color-mix(in oklab, var(--raw-white-100) 7%, transparent);
-  }
-
-  .primary-nav a.nav-cta {
-    background-color: var(--color-signal-stop);
-    color: var(--raw-white-100);
-    font-weight: 600;
-    padding-inline: 1rem;
-  }
-
-  .primary-nav a.nav-cta:hover {
-    background-color: var(--raw-crimson-400);
-    color: var(--raw-obsidian-950);
-  }
-
-  /* --- Hero & En-tête Studio 3D --- */
-  .hero-studio {
-    padding-block: clamp(0.85rem, 0.7rem + 0.5vw, 1.2rem) clamp(2rem, 1.6rem + 1.4vw, 3rem);
-  }
-
-  .hero-intro {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
     gap: 1rem;
-    flex-wrap: wrap;
-    margin-block-end: 0.95rem;
+    min-block-size: var(--topbar-h);
+    padding-inline: var(--gutter);
+    background: color-mix(in oklab, var(--raw-matte-black) 78%, transparent);
+    backdrop-filter: blur(10px);
   }
 
-  .hero-copy {
-    display: grid;
-    gap: 0.38rem;
-    max-inline-size: 62ch;
+  .brand-word {
+    justify-self: start;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.05rem;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    color: var(--ink);
   }
 
-  .eyebrow-pill {
+  .top-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.2vw, 2.1rem);
+  }
+
+  .top-nav a {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    inline-size: fit-content;
-    padding: 0.24rem 0.7rem;
-    border-radius: var(--radius-pill);
-    background: color-mix(in oklab, var(--color-signal-stop) 14%, var(--color-surface));
-    border: 1px solid color-mix(in oklab, var(--color-signal-stop) 44%, transparent);
-    font-family: var(--font-mono);
-    font-size: 0.73rem;
-    font-weight: 600;
-    color: #ffd5da;
-  }
-
-  .eyebrow-dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--color-signal-stop);
-    box-shadow: 0 0 10px var(--color-signal-stop);
-  }
-
-  .hero-lead {
-    color: var(--color-text-secondary);
-    font-size: 0.94rem;
-    line-height: 1.45;
-  }
-
-  .preset-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: center;
-  }
-
-  .preset-btn {
     min-block-size: 44px;
-    padding: 0.5rem 0.95rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--ui-border-strong);
-    background: var(--color-surface);
-    color: var(--color-text-secondary);
-    font: inherit;
     font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink-muted);
+    transition: color 0.16s ease;
   }
 
-  .preset-btn:hover:not(:disabled) {
-    border-color: var(--raw-slate-300);
-    color: var(--color-text);
+  .top-nav a:hover,
+  .top-nav a[aria-current="location"] {
+    color: var(--ink);
   }
 
-  .preset-btn[aria-pressed="true"] {
-    background: var(--raw-white-100);
-    color: var(--raw-obsidian-950);
-    border-color: var(--raw-white-100);
+  .top-nav a[aria-current="location"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0.55rem;
+    block-size: 1.5px;
+    background: var(--ink);
   }
 
-  /* --- Grille Principale du Configurateur Studio 3D --- */
-  .studio-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.32fr) minmax(21.5rem, 0.92fr);
-    gap: 1.5rem;
-    align-items: start;
-  }
-
-  @media (max-width: 1020px) {
-    .studio-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  /* --- Scène 3D --- */
-  .stage-shell {
-    position: sticky;
-    inset-block-start: 5.25rem;
-    background: var(--color-surface);
-    border: 1px solid var(--ui-border-strong);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    box-shadow: var(--ui-shadow-studio);
-    contain: layout style;
-  }
-
-  @media (max-width: 1020px) {
-    .stage-shell {
-      position: static;
-    }
-  }
-
-  .stage-hud-top {
+  .top-actions {
+    justify-self: end;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    flex-wrap: nowrap;
-    padding: 0.55rem 0.9rem;
-    border-block-end: 1px solid var(--ui-border);
-    background: color-mix(in oklab, var(--raw-obsidian-900) 90%, transparent);
+    gap: 0.6rem;
   }
 
-  @media (max-width: 780px) {
-    .stage-hud-top {
-      flex-wrap: wrap;
-    }
-  }
-
-  .render-badge {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--raw-emerald-400);
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .hud-tags {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 0.28rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    min-inline-size: 0;
-  }
-
-  .hud-tags::-webkit-scrollbar {
-    display: none;
-  }
-
-  .hud-tag {
-    font-family: var(--font-mono);
-    font-size: 0.67rem;
-    font-weight: 600;
-    padding: 0.14rem 0.44rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--ui-border-strong);
-    background: var(--color-surface-raised);
-    color: var(--color-text-secondary);
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .hud-tag-base {
-    border-color: color-mix(in oklab, var(--color-signal-stop) 55%, transparent);
-    color: #ffd5da;
-  }
-
-  .hud-tag-summary {
-    border-color: color-mix(in oklab, var(--raw-white-100) 48%, transparent);
-    background: color-mix(in oklab, var(--color-signal-stop) 18%, var(--color-surface-raised));
-    color: var(--raw-white-100);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .hud-tag-amber {
-    border-color: color-mix(in oklab, var(--color-signal-amber) 60%, transparent);
-    color: #ffe0a3;
-  }
-
-  .hud-tag-emerald {
-    border-color: color-mix(in oklab, var(--color-signal-emerald) 60%, transparent);
-    color: #bbf7d0;
-  }
-
-  .hud-tag-cyan {
-    border-color: color-mix(in oklab, var(--color-signal-cyan) 60%, transparent);
-    color: #bae6fd;
-  }
-
-  .hud-chip-btn {
+  .btn-quiet {
     min-block-size: 36px;
     padding: 0.35rem 0.78rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--ui-border-strong);
-    background: var(--color-surface-raised);
-    color: var(--color-text);
-    font: inherit;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-family: var(--font-body);
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    transition: color 0.16s ease, border-color 0.16s ease;
   }
 
-  .hud-chip-btn:hover:not(:disabled) {
-    background: var(--raw-obsidian-700);
-    border-color: var(--raw-slate-300);
+  .btn-quiet:hover:not(:disabled),
+  .btn-quiet[data-active="true"] {
+    color: var(--ink);
+    border-color: color-mix(in oklab, var(--ink) 40%, transparent);
   }
 
-  .scene-viewport {
-    position: relative;
-    block-size: clamp(20.5rem, 48dvh, 27rem);
-    inline-size: 100%;
-    background: #090c14;
-  }
-
-  @media (max-width: 640px) {
-    .scene-viewport {
-      block-size: 19rem;
-    }
-  }
-
-  .scene-canvas-host {
-    position: absolute;
-    inset: 0;
-    touch-action: none; /* Réservé exclusivement au canvas 3D OrbitControls */
-  }
-
-  .three-canvas {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    cursor: grab;
-  }
-
-  .three-canvas:active {
-    cursor: grabbing;
-  }
-
-  .scene-fallback-host {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    padding: 0.75rem;
-  }
-
-  .scene-fallback-host[hidden] {
-    display: none;
-  }
-
-  .fallback-svg {
-    inline-size: 100%;
-    block-size: 100%;
-    max-inline-size: 100%;
-    max-block-size: 100%;
-  }
-
-  .fb-part {
-    transition: opacity 0.25s ease, transform 0.3s ease;
-  }
-
-  .fb-hidden {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .viewport-overlay-bottom {
-    position: absolute;
-    inset-inline: 0.9rem;
-    inset-block-end: 0.85rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    pointer-events: none;
-  }
-
-  .orbit-hint,
-  .signal-pill {
-    font-family: var(--font-mono);
-    font-size: 0.73rem;
-    font-weight: 600;
-    padding: 0.3rem 0.65rem;
-    border-radius: var(--radius-pill);
-    background: color-mix(in oklab, var(--raw-obsidian-950) 80%, transparent);
-    border: 1px solid var(--ui-border-strong);
-    color: var(--color-text-secondary);
-    backdrop-filter: blur(8px);
-  }
-
-  .signal-pill[data-braking="true"] {
-    background: color-mix(in oklab, var(--color-signal-stop) 88%, black);
-    border-color: var(--raw-crimson-400);
-    color: var(--raw-white-100);
-  }
-
-  /* Deck de commandes interactives sous la scène 3D */
-  .stage-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.42rem;
-    padding: 0.7rem 0.9rem;
-    border-block-start: 1px solid var(--ui-border);
-    background: var(--raw-obsidian-900);
-  }
-
-  .ctrl-btn {
+  .btn-signal {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.35rem;
-    min-block-size: 38px;
-    padding: 0.35rem 0.72rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--ui-border-strong);
-    background: var(--color-surface);
-    color: var(--color-text);
-    font: inherit;
-    font-size: 0.81rem;
-    font-weight: 600;
+    min-block-size: 36px;
+    padding: 0.38rem 0.95rem;
+    border-radius: 6px;
+    border: 0;
+    background: var(--accent);
+    color: var(--raw-matte-black);
+    font-family: var(--font-body);
+    font-size: 0.83rem;
+    font-weight: 700;
+    text-decoration: none;
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.16s ease;
   }
 
-  .ctrl-btn:hover:not(:disabled) {
-    background: var(--color-surface-raised);
-    border-color: var(--raw-slate-300);
+  .btn-signal:hover:not(:disabled) {
+    background: var(--raw-signal-hover);
   }
 
-  .ctrl-btn-stop {
-    border-color: color-mix(in oklab, var(--color-signal-stop) 62%, transparent);
-    color: #ffd5da;
+  @media (max-width: 780px) {
+    .topbar {
+      grid-template-columns: auto 1fr;
+      padding-block: 0.35rem;
+    }
+
+    .top-nav {
+      display: none;
+    }
   }
 
-  .ctrl-btn-stop[aria-pressed="true"] {
-    background: var(--color-signal-stop);
-    border-color: var(--raw-crimson-400);
-    color: var(--raw-white-100);
+  /* Barre de progression discrète pilotée par CSS scroll() natif (guide scrollytelling) */
+  .scroll-progress {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: 2px;
+    z-index: 60;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    pointer-events: none;
   }
 
-  .ctrl-btn-amber[aria-pressed="true"] {
-    background: var(--color-signal-amber);
-    border-color: var(--raw-amber-400);
-    color: var(--raw-obsidian-950);
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+      @keyframes progress-grow {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      .scroll-progress {
+        animation: progress-grow auto linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0% 100%;
+      }
+    }
   }
 
-  .ctrl-btn[aria-pressed="true"]:not(.ctrl-btn-stop):not(.ctrl-btn-amber) {
-    background: var(--raw-white-100);
-    border-color: var(--raw-white-100);
-    color: var(--raw-obsidian-950);
+  /* Wordmark géant crème en arrière-plan du Hero (z-index 1, DERRIÈRE le canvas 3D) */
+  .hero-wordmark-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+    padding-inline: 1vw;
   }
 
-  /* --- Panneau Configurateur (Container Queries — guide size-aware-styling) --- */
-  .configurator-panel {
-    container-type: inline-size;
+  .hero-wordmark {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(5.5rem, 23.2vw, 24rem);
+    line-height: 0.82;
+    letter-spacing: -0.055em;
+    color: var(--ink);
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+
+  /* Canvas WebGL fixe plein écran (z-index 2, DEVANT le wordmark, transparent) */
+  .stage-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .stage-canvas-host {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    cursor: grab;
+  }
+
+  .stage-webgl-canvas {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .stage-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 4rem 2rem;
+    pointer-events: none;
+  }
+
+  .stage-fallback[hidden] {
+    display: none;
+  }
+
+  .stage-fallback img {
+    position: absolute;
+    max-block-size: 74dvh;
+    max-inline-size: 86vw;
+    object-fit: contain;
+    transition: opacity 0.35s ease;
+  }
+
+  /* Callouts 2D projetés en temps réel sur la vue explosée (z-index 4) */
+  .callout-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .callout-svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+  }
+
+  .callout-line {
+    stroke: color-mix(in oklab, var(--ink-muted) 60%, transparent);
+    stroke-width: 1;
+  }
+
+  .callout-dot {
+    fill: var(--ink);
+  }
+
+  .callout-nodes {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  .callout-item {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    display: grid;
+    gap: 0.08rem;
+    max-inline-size: 13rem;
+  }
+
+  .callout-align-left {
+    text-align: start;
+    translate: 0 -50%;
+  }
+
+  .callout-align-right {
+    text-align: end;
+    translate: -100% -50%;
+  }
+
+  .callout-num {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  .callout-title {
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+
+  .callout-sub {
+    font-family: var(--font-body);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    line-height: 1.25;
+  }
+
+  @media (max-width: 860px) {
+    .callout-layer {
+      display: none;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. CHAPITRES DE SCROLLYTELLING ÉDITORIAL (z-index 5, zéro boîte/carte)     */
+/* -------------------------------------------------------------------------- */
+@layer editorial {
+  .story-track {
+    position: relative;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .chapter {
+    position: relative;
+    min-block-size: 108svh;
+    padding-inline: var(--gutter);
+    display: flex;
+    align-items: center;
+  }
+
+  /* Hero Chapitre 0 : pied de page mono en bas à gauche + invite centrale */
+  .chapter-hero {
+    min-block-size: 100svh;
+    align-items: flex-end;
+    padding-block-end: clamp(1.5rem, 3.2vh, 2.5rem);
+  }
+
+  .hero-footer-bar {
+    inline-size: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 1rem;
+  }
+
+  .hero-specs-mono {
+    display: grid;
+    gap: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .hero-scroll-cue {
+    display: grid;
+    justify-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+
+  .hero-scroll-tick {
+    inline-size: 1px;
+    block-size: 1.1rem;
+    background: var(--ink-dim);
+  }
+
+  @media (max-width: 720px) {
+    .hero-footer-bar {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    .hero-scroll-cue {
+      justify-items: start;
+    }
+
+    .hero-scroll-tick {
+      display: none;
+    }
+  }
+
+  /* Bloc éditorial à gauche (style BLIP 215710 / 215716 / 215730) */
+  .chapter-copy {
+    max-inline-size: min(100%, 27rem);
+    display: grid;
+    gap: 1.1rem;
+    pointer-events: auto;
+  }
+
+  #interieur .chapter-copy {
+    max-inline-size: min(100%, 21.5rem);
+  }
+
+  .chapter-copy-wide {
+    max-inline-size: min(100%, 31rem);
+    gap: 0.78rem;
+  }
+
+  #configurer {
+    min-block-size: 100svh;
+    padding-block-start: 2.25rem;
+  }
+
+  @media (max-width: 900px) {
+    .chapter:not(.chapter-hero) {
+      align-items: flex-end;
+      padding-inline: 0;
+      padding-block: 5.5rem 0;
+    }
+
+    .chapter-copy,
+    #interieur .chapter-copy,
+    .chapter-copy-wide {
+      inline-size: 100%;
+      max-inline-size: 100%;
+      padding: 2.6rem var(--gutter) 2.25rem;
+      background: linear-gradient(
+        to top,
+        rgba(17, 17, 17, 0.98) 0%,
+        rgba(17, 17, 17, 0.95) 74%,
+        rgba(17, 17, 17, 0.74) 88%,
+        transparent 100%
+      );
+    }
+
+    #configurer .chapter-copy-wide {
+      gap: 0.55rem;
+      padding-block: 2.2rem 1.75rem;
+    }
+
+    #configurer .mod-pill {
+      min-block-size: 38px;
+      padding: 0.32rem 0.72rem;
+      font-size: 0.78rem;
+    }
+  }
+
+  .chapter-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .chapter-title {
+    /* Max <= 2.5x min (WCAG 1.4.4 Resize Text) */
+    font-size: clamp(2.15rem, 1.45rem + 2.8vw, 4.35rem);
+    color: var(--ink);
+  }
+
+  .chapter-title-xl {
+    font-size: clamp(2.05rem, 1.4rem + 2.2vw, 3.55rem);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chapter-text {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    max-inline-size: 38ch;
+  }
+
+  .chapter-meta {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-dim);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chapter-struck {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--accent);
+    margin-block-start: -0.5rem;
+  }
+
+  .chapter-struck s {
+    color: var(--ink-muted);
+    text-decoration-thickness: 1.5px;
+    margin-inline-end: 0.15rem;
+  }
+
+  .chapter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 0.9rem;
+    margin-block-start: 0.35rem;
+  }
+
+  /* Bouton crème plat style BLIP ("Start a game") */
+  .btn-cream {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-block-size: 44px;
+    padding: 0.55rem 1.15rem;
+    border-radius: 6px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .btn-cream:hover:not(:disabled) {
+    background: #ffffff;
+  }
+
+  .btn-cream[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--raw-matte-black);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-block-size: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .btn-outline:hover:not(:disabled) {
+    border-color: var(--ink-muted);
+  }
+
+  .btn-outline[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .btn-outline-amber[aria-pressed="true"] {
+    background: var(--raw-amber);
+    border-color: var(--raw-amber);
+    color: var(--raw-matte-black);
+  }
+
+  /* Pastilles minimalistes du Configurateur libre (style BLIP 215730 : Signal/Bone/Ink/Mint) */
+  .pill-fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0.25rem 0 0;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .mod-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 42px;
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .mod-pill:hover {
+    border-color: var(--ink-muted);
+    color: var(--ink);
+  }
+
+  .mod-pill-locked,
+  .mod-pill:has(input:checked) {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  .mod-pill-locked {
+    cursor: default;
+  }
+
+  .mod-pill:has(input:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .pill-dot {
+    inline-size: 0.65rem;
+    block-size: 0.65rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--dot, var(--accent));
+    border: 1px solid color-mix(in oklab, var(--raw-matte-black) 35%, transparent);
+  }
+
+  .utility-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.9rem;
+    padding-block-start: 0.3rem;
+  }
+
+  .text-action {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 36px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-decoration: none;
+    cursor: pointer;
+    border-block-end: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .text-action:hover,
+  .text-action[aria-pressed="true"] {
+    color: var(--ink);
+    border-block-end-color: var(--ink);
+  }
+
+  .text-action-accent {
+    color: var(--ink);
+    border-block-end-color: var(--line);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 6. GALERIE PHOTO CINÉMATIQUE (215739 + 215746) & SONDAGE V2 SOBRE          */
+/* -------------------------------------------------------------------------- */
+@layer gallery {
+  .after-stage {
+    position: relative;
+    z-index: 10;
+    background: var(--bg);
+  }
+
+  /* Photo plein cadre cinématique (style capture 215739) */
+  .photo-feature {
+    padding: clamp(2rem, 4vw, 4rem) clamp(0.75rem, 2vw, 1.75rem) clamp(1rem, 2.5vw, 2.25rem);
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 48rem;
+  }
+
+  .photo-feature-frame {
+    max-inline-size: 104rem;
+    margin-inline: auto;
+  }
+
+  .photo-feature-frame img {
+    inline-size: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center 45%;
+    border-radius: 4px;
+  }
+
+  .photo-caption {
+    margin-block-start: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-dim);
+  }
+
+  /* Triptyque éditorial 3 colonnes (style capture 215746) */
+  .photo-triptych {
+    padding: clamp(1rem, 2.5vw, 2.25rem) clamp(0.75rem, 2vw, 1.75rem) clamp(4rem, 7vw, 6.5rem);
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 38rem;
+  }
+
+  .triptych-grid {
+    max-inline-size: 104rem;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.85rem, 1.5vw, 1.5rem);
+  }
+
+  @media (max-width: 820px) {
+    .triptych-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  .triptych-item img {
+    inline-size: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  /* Section finale Sondage Prétotype V2 ultra-sobre (zéro carte dashboard) */
+  .survey-section {
+    padding: clamp(3.5rem, 6vw, 6rem) var(--gutter) clamp(4rem, 7vw, 6.5rem);
+    border-block-start: 1px solid var(--line);
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 36rem;
+  }
+
+  .survey-layout {
+    max-inline-size: 74rem;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  @media (max-width: 880px) {
+    .survey-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .survey-intro {
     display: grid;
     gap: 1.1rem;
   }
 
-  .telemetry-card {
-    background: linear-gradient(160deg, var(--color-surface-raised), var(--color-surface));
-    border: 1px solid var(--ui-border-strong);
-    border-radius: var(--radius-lg);
-    padding: 1.35rem;
+  .survey-sync {
     display: grid;
-    gap: 1rem;
-    box-shadow: var(--ui-shadow-studio);
+    gap: 0.22rem;
+    padding-block: 0.9rem;
+    border-block: 1px solid var(--line);
   }
 
-  .telemetry-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  .tier-title {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    font-weight: 700;
-  }
-
-  .bundle-badge {
+  .mono-kicker {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 600;
-    padding: 0.25rem 0.65rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--ui-border-strong);
-    background: var(--color-bg-alt);
-    color: var(--color-text-secondary);
-  }
-
-  .bundle-badge[data-state="bundle"] {
-    background: color-mix(in oklab, var(--color-signal-emerald) 20%, var(--color-bg));
-    border-color: var(--color-signal-emerald);
-    color: #bbf7d0;
-  }
-
-  .price-row {
-    display: flex;
-    align-items: baseline;
-    gap: 0.55rem;
-    flex-wrap: wrap;
-  }
-
-  .price-struck {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--color-text-muted);
-    text-decoration: line-through;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .price-main {
-    font-family: var(--font-display);
-    font-size: clamp(2.1rem, 1.8rem + 1.2vw, 2.85rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .price-tax {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--color-text-muted);
-  }
-
-  .gps-sub-note {
-    font-size: 0.84rem;
-    color: #bae6fd;
-    padding: 0.45rem 0.7rem;
-    border-radius: var(--radius-sm);
-    background: color-mix(in oklab, var(--color-signal-cyan) 14%, var(--color-bg));
-    border: 1px solid color-mix(in oklab, var(--color-signal-cyan) 45%, transparent);
-  }
-
-  .telemetry-strip {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
-    padding-block-start: 0.85rem;
-    border-block-start: 1px solid var(--ui-border);
-  }
-
-  /* Fallback media query + surcharge Container Query (guide size-aware-styling) */
-  @media (min-width: 480px) {
-    .telemetry-strip {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @supports (container-type: inline-size) {
-    @media (min-width: 480px) {
-      .telemetry-strip {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @container (min-width: 340px) {
-      .telemetry-strip {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-  }
-
-  .metric-box {
-    display: grid;
-    gap: 0.15rem;
-    padding: 0.65rem 0.75rem;
-    border-radius: var(--radius-sm);
-    background: color-mix(in oklab, var(--raw-obsidian-950) 58%, transparent);
-    border: 1px solid var(--ui-border);
-  }
-
-  .metric-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--color-text-muted);
+    color: var(--accent);
   }
 
-  .metric-value {
-    font-family: var(--font-display);
-    font-size: 1.08rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .metric-value-savings {
-    color: var(--raw-emerald-400);
-  }
-
-  .metric-sub {
-    font-size: 0.74rem;
-    color: var(--color-text-muted);
-  }
-
-  /* --- Liste modulaire (Fieldset + cartes réactives :has()) --- */
-  .module-fieldset {
-    border: 0;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 0.72rem;
-  }
-
-  .module-legend {
+  .muted-meta {
     font-family: var(--font-mono);
     font-size: 0.78rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-text-muted);
-    margin-block-end: 0.75rem;
-  }
-
-  .module-card {
-    position: relative;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--ui-border-strong);
-    background: var(--color-surface);
-    transition: border-color 0.18s ease, background-color 0.18s ease;
-  }
-
-  .module-card-base {
-    padding: 1rem 1.1rem;
-    border-color: color-mix(in oklab, var(--color-signal-stop) 50%, var(--ui-border-strong));
-    background: color-mix(in oklab, var(--color-signal-stop) 7%, var(--color-surface));
-  }
-
-  .module-card-option:hover {
-    border-color: var(--raw-slate-300);
-    background: var(--color-surface-raised);
-  }
-
-  /* Pilotage purement CSS via :has(:checked) (guide css) */
-  .module-card-option:has(input:checked) {
-    border-color: var(--raw-white-100);
-    background: color-mix(in oklab, var(--raw-white-100) 7%, var(--color-surface-raised));
-  }
-
-  .module-card-option[data-accent="amber"]:has(input:checked) {
-    border-color: var(--color-signal-amber);
-    background: color-mix(in oklab, var(--color-signal-amber) 11%, var(--color-surface));
-  }
-
-  .module-card-option[data-accent="emerald"]:has(input:checked) {
-    border-color: var(--color-signal-emerald);
-    background: color-mix(in oklab, var(--color-signal-emerald) 11%, var(--color-surface));
-  }
-
-  .module-card-option[data-accent="cyan"]:has(input:checked) {
-    border-color: var(--color-signal-cyan);
-    background: color-mix(in oklab, var(--color-signal-cyan) 11%, var(--color-surface));
-  }
-
-  .module-label {
-    display: grid;
-    gap: 0.45rem;
-    padding: 0.95rem 1.05rem;
-    cursor: pointer;
-    min-block-size: 48px;
-  }
-
-  .module-row-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .module-check-head {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-  }
-
-  .module-checkbox {
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
-    margin: 0;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .module-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 0.98rem;
-  }
-
-  .module-price-col {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.2rem;
-    flex-shrink: 0;
-  }
-
-  .module-price {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .module-state-pill {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 0.14rem 0.5rem;
-    border-radius: var(--radius-pill);
-    background: var(--color-bg-alt);
-    border: 1px solid var(--ui-border-strong);
-    color: var(--color-text-secondary);
-  }
-
-  .module-card-option:has(input:checked) .module-state-pill {
-    background: var(--raw-white-100);
-    border-color: var(--raw-white-100);
-    color: var(--raw-obsidian-950);
-  }
-
-  .module-desc {
-    font-size: 0.86rem;
-    color: var(--color-text-secondary);
-    line-height: 1.48;
-  }
-
-  .module-specs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-  }
-
-  .spec-chip {
-    font-family: var(--font-mono);
-    font-size: 0.71rem;
-    padding: 0.16rem 0.5rem;
-    border-radius: 0.35rem;
-    background: color-mix(in oklab, var(--raw-obsidian-950) 68%, transparent);
-    border: 1px solid var(--ui-border);
-    color: var(--color-text-muted);
-  }
-
-  /* --- Boutons d'action principaux --- */
-  .btn-primary,
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-block-size: 48px;
-    padding: 0.75rem 1.3rem;
-    border-radius: var(--radius-sm);
-    font: inherit;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    border: 1px solid transparent;
-    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-  }
-
-  .btn-primary {
-    background: var(--color-signal-stop);
-    color: var(--raw-white-100);
-  }
-
-  .btn-primary:hover:not(:disabled) {
-    background: var(--raw-crimson-400);
-    color: var(--raw-obsidian-950);
-  }
-
-  .btn-secondary {
-    background: var(--color-surface-raised);
-    border-color: var(--ui-border-strong);
-    color: var(--color-text);
-  }
-
-  .btn-secondary:hover:not(:disabled) {
-    border-color: var(--raw-slate-300);
-    background: var(--raw-obsidian-700);
-  }
-
-  .btn-full {
-    inline-size: 100%;
-  }
-
-  .config-cta-block {
-    display: grid;
-    gap: 0.45rem;
-  }
-
-  .micro-note {
-    font-size: 0.8rem;
-    color: var(--color-text-muted);
-    text-align: center;
-  }
-
-  /* --- Grille Ingénierie (Bento 4 cartes + Scroll-driven reveal) --- */
-  .bento-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
-    gap: 1.15rem;
-  }
-
-  .bento-card {
-    background: var(--color-surface);
-    border: 1px solid var(--ui-border-strong);
-    border-radius: var(--radius-md);
-    padding: 1.35rem;
-    display: grid;
-    gap: 0.65rem;
-    align-content: start;
-  }
-
-  .bento-icon {
-    inline-size: 2.5rem;
-    block-size: 2.5rem;
-    border-radius: 0.65rem;
-    display: grid;
-    place-items: center;
-    background: color-mix(in oklab, var(--raw-white-100) 6%, var(--color-bg-alt));
-    border: 1px solid var(--ui-border-strong);
-    color: var(--raw-crimson-400);
-  }
-
-  .bento-card p {
-    font-size: 0.93rem;
-    color: var(--color-text-secondary);
-  }
-
-  /* Scroll-driven entry animation natif (guide scroll-entry-exit-effects) */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports ((animation-timeline: view()) and (animation-range: entry)) {
-      @keyframes card-reveal-in {
-        from {
-          opacity: 0.72;
-          transform: translateY(0.85rem);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .reveal-card {
-        animation: card-reveal-in auto linear both;
-        /* Déclarés APRÈS animation shorthand pour éviter la réinitialisation */
-        animation-timeline: view();
-        animation-range: entry 0% entry 20%;
-      }
-    }
-
-    /* Fallback IntersectionObserver lorsque view() n'est pas supporté */
-    .reveal-card.reveal-pending {
-      opacity: 0;
-      transform: translateY(1rem);
-      transition: opacity 0.4s ease-out, transform 0.4s ease-out;
-    }
-
-    .reveal-card.reveal-pending.reveal-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* --- Section Paliers & Comparatif --- */
-  .tiers-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
-    gap: 1.25rem;
-    margin-block-end: 2.5rem;
-  }
-
-  .tier-card {
-    background: var(--color-surface);
-    border: 1px solid var(--ui-border-strong);
-    border-radius: var(--radius-lg);
-    padding: 1.5rem;
-    display: grid;
-    gap: 0.9rem;
-    align-content: space-between;
-  }
-
-  .tier-card-featured {
-    border-color: var(--color-signal-stop);
-    background: linear-gradient(
-      165deg,
-      color-mix(in oklab, var(--color-signal-stop) 14%, var(--color-surface-raised)),
-      var(--color-surface)
-    );
-  }
-
-  .tier-price-line {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-
-  .tier-price {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .tier-weight-pill {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.18rem 0.55rem;
-    border-radius: var(--radius-pill);
-    background: color-mix(in oklab, var(--raw-white-100) 7%, var(--color-bg-alt));
-    border: 1px solid var(--ui-border-strong);
-    color: var(--color-text-secondary);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .tier-list {
-    padding-inline-start: 1.1rem;
-    display: grid;
-    gap: 0.4rem;
-    color: var(--color-text-secondary);
-    font-size: 0.92rem;
-  }
-
-  /* Table comparative responsive & sémantique */
-  .table-wrap {
-    overflow-x: auto;
-    border: 1px solid var(--ui-border-strong);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-  }
-
-  .compare-table {
-    inline-size: 100%;
-    border-collapse: collapse;
-    min-inline-size: 32rem;
-  }
-
-  .compare-table caption {
-    text-align: start;
-    padding: 1rem 1.2rem 0.6rem;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1rem;
-  }
-
-  .compare-table th,
-  .compare-table td {
-    padding: 0.85rem 1.2rem;
-    text-align: start;
-    border-block-start: 1px solid var(--ui-border);
-    font-size: 0.92rem;
-  }
-
-  .compare-table thead th {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--color-text-muted);
-    background: var(--color-bg-alt);
-  }
-
-  .compare-table tbody th {
-    font-weight: 600;
-    color: var(--color-text);
-  }
-
-  .compare-highlight {
-    color: var(--raw-emerald-400);
-    font-weight: 700;
-  }
-
-  /* --- Formulaire Sondage Prétotype Vague 2 (guides forms & validate-input-after-interaction) --- */
-  .survey-shell {
-    background: var(--color-surface);
-    border: 1px solid var(--ui-border-strong);
-    border-radius: var(--radius-lg);
-    padding: clamp(1.3rem, 1rem + 1.5vw, 2.2rem);
-    display: grid;
-    gap: 1.5rem;
-    box-shadow: var(--ui-shadow-studio);
-  }
-
-  .survey-sync-box {
-    display: grid;
-    gap: 0.25rem;
-    padding: 1rem 1.15rem;
-    border-radius: var(--radius-md);
-    background: color-mix(in oklab, var(--color-signal-stop) 10%, var(--color-bg-alt));
-    border: 1px solid color-mix(in oklab, var(--color-signal-stop) 45%, transparent);
-  }
-
-  .summary-kicker {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--raw-crimson-400);
-  }
-
-  .summary-meta {
-    font-size: 0.88rem;
-    color: var(--color-text-secondary);
+    color: var(--ink-muted);
   }
 
   .survey-form {
     display: grid;
-    gap: 1.4rem;
+    gap: 1.45rem;
   }
 
   .field-group {
@@ -1331,14 +977,14 @@
 
   .field-group label,
   .radio-fieldset legend {
+    font-size: 0.92rem;
     font-weight: 600;
-    font-size: 0.95rem;
-    color: var(--color-text);
+    color: var(--ink);
   }
 
   .field-hint {
-    font-size: 0.84rem;
-    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    color: var(--ink-dim);
   }
 
   .radio-fieldset {
@@ -1346,38 +992,40 @@
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 0.6rem;
+    gap: 0.5rem;
   }
 
-  .radio-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
-    gap: 0.6rem;
-    margin-block-start: 0.35rem;
-  }
-
-  .radio-option {
+  .radio-row {
     display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-start: 0.2rem;
+  }
+
+  .radio-pill {
+    display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    min-block-size: 48px;
-    padding: 0.6rem 0.85rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--ui-border-strong);
-    background: var(--color-bg-alt);
+    gap: 0.45rem;
+    min-block-size: 44px;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-size: 0.86rem;
     cursor: pointer;
-    font-weight: 500;
-    font-size: 0.92rem;
   }
 
-  .radio-option:has(input:checked) {
-    border-color: var(--raw-white-100);
-    background: color-mix(in oklab, var(--raw-white-100) 9%, var(--color-surface-raised));
+  .radio-pill:has(input:checked) {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
   }
 
-  .radio-option input {
-    inline-size: 1.15rem;
-    block-size: 1.15rem;
+  .radio-pill input {
+    inline-size: 1rem;
+    block-size: 1rem;
     margin: 0;
   }
 
@@ -1387,88 +1035,98 @@
     font: inherit;
     font-size: max(1rem, 1em);
     min-block-size: 48px;
-    padding: 0.7rem 0.9rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--ui-border-strong);
-    background: var(--color-bg-alt);
-    color: var(--color-text);
+    padding: 0.68rem 0.85rem;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
   }
 
   .survey-form textarea {
-    min-block-size: 6rem;
+    min-block-size: 5.5rem;
     resize: vertical;
   }
 
   @media (pointer: coarse) {
     .survey-form input[type="number"],
     .survey-form select,
-    .ctrl-btn,
-    .preset-btn {
-      min-block-size: 52px;
+    .btn-cream,
+    .btn-outline,
+    .mod-pill {
+      min-block-size: 50px;
     }
   }
 
-  /* Validation différée après interaction (:user-invalid + fallback classe) */
   .error-msg {
     display: none;
-    color: #fda4af;
-    font-size: 0.86rem;
-    font-weight: 500;
-    margin-block-start: 0.2rem;
+    font-size: 0.82rem;
+    color: #ff8066;
   }
 
   .survey-form :is(:user-invalid, .user-invalid-fallback) {
-    border-color: var(--raw-crimson-400);
-    background: color-mix(in oklab, var(--color-signal-stop) 12%, var(--color-bg-alt));
+    border-color: var(--accent);
   }
 
   .survey-form :is(:user-invalid, .user-invalid-fallback) + .error-msg {
     display: block;
   }
 
-  .survey-form :is(:user-valid, .user-valid-fallback) {
-    border-color: var(--color-signal-emerald);
-  }
-
   .form-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
     align-items: center;
+    gap: 0.75rem;
   }
 
   .saved-badge {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    color: var(--ink-dim);
     margin-inline-start: auto;
   }
 
   .form-status {
-    min-block-size: 1.4rem;
-    font-weight: 600;
-    font-size: 0.92rem;
-    color: var(--raw-emerald-400);
+    min-block-size: 1.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--raw-emerald);
   }
 
   .form-status[data-tone="info"] {
-    color: var(--raw-amber-400);
+    color: var(--raw-amber);
   }
 
-  /* --- Modale native <dialog> + Top-Layer transitions (@starting-style) --- */
+  /* Footer minimaliste */
+  .site-footer {
+    border-block-start: 1px solid var(--line);
+    padding: 1.75rem var(--gutter);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-dim);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 7. MODALE NATIVE <dialog> + TOP-LAYER @starting-style                      */
+/* -------------------------------------------------------------------------- */
+@layer modal {
   dialog {
-    max-inline-size: min(92vw, 40rem);
-    max-block-size: 86dvh;
+    max-inline-size: min(92vw, 44rem);
+    max-block-size: 88dvh;
     padding: 0;
-    border: 1px solid var(--ui-border-strong);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-    color: var(--color-text);
-    box-shadow: var(--ui-shadow-studio);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
 
     opacity: 0;
     transition-property: opacity, transform, display, overlay;
-    transition-duration: 0.25s;
+    transition-duration: 0.24s;
     transition-timing-function: ease-out;
     /* Déclaré séparément pour préserver la compatibilité navigateurs anciens */
     transition-behavior: allow-discrete;
@@ -1476,11 +1134,10 @@
 
   @media (prefers-reduced-motion: no-preference) {
     dialog {
-      transform: translateY(0.75rem) scale(0.97);
+      transform: translateY(0.75rem) scale(0.98);
     }
   }
 
-  /* Scope display uniquement sur dialog[open] (guide dialog) */
   dialog[open]:where(:not([data-closing])) {
     display: grid;
     opacity: 1;
@@ -1493,7 +1150,7 @@
       transform: translateY(0) scale(1);
 
       @starting-style {
-        transform: translateY(0.75rem) scale(0.97);
+        transform: translateY(0.75rem) scale(0.98);
       }
     }
   }
@@ -1503,22 +1160,22 @@
   }
 
   dialog::backdrop {
-    background-color: rgba(4, 6, 12, 0);
+    background-color: rgba(8, 8, 8, 0);
     backdrop-filter: blur(0px);
     overflow: hidden;
     overscroll-behavior: contain;
     transition-property: background-color, backdrop-filter, display, overlay;
-    transition-duration: 0.25s;
+    transition-duration: 0.24s;
     transition-timing-function: ease-out;
     transition-behavior: allow-discrete;
   }
 
   dialog[open]:where(:not([data-closing]))::backdrop {
-    background-color: rgba(4, 6, 12, 0.72);
+    background-color: rgba(8, 8, 8, 0.78);
     backdrop-filter: blur(6px);
 
     @starting-style {
-      background-color: rgba(4, 6, 12, 0);
+      background-color: rgba(8, 8, 8, 0);
       backdrop-filter: blur(0px);
     }
   }
@@ -1531,163 +1188,108 @@
   }
 
   .dialog-inner {
-    padding: 1.5rem;
+    padding: clamp(1.35rem, 3vw, 2rem);
     display: grid;
-    gap: 1.15rem;
+    gap: 1.25rem;
     overflow-y: auto;
   }
 
-  .dialog-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-
   .dialog-title {
-    font-size: 1.45rem;
+    font-size: 1.6rem;
+    margin-block-start: 0.25rem;
   }
 
   .dialog-list {
     padding-inline-start: 1.15rem;
     display: grid;
-    gap: 0.45rem;
-    color: var(--color-text-secondary);
-    font-size: 0.92rem;
+    gap: 0.35rem;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    margin-block: 0.5rem;
   }
 
-  .dialog-specs-grid {
+  .dialog-metrics-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-    gap: 0.65rem;
+    gap: 0.75rem;
+    padding-block: 0.85rem;
+    border-block: 1px solid var(--line);
   }
 
-  .dialog-spec-cell {
-    padding: 0.65rem 0.8rem;
-    border-radius: var(--radius-sm);
-    background: var(--color-bg-alt);
-    border: 1px solid var(--ui-border);
+  .spec-metric {
     display: grid;
     gap: 0.15rem;
   }
 
-  .dialog-spec-cell span {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--color-text-muted);
-  }
-
-  .dialog-total-line {
-    margin-block-start: 0.55rem;
-    font-size: 0.94rem;
-  }
-
-  .dialog-weight-detail {
-    margin-block-start: 0.3rem;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--color-text-secondary);
-  }
-
-  .dialog-physics-card {
-    display: grid;
-    gap: 0.65rem;
-    padding: 0.9rem 1rem;
-    border-radius: var(--radius-md);
-    background: color-mix(in oklab, var(--color-signal-cyan) 9%, var(--color-bg-alt));
-    border: 1px solid color-mix(in oklab, var(--color-signal-cyan) 42%, transparent);
-  }
-
-  .dialog-physics-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-
-  .dialog-physics-ref {
+  .spec-metric span {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--color-text-muted);
+    color: var(--ink-dim);
   }
 
-  .dialog-physics-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
-    gap: 0.55rem;
-  }
-
-  .physics-cell {
-    display: grid;
-    gap: 0.12rem;
-    padding: 0.55rem 0.7rem;
-    border-radius: var(--radius-sm);
-    background: color-mix(in oklab, var(--raw-obsidian-950) 65%, transparent);
-    border: 1px solid var(--ui-border);
-  }
-
-  .physics-cell-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--color-text-muted);
-  }
-
-  .physics-cell-val {
+  .spec-metric strong {
     font-family: var(--font-display);
-    font-size: 0.98rem;
-    font-weight: 700;
-    color: #bae6fd;
+    font-size: 1.25rem;
+    color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
 
-  .physics-cell-sub {
-    font-size: 0.74rem;
-    color: var(--color-text-secondary);
+  .spec-metric small {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
   }
 
-  .dialog-physics-note {
-    font-size: 0.8rem;
-    color: var(--color-text-secondary);
-    line-height: 1.45;
+  .dialog-table-wrap {
+    overflow-x: auto;
   }
 
-  .badge-discount {
-    display: inline-block;
-    margin-inline-start: 0.4rem;
-    padding: 0.12rem 0.5rem;
-    border-radius: var(--radius-pill);
-    background: color-mix(in oklab, var(--color-signal-emerald) 22%, var(--color-bg));
-    color: #bbf7d0;
-    font-size: 0.8rem;
+  .specs-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    min-inline-size: 28rem;
+  }
+
+  .specs-table caption {
+    text-align: start;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-dim);
+    margin-block-end: 0.5rem;
+  }
+
+  .specs-table th,
+  .specs-table td {
+    padding: 0.55rem 0.65rem;
+    border-block-start: 1px solid var(--line);
+    text-align: start;
+  }
+
+  .specs-table thead th {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-dim);
+  }
+
+  .specs-table tbody th {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .specs-table td {
+    color: var(--ink-muted);
   }
 
   .dialog-footer {
     display: flex;
     justify-content: flex-end;
-    gap: 0.75rem;
-  }
-
-  /* --- Footer --- */
-  .site-footer {
-    border-block-start: 1px solid var(--ui-border);
-    padding-block: 2rem;
-    background: var(--raw-obsidian-950);
-    color: var(--color-text-muted);
-    font-size: 0.86rem;
-  }
-
-  .footer-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
   }
 }
 
 /* -------------------------------------------------------------------------- */
-/* 6. UTILITAIRES & FORCED COLORS MODE (WCAG / guide color & accessibility)   */
+/* 8. UTILITAIRES & FORCED COLORS MODE                                        */
 /* -------------------------------------------------------------------------- */
 @layer utilities {
   .visually-hidden:where(:not(:focus-within, :active)) {
@@ -1703,24 +1305,19 @@
   }
 
   @media (forced-colors: active) {
-    .module-card,
-    .stage-shell,
-    .telemetry-card,
-    .bento-card,
-    .tier-card,
-    .survey-shell,
-    .ctrl-btn,
-    .preset-btn,
+    .mod-pill,
+    .radio-pill,
+    .btn-cream,
+    .btn-outline,
+    .btn-signal,
     dialog {
       border: 1px solid CanvasText;
     }
 
-    .module-card-option:has(input:checked),
-    .ctrl-btn[aria-pressed="true"],
-    .preset-btn[aria-pressed="true"],
-    .btn-primary {
+    .mod-pill:has(input:checked),
+    .radio-pill:has(input:checked),
+    .btn-cream[aria-pressed="true"] {
       border: 2px solid Highlight;
-      outline: 1px solid Highlight;
     }
 
     :where(a:any-link, button, input, select, textarea):focus-visible {

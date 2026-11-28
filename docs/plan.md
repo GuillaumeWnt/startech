@@ -1,6 +1,6 @@
-# Plan d'exécution — Vague 2 : Brief Blender Pro, Choix Modules/Prix & Indexation
+# Plan d'exécution — Refonte Scrollytelling 3D (Assets WebGL & Expérience Produit)
 
-- [x] Étape 1 : Affiner `code/3d/brief-blender.md` (incohérence des 3 images, pièce centrale d'assemblage modulaire, règle `< 5 Mo` réservée au `.glb` web, datasheet masses)
-- [x] Étape 2 : Créer `projet/01-ideation/choix-modules-prix-et-alternatives.md` (justifications modules/prix, alternatives techniques/commerciales, datasheet masses à vide & chargé, lien vers `impact-poids-cycliste.md`)
-- [x] Étape 3 : Mettre à jour `projet/01-ideation/README.md` et `projet/06-finance-et-entonnoirs/README.md`
-- [x] Étape 4 : Mettre à jour `docs/historique.md`, vérifier tous les liens relatifs Markdown et `git status`, puis remettre à `@verifier`
+- [x] Étape 1 : Inspecter visuellement les 4 photos photoréalistes et 2 rendus studio, et cartographier la géométrie interne des 7 modèles `.glb` (nœuds, meshes, matériaux émissifs, bounding boxes XYZ)
+- [x] Étape 2 : Préparer `code/web/prototype-landing/assets/` (copie des 7 `.glb` dans `assets/models/` et optimisation WebP/JPG des 6 visuels dans `assets/photos/` avec noms sémantiques)
+- [x] Étape 3 : Transmettre la carte technique complète (chemins, descriptions visuelles, hiérarchie 3D et repères vue éclatée) à `@web-studio` pour la refonte scrollytelling 3D
+- [x] Étape 4 : Mettre à jour `docs/historique.md`, vérifier l'intégrité de `code/3d/exports/` et remettre à `@verifier`

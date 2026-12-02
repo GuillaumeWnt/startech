@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-    S0["Socle Ancien : Docs, 3D & WebGL"] --> S1["Évolution Récente : Notebooks, BMC v1-v3 & Devoirs 1-3"] --> S2["Session Courante : Répartition 4 Membres & Débrief Pitch 7 min"]
+    S0["Socle Ancien : Docs, 3D & WebGL"] --> S1["Évolution Récente : Notebooks, BMC v1-v3 & Devoirs 1-3"] --> S2["Session Courante : Kit Autonome Pitch 7 min (4 Membres)"]
 ```
 
 ## Socle Ancien *(compacté)*
@@ -13,6 +13,5 @@ flowchart LR
 - Refonte pédagogique atomique de `01-modele-financier-startech.ipynb` et `03-impact-poids-cycliste.ipynb`, complétion de `E01` M. Capelle, `personas-v1.md`, `vpc-v1.md`, historique immuable `bmc-v1`/`v2`/`v3` (`.md` + `.drawio.svg`), `budget-prototype-finale.md` (`618,70 € TVAC` / `497,95 €` labo) et checklists `devoir-1/2/3`.
 
 ## Session Courante *(détaillée)*
-- **Répartition complète sur 4 membres (`repartition-et-taches-pitch.md`) :** attribution équilibrée préservant l'acquis du Membre 1 (site WebGL 3D, dimensionnement, grille & 3 méthodes de prix) et découpant le reste (slides, charte, fiches terrain V1 manquantes, concurrence/pivots BMC, CAC/LTV/entonnoirs/budget/Clients Mystères et régie) en **4 blocs oraux continus `M2 → M1 → M3 → M4` (`7 min 00` exactes)** sur un conducteur de **12 diapositives**.
-- **Débrief équipe zéro-prérequis (`debrief-equipe-zero-prerequis.md`) :** guide vulgarisé expliquant le projet en 30 s, les 5 modules et choix d'ingénierie, la preuve physique du poids, l'explication pas à pas des prix (`49–139 €`, chaîne `139 € TTC → 75 € HTVA`, 3 méthodes) et toutes les formules des slides (`Formation Startech 5.pdf`) chiffrées.
-- **Alignement `trame-7min.md` & `livrables/presentations/README.md` :** intégration des 4 orateurs, des transitions entre blocs et de la répartition Q&A (`65/65` liens valides, `19 passed` `pytest`).
+- **Autonomisation complète de `livrables/presentations/pitch-intermediaire-7min/` :** création de `visuels-slides/` (**29 visuels prêts** : logo `SIGNAL R1`, rendus 3D Blender, photos, GIF double entonnoir, 11 graphiques extraits des notebooks `01`/`03`, export light HD `bmc-v3.png`, et 7 nouveaux graphiques/schémas générés pour sondage `N=17`, VPC, concurrence+DMU, pivots `v1→v3`, budget proto `618,70 €` et garde-fou+plan Q2).
+- **Guides autonomes 4 membres (`repartition-et-taches-pitch.md`, `debrief-equipe-zero-prerequis.md`, `trame-7min.md`) :** suppression de toute dépendance aux autres fichiers/notebooks du dépôt, intégration des protocoles terrain (*SPIN/Mom Test*, *Clients Mystères* + fiche `CM01`), tableau des 10 concurrents, formules des slides chiffrées et catalogue des 29 fichiers visuels (`19 passed` `pytest`).

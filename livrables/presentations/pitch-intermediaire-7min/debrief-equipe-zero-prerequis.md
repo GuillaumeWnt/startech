@@ -1,8 +1,9 @@
 # Débrief Complet Équipe (Zéro Prérequis) — Comprendre le Projet, les Prix, le Produit & les Formules des Slides
 
-> **Pour qui est ce document ?** Pour les **membres 2, 3 et 4 de l'équipe** qui préparent et présentent le pitch intermédiaire (7 min) **sans avoir jamais ouvert le dépôt Git Startech**.  
-> **Objectif :** Après l'avoir lu (~10 minutes), tu connais parfaitement notre produit (**SIGNAL R1**), comment les prix ont été calculés, comment fonctionnent **toutes les formules des slides du cours**, et comment répondre au jury sans te faire piéger.  
-> **Répartition des tâches & slides :** voir [`repartition-et-taches-pitch.md`](repartition-et-taches-pitch.md) · **Script chronométré :** [`trame-7min.md`](trame-7min.md).
+> **Pour qui est ce document ?** Pour les **membres 2, 3 et 4 de l'équipe** qui préparent et présentent le pitch intermédiaire (7 min) **sans avoir accès au reste du dépôt Git Startech**.  
+> **Objectif :** Tout ce que tu dois savoir pour rédiger tes slides, parler avec assurance devant le jury et répondre aux questions est ici. Toutes les images et graphiques prêts à insérer sont dans [`visuels-slides/`](visuels-slides/).  
+> **Répartition des tâches & slides :** [`repartition-et-taches-pitch.md`](repartition-et-taches-pitch.md) · **Script chronométré :** [`trame-7min.md`](trame-7min.md).  
+> **Évaluation officielle :** **7 min 00 chrono** (`10 %` de la note de l'UE `TEM1002-NTEA_IA`, non remédiable en 2e session), jugée sur 3 axes : **1. Clarté / structure de l'exposé** · **2. Utilité / fiabilité / qualité du projet** · **3. Défense orale** (note `/20`).
 
 ---
 
@@ -27,7 +28,7 @@ Au lieu d'imposer un gros bloc lourd et cher à `140 €` à tout le monde, nous
 
 ### 2.1 Les 5 modules du catalogue & les paliers de vente
 
-> Tous ces chiffres sont officiels et vérifiés automatiquement dans notre code (`hypotheses-financieres.yaml`).
+> Tous ces chiffres sont officiels et vérifiés par les calculs de Membre 1.
 
 | Module | Qu'est-ce que c'est ? (en mots simples) | Prix public TTC | Coût fabrication série *(BOM HTVA)* | Poids ajouté | Effet autonomie |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -69,13 +70,13 @@ Si le jury demande *« Qu'avez-vous vraiment conçu sur le plan technique ? »*,
    - Pour passer le courant aux modules, pas de prise USB-C (piège à boue) : on utilise des **pogo-pins dorés axiaux** qui se compriment frontalement sur les derniers `1,5 mm` contre un joint étanche IP65.
 6. **Compatibilité groupes électriques (SRAM AXS & Shimano Di2 / Campagnolo EPS) :**
    - Sur **SRAM AXS**, la batterie est externe : on a prévu le petit dock `+15 €` avec capot étanche (`+2,8 mm` seulement).
-   - Sur **Shimano Di2 / EPS**, la batterie est cachée *dans* le tube de selle : on a prévu une petite prise étanche IP67 à l'avant reliée par 2 clips externes (**sans jamais percer la tige de selle carbone !**), avec 4 protections électroniques (dont une coupure automatique si la batterie du dérailleur passe sous 25 %, pour **ne jamais rester bloqué sur une vitesse**).
+   - Sur **Shimano Di2 / EPS**, la batterie est cachée *dans* le tube de selle : on a prévu une petite prise étanche IP67 à l'avant reliée par 2 clips externes (**sans jamais percer la tige de selle carbone !**), avec 4 protections électroniques (dont une coupure basse tension UVLO à `6,8 V` Di2 / `10,2 V` EPS si la batterie du dérailleur passe sous 25 %, pour **ne jamais rester bloqué sur une vitesse**).
 
 ---
 
 ### 2.3 L'argument scientifique imparable sur le poids (modélisé en Python)
 
-Si un cycliste sportif ou un membre du jury dit : *« 225 g à 395 g sous la selle, c'est trop lourd ! »*, voici les chiffres exacts calculés dans notre notebook physique :
+Si un cycliste sportif ou un membre du jury dit : *« 225 g à 395 g sous la selle, c'est trop lourd ! »*, voici les chiffres exacts calculés par Membre 1 :
 - **Sur le plat (10 km) :** l'air absorbe presque tout le travail ; même avec le Pack Pro plein (`395 g`), le cycliste perd **moins de `0,55 s`** (`0,11 s` pour un pro, `0,24 s` pour un sportif). C'est imperceptible.
 - **En montée sèche (col de 10 km à 7 % de pente) :**
   - Avec le Pack complet plein (`395 g`), un cycliste sportif perd `+11,25 s` (et un pro `+6,29 s`).
@@ -85,7 +86,7 @@ Si un cycliste sportif ou un membre du jury dit : *« 225 g à 395 g sous la sel
 
 ### 2.4 À quoi sert le site internet fait par Membre 1 ?
 
-Le site (`code/web/prototype-landing/index.html`, nommé **SIGNAL R1**) est un **prétotype interactif 3D** tournant en local dans le navigateur (Three.js + nos vrais modèles 3D Blender) :
+Le site web local (**SIGNAL R1**) est un **prétotype interactif 3D** (modèles 3D Blender affichés en direct dans le navigateur) :
 - Il montre le boîtier en vue éclatée 3D à 360°,
 - Il permet d'allumer le feu **STOP** et les **clignotants** en direct,
 - Il contient un **configurateur temps réel** : quand on clique sur les modules, il calcule immédiatement le prix (`49 € → 139 €`), le poids (`75 g → 395 g`) et le temps exact en côte à 7 %,
@@ -122,7 +123,7 @@ Dans le cours Startech (Séance 5, exemples de la bière trappiste à `4,50 €`
    $$114{,}88 \times (1 - 0{,}35) = \mathbf{74{,}67\text{ € HTVA}}$$
 4. **Décision stratégique clé (suppression du grossiste) :** si on passait en plus par un grossiste qui prend `15 %`, notre prix producteur chuterait à `74,67 × 0,85 = 63,47 € HTVA` (moins de la moitié du prix public !). **Nous vendons donc directement aux vélocistes sans grossiste.**
 
-### Étape D — Le croisement des 3 méthodes des slides (`Formation Startech 5.pdf`, slide 8)
+### Étape D — Le croisement des 3 méthodes des slides (Séance 5 Startech)
 
 Le cours demande de fixer notre **prix producteur HTVA** (celui facturé au vélociste) en croisant **3 méthodes** sur notre Pack Pro (`BOM = 43,00 €`) :
 
@@ -134,21 +135,21 @@ Le cours demande de fixer notre **prix producteur HTVA** (celui facturé au vél
 | **ARBITRAGE FINAL** | Moyenne indicative = `77,31 €` | On choisit un tarif rond cohérent avec les 3 méthodes | **`75,00 € HTVA`** |
 
 - **Ce qu'on gagne par Pack Pro vendu au vélociste (`75 € - 43 €`) :** **`32,00 € HTVA` de marge brute** (ou `31,67 €` à `74,67 €` exacts, soit **`42,4 %`** de marge brute).
-- **Ce qu'on gagne même sur la Base `49 €` (`26,32 € - 18,00 €`) :** **`8,32 € HTVA`** de marge brute en B2B (`31,6 %`), et **`22,50 € HTVA`** en D2C (`55,6 %`). **Aucun palier ne vend à perte !**
+- **Ce qu'on gagne sur les 4 paliers :** Base `49 €` → `8,32 €` B2B (`31,6 %`) / `22,50 €` D2C (`55,6 %`) ; Core+Cligno `74 €` → `15,25 €` B2B / `36,66 €` D2C ; Pack Urbain `94 €` → `21,50 €` B2B / `48,69 €` D2C ; Pack Pro `139 €` → `31,67 €` B2B / `71,88 €` D2C. **Aucun palier ne vend à perte !**
 
 ---
 
 ## 4. Toutes les Formules des Slides du Cours (avec Nos Chiffres)
 
-Voici **mot pour mot** les formules de `Formation Startech 5.pdf` et ce qu'elles donnent sur notre projet :
+Voici **mot pour mot** les formules du cours *Show me the money !* (Séance 5) et ce qu'elles donnent sur notre projet :
 
-### 4.1 Remonter la chaîne (Slide 4–7)
+### 4.1 Remonter la chaîne
 - **Passer du TTC au HTVA :**
   $$\text{Prix HTVA} = \frac{\text{Prix TTC}}{1 + \text{TVA}} \quad \Longrightarrow \quad \frac{139{,}00}{1{,}21} = \mathbf{114{,}88\text{ €}}$$
 - **Enlever la marge d'un intermédiaire (taux de marge sur son prix de vente) :**
   $$\text{Prix amont} = \text{Prix aval} \times (1 - \text{taux marge}) \quad \Longrightarrow \quad 114{,}88 \times (1 - 0{,}35) = \mathbf{74{,}67\text{ €}}$$
 
-### 4.2 CAC — Coût d'Acquisition Client (Slide 9)
+### 4.2 CAC — Coût d'Acquisition Client
 $$\text{CAC} = \frac{\text{Dépenses marketing \& ventes}}{\text{Nombre de clients directs acquis}}$$
 
 > **⚠️ Le « piège de la foreuse » (attention jury !) :** En canal B2B2C (via magasins vélo), **notre client direct est le vélociste** (celui qui signe le bon de commande), **pas le cycliste final** !
@@ -160,7 +161,7 @@ $$\text{CAC} = \frac{\text{Dépenses marketing \& ventes}}{\text{Nombre de clien
   - Ici le client direct est bien le cycliste. Avec `10 500 € / an` de pub/réseaux pour `300` acheteurs :
   $$\text{CAC}_{\text{D2C}} = \frac{10\,500\text{ €}}{300\text{ cyclistes}} = \mathbf{35{,}00\text{ € / cycliste}}$$
 
-### 4.3 LTV — *Life Time Value* : ce qu'un client rapporte sur sa durée de vie (Slide 10)
+### 4.3 LTV — *Life Time Value* : ce qu'un client rapporte sur sa durée de vie
 $$\text{LTV} = \big(\text{Prix producteur HTVA} \times \text{Fréquence d'achat / an} + \text{Revenu récurrent / an}\big) \times \text{Durée de vie (années)}$$
 
 - **En canal principal B2B (1 vélociste partenaire sur 3 ans) :**
@@ -170,7 +171,7 @@ $$\text{LTV} = \big(\text{Prix producteur HTVA} \times \text{Fréquence d'achat 
   - Il achète **`1` unité** sur 3 ans (`0,3333 / an`) à **`114,88 € HTVA`**, plus **`15,00 €/an`** en moyenne de revenu récurrent (abonnement GPS `29 €/an` adopté à ~50 % après l'an 1) :
   $$\text{LTV}_{\text{D2C}} = (114{,}88 \times 0{,}3333 + 15{,}00) \times 3 = \mathbf{159{,}87\text{ €}}$$
 
-### 4.4 La Règle Vitale : $\text{LTV} > 3 \times \text{CAC}$ (Slide 10)
+### 4.4 La Règle Vitale : $\text{LTV} > 3 \times \text{CAC}$
 Si le ratio $\text{LTV} / \text{CAC}$ est inférieur à `3`, le projet n'est pas assez rentable pour payer ses coûts fixes et grandir.
 
 - **B2B Vélocistes :** $\dfrac{4\,410{,}00}{600{,}00} = \mathbf{7{,}35\times}$ ✅ *(très largement viable, plus du double de l'objectif `> 3×` !)*
@@ -189,8 +190,8 @@ $$\text{Point Mort (unités)} = \frac{\text{Coûts fixes annuels}}{\text{MCV uni
   - On ajoute `6,50 €` de colis/logistique au coût variable (`43,00 + 6,50 = 49,50 €`), donc $\text{MCV} = 114{,}88 - 49{,}50 = \mathbf{65{,}38\text{ € / unité}}$
   - $\text{Point Mort} = \dfrac{24\,000}{65{,}38} = \mathbf{368\text{ unités / an}}$ (soit **`42 170,69 € HTVA`**).
 
-### 4.6 Le Double Entonnoir (Slides 11–12)
-Phrase exacte du prof : *« L'entonnoir 1 dépense vos euros ; l'entonnoir 2 les multiplie. »*
+### 4.6 Le Double Entonnoir
+Phrase clé du cours : *« L'entonnoir 1 dépense vos euros ; l'entonnoir 2 les multiplie. »*
 
 - **Entonnoir 1 — Acquérir (trouver les vélocistes — dépense les `9 000 €` de CAC) :**
   `180` vélocistes identifiés (BE/FR) → `55` rendez-vous / démos (`30,6 %`) → `28` tests boutique / devis (`50,9 %`) → **`15` vélocistes clients acquis (`8,3 %` global)**.
@@ -209,15 +210,28 @@ Phrase exacte du prof : *« L'entonnoir 1 dépense vos euros ; l'entonnoir 2 les
    - Ce que les cyclistes veulent le plus : **Feu stop (`71 %`)**, **Témoin batterie (`59 %`)**, **Clignotants (`59 %`)**, **GPS antivol (`35 %`)**, **Sacoche (`29 %`)**, **Batterie dérailleur AXS (`18 %`)**.
    - **⚠️ Limite à avouer franchement avant que le jury ne la pointe :** `88 %` des répondants du sondage étaient des cyclistes **route/loisir** et seulement `18 %` des vélotafeurs ! C'est exactement pour cela que la **Vague 2** vise `8–10` vélotafeurs / utilisateurs de VAE en face à face.
 
-### 5.2 Concurrence & Pourquoi on est différents (pour Membre 3)
-Nous avons analysé **10 concurrents réels** :
-- **Feux stop seuls :** *Sigma Blaze* (`30–45 €`), *Magicshine Seemee* (`45–75 €`) → ni clignotants, ni rangement, ni GPS.
-- **Clignotants :** *Cosmo Ride* (`60–70 €`), *Lumos Firefly* (`110–140 €`) → ni sacoche, ni traceur GPS autonome.
-- **Radars route :** *Garmin Varia / Wahoo Trackr* (`135–199 €`) → très bons détecteurs de voitures, mais pas de clignotants, pas de rangement, pas d'antivol.
-- **Traceurs GPS :** *Invoxia* (`110–130 € + 30 €/an`), *Knog Scout / AlterLock* (`50–130 €`), *PowUnity* (`199 € + 40 €/an`) → aucun éclairage.
-- **Sacoches classiques :** *Topeak / Ortlieb / Decathlon* (`15–70 €`) → cachent souvent le feu arrière ou bougent trop.
+### 5.2 Concurrence complète (10 concurrents) & DMU (pour Membre 3)
 
-**Notre espace blanc :** personne sur le marché ne réunit feu stop + clignotants + pochette sans masquage + dock AXS/Di2 + GPS antivol sur **1 seul collier rigide et 1 seul câble USB-C**, en démarrant à **`49 €`** (`139 €` en Pack Pro, soit **`~71 €` d'économie**).
+| Concurrent | Catégorie | Feu stop | Clignotants | Rangement / AXS | GPS Antivol | Prix TTC | Abo | Limite face à SIGNAL R1 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **SIGNAL R1 *(Nous)*** | **Modulaire tige de selle** | ✅ *(49 €)* | ✅ *(+25 €)* | ✅ *(+20 / +15 €)* | ✅ *(+45 €)* | **49 → 139 €** | `0` ou `29 €/an` | Marque nouvelle à prouver terrain |
+| **Sigma Blaze** | Feu stop simple | ✅ | ❌ | ❌ | ❌ | `30 – 45 €` | `0 €` | Homologué StVZO, mais mono-fonction |
+| **Magicshine Seemee 200/300** | Feu arrière puissant | ✅ | ❌ | ❌ | ❌ | `45 – 75 €` | `0 €` | Très lumineux, mais pas de cligno/GPS/sacoche |
+| **Cosmo Ride** | Feu connecté urbain | ✅ | ✅ | ❌ | ⚠️ *(app)* | `60 – 70 €` | `0 €` | Pas de sacoche ni antivol GPS autonome |
+| **Lumos Firefly** | Feux modulaires aimantés | ✅ | ✅ | ❌ | ❌ | `110 – 140 €` | `0 €` | Cher en pack, aucun rangement ni antivol |
+| **Overade Blinxi / OxiTurn** | Clignotants casque/vélo | ❌ | ✅ | ❌ | ❌ | `45 – 60 €` | `0 €` | Pensé pour casque, pas de sacoche/GPS |
+| **Garmin Varia / Wahoo Trackr** | Radar véhicules | ⚠️ *(Wahoo)* | ❌ | ❌ | ❌ | `135 – 199 €` | `0 €` | Référence route mais ni cligno, ni sacoche, ni GPS |
+| **Invoxia Bike Tracker** | Traceur antivol | ❌ | ❌ | ❌ | ✅ | `110 – 130 €` | `~30 €/an` | Aucun éclairage actif ni rangement |
+| **Knog Scout / AlterLock** | Alarme 85 dB + traceur | ❌ | ❌ | ❌ | ✅ | `50 – 130 €` | `0` / `~40 €/an` | Knog iPhone seul ; pas d'éclairage |
+| **PowUnity BikeTrax** | Traceur moteur VAE | ❌ | ❌ | ❌ | ✅ | `~199 €` | `~40 €/an` | Réservé VAE, montage technique, pas d'éclairage |
+| **Topeak / Ortlieb / Decathlon** | Sacoches de selle | ❌ | ❌ | ✅ | ❌ | `15 – 70 €` | `0 €` | Masquent souvent le feu arrière et ballottent |
+
+**Notre espace blanc :** personne sur le marché ne réunit feu stop + clignotants + pochette sans masquage + dock AXS/Di2 + GPS antivol sur **1 seul collier rigide et 1 seul câble USB-C**, en démarrant à **`49 €`** (`139 €` en Pack Pro, soit **`~71 €` d'économie** vs `~210 €` séparés).
+
+**Le DMU (*Decision Making Unit* — Qui fait quoi ?)**
+- **Canal principal B2B2C (Vélocistes) :** le **vélociste paie** (signe notre bon de commande, `18 u./an`) · le **gérant décide** du référencement (et le cycliste décide au comptoir) · le **cycliste final utilise** · les vendeurs, mécaniciens et clubs **influencent**.
+- **Plan B (D2C e-commerce) :** le cycliste paie, décide et utilise.
+- **Canal futur (Flottes B2B / Leasing VAE) :** l'entreprise ou le leaser (*Cyclis, o2o, Joule*) paie, le responsable mobilité décide, les salariés utilisent.
 
 ### 5.3 Les 3 versions du BMC (`v1 → v2 → v3`) — Pourquoi c'est important (pour Membre 3)
 Le cours interdit d'écraser l'ancien BMC : on garde `v1`, `v2`, `v3` pour prouver qu'on apprend du marché :
@@ -228,14 +242,25 @@ Le cours interdit d'écraser l'ancien BMC : on garde `v1`, `v2`, `v3` pour prouv
 ### 5.4 Budget Prototype de Finale ≠ Coût de Fabrication Série (pour Membre 4)
 Ne jamais mélanger ces deux chiffres devant le jury :
 - **`43,00 € HTVA` :** c'est le coût des pièces (BOM) quand on produit **500 à 1 000 unités en usine**.
-- **`618,70 € TVAC`** (`511,32 € HTVA`, dont `15 %` d'imprévus = `80,70 €`) : c'est le budget demandé pour **fabriquer 1 prototype physique complet des 5 modules + 1 jeu de pièces de secours** pour la finale de Q2 (boîtiers imprimés 3D SLS/résine, collier CNC alu, PCB sur mesure, composants CMS, batteries, modules clignotants/GPS/Cordura, câbles IP67).
-  - Si on utilise les machines (imprimante 3D résine + fraiseuse CNC) du **labo HENALLUX** en payant juste la matière (`40 €` au lieu de `145 €`), le budget descend à **`497,95 € TVAC`** (`411,53 € HTVA`).
-  - **Plan B en salle de jury :** si le signal GPS/4G passe mal dans le bâtiment le jour J, le prototype bascule en mode démo locale Bluetooth/Wi-Fi pour déclencher en direct la sirène **`85 dB`** et l'interface carte.
+- **`618,70 € TVAC`** (`511,32 € HTVA`) : c'est le budget demandé pour **fabriquer 1 prototype physique complet des 5 modules + 1 jeu de pièces de secours** pour la finale de Q2, décomposé ainsi :
+
+| Catégorie | Budget Standard TVAC (€) | Part | Variante Labo HENALLUX TVAC (€) |
+| :--- | :---: | :---: | :---: |
+| **1. Mécanique, boîtier SLS/résine (2 lots) & collier alu CNC `6 cm`** | `145,00 €` | `27,0 %` | `40,00 €` *(matière interne labo)* |
+| **2. Électronique, PCB `49 × 33 mm`, CMS (`LSM6DSO`, `TPS2121`, CPL) & optique** | `156,00 €` | `29,0 %` | `156,00 €` |
+| **3. Énergie (2 kits tiroir `2 × 803048`), pogo-pins axiaux, vis Torx & câbles IP67** | `96,00 €` | `17,8 %` | `96,00 €` |
+| **4. Modules optionnels (Clignotants + téléc., GPS `SIM7080G` + 85 dB, Cordura)** | `106,00 €` | `19,7 %` | `106,00 €` |
+| **5. Consommables atelier & frais de port** | `35,00 €` | `6,5 %` | `35,00 €` |
+| **Sous-total hors imprévus** | **`538,00 €`** | **`100 %`** | **`433,00 €`** |
+| **Marge d'imprévus (15 % exact)** | **`80,70 €`** | — | **`64,95 €`** |
+| **TOTAL GÉNÉRAL PRÉVISIONNEL** | **`618,70 € TVAC`** *(`511,32 € HTVA`)* | — | **`497,95 € TVAC`** *(`411,53 € HTVA`)* |
+
+- **Plan B en salle de jury :** si le signal GPS/4G passe mal dans le bâtiment le jour J, le prototype bascule en mode démo locale Bluetooth/Wi-Fi pour déclencher en direct la sirène **`85 dB`** et l'interface carte.
 
 ### 5.5 Le Garde-fou « Produit Vitrine » & « Clients Mystères » (pour Membre 4)
 - **La critique du coach :** un magasin de vélo peut exposer notre produit en vitrine pour attirer l'œil, mais quand le client demande conseil, le vendeur le redirige vers *Garmin* ou *Sigma* qu'il connaît déjà.
 - **Notre parade :** laisser **`35 %` de marge** (`40,21 € HTVA` par Pack Pro) + ventes additionnelles de modules + envoyer **4 à 6 « Clients Mystères »** (copains complices en magasin et par téléphone).
-- **Règle Go / Pivot :** si plus de **`30 %`** des vendeurs testés redirigent vers un concurrent, on bascule en priorité sur la **vente directe en ligne (D2C via notre site 3D)** et les **flottes / leasing vélo d'entreprise B2B** (Cyclis, o2o, Joule).
+- **Règle Go / Pivot :** si plus de **`30 %`** des vendeurs testés redirigent vers un concurrent (`< 20 %` = Signal Vert), on bascule en priorité sur la **vente directe en ligne (D2C via notre site 3D)** et les **flottes / leasing vélo d'entreprise B2B** (Cyclis, o2o, Joule).
 
 ---
 
@@ -251,3 +276,44 @@ Ne jamais mélanger ces deux chiffres devant le jury :
 8. **CAC :** combien on dépense en marketing/ventes pour gagner **1** nouveau client direct (`600 €` / vélociste en B2B ; `35 €` / cycliste en D2C).
 9. **LTV :** tout l'argent brut qu'un client direct nous rapporte sur sa durée de vie (`3` ans → `4 410 €` par vélociste) ; doit dépasser **`3 × CAC`** (`7,35×` chez nous).
 10. **Point mort :** le nombre minimum d'unités à vendre sur l'année pour couvrir les coûts fixes (`24 000 €`) et tomber à zéro perte (`750` Pack Pro en B2B ou `368` en D2C).
+
+---
+
+## 7. Kits Terrain Prêts à l'Emploi (Sans Ouvrir D'autre Fichier)
+
+### 7.1 Trame d'entretien *Mom Test* & *SPIN* (Membres 2 & 3)
+> **Règle absolue en Vague 1 :** parler de la vie et des habitudes du cycliste en **face à face** (jamais par email), **sans dévoiler notre solution** au départ et sans jamais demander « Est-ce que vous achèteriez notre produit ? ».
+
+- **S — Situation :** *« Comment se déroulent vos trajets vélo actuels ? Quels feux, sacoche ou antivol utilisez-vous aujourd'hui ? Qui décide et paie l'équipement ? »*
+- **P — Problème :** *« Quelle est la partie la plus pénible, risquée ou agaçante ? Racontez-moi la dernière fois où cela s'est mal passé (freinage, virage, batterie vide, vol/crainte de vol). Qu'avez-vous déjà essayé ? »*
+- **I — Implication :** *« À quelle fréquence cela arrive-t-il ? Combien ça vous coûte en stress, pannes ou euros ? »*
+- **N — Need / Besoins :** *« Si ce point était réglé demain, qu'est-ce qui changerait concrètement ? Quel niveau de fiabilité ou de prix trouveriez-vous raisonnable ? »* *(En Vague 2 uniquement : montrer ensuite les paliers `49 €` / `74 €` / `94 €` / `139 €` et noter le choix réel).*
+
+### 7.2 Modèle de fiche entretien à remplir et transmettre à Membre 1 (RGPD)
+> ⚠️ Ne jamais écrire le nom de famille, l'email ou le téléphone dans la fiche : note-les séparément en privé pour la recontactation.
+
+```markdown
+# Entretien E0X — <Vélotafeur VAE / Cycliste route>
+- Date / Contexte : AAAA-MM-JJ (face à face, durée X min) · Enquêteur : <Prénom>
+- Profil : <Âge indicatif, type de vélo, fréquence trajets>
+- Situation (matériel actuel) : ...
+- Problèmes & exemples concrets vécus : ...
+- Implication (fréquence / coût / stress) : ...
+- Besoins & palier de prix accepté (si Vague 2) : ...
+- Phrases exactes marquantes : « ... »
+```
+
+### 7.3 Protocole complet « Clients Mystères » & Fiche `CM01` (Membre 4)
+Faire réaliser **4 à 6 tests anonymes** (visites en magasin vélo ou appels téléphoniques) par des **copains complices** extérieurs au groupe :
+1. **Temps 1 — Demande ouverte :** *« Bonjour, je roule tous les jours à vélo / je viens d'acheter un VAE et je cherche un très bon feu arrière sécurisant avec feu stop automatique, et si possible des clignotants ou un antivol GPS. Qu'est-ce que vous me conseillez vraiment ? »* → Noter quelles marques le vendeur cite en premier et à quel prix.
+2. **Temps 2 — Test de redirection :** *« J'ai repéré un feu stop modulaire à partir de 49 € sur tige de selle [ou vu en vitrine / en ligne]. Vous me le conseillez plutôt ou vous me recommandez le modèle Garmin / Sigma / Cosmo à côté ? »* → Observer si le vendeur défend l'idée ou **redirige vers un concurrent** (seuil **< 20 % = Vert** ; **> 30 % = Alerte Pivot D2C / Flottes B2B**).
+
+```markdown
+# Client Mystère CM01 — <Type de boutique & zone sans nom d'enseigne/vendeur>
+- Date & canal : AAAA-MM-JJ (visite boutique / appel, durée X min)
+- Profil joué : <Vélotafeur VAE / Cycliste route>
+- Recommandation spontanée du vendeur (marque, modèle, prix) : ...
+- Réaction sur notre concept modulaire 49 €+ (défendu vs redirigé ?) : ...
+- Objections entendues en rayon : ...
+- Verdict : 🟢 Recommandé / 🟡 Neutre / 🔴 Redirigé vers concurrent
+```

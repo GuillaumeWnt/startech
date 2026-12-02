@@ -2,17 +2,17 @@
 
 ```mermaid
 flowchart LR
-    S0["Socle Ancien : Docs & Cadre"] --> S1["Évolution Récente : Modulaire, 3D & WebGL"] --> S2["Session Courante : Sync Archi, Pistes, Notebooks & Devoirs 1–3"]
+    S0["Socle Ancien : Docs, 3D & WebGL"] --> S1["Évolution Récente : Notebooks, BMC v1-v3 & Devoirs 1-3"] --> S2["Session Courante : Répartition 4 Membres & Débrief Pitch 7 min"]
 ```
 
 ## Socle Ancien *(compacté)*
-- Initialisation Git, classement des 12 originaux dans `ressources/`, environnement `uv`, gouvernance `.agents/`, guides pédagogiques, 3 schémas `.drawio.svg`, anonymisation RGPD du sondage (`N = 17`), `catalogue_modulaire` (`49 €` → `139 €`) dans `hypotheses-financieres.yaml` et `startech_tools` (`finance.py`, `physique_velo.py`, `pytest`).
+- Initialisation Git, classement des 12 originaux dans `ressources/`, environnement `uv`, gouvernance `.agents/`, anonymisation RGPD du sondage (`N = 17`), `hypotheses-financieres.yaml` (`49 € → 139 €`), `startech_tools` (`finance.py`, `physique_velo.py`, `pytest`), 7 `.glb` Draco, 12 rendus HD et site WebGL scrollytelling 3D (`SIGNAL R1`).
 
 ## Évolution Récente *(synthétique)*
-- Refonte scrollytelling 3D (`code/web/prototype-landing/`) : copie vérifiée des 7 `.glb` Blender Draco, optimisation WebP/JPG des 6 visuels, cartographie des 126 nœuds / 29 matériaux / charnières animables et intégration Three.js plein écran.
+- Synchronisation complète de l'architecture interne inversée (`~70 cm³`, `2 × 803048` + `TPS2121`, porte basculante `-105°` + vis Torx maître, pogo-pins axiaux, AXS/Di2) et création du backlog `projet/07-pistes-amelioration/`.
+- Refonte pédagogique atomique de `01-modele-financier-startech.ipynb` et `03-impact-poids-cycliste.ipynb`, complétion de `E01` M. Capelle, `personas-v1.md`, `vpc-v1.md`, historique immuable `bmc-v1`/`v2`/`v3` (`.md` + `.drawio.svg`), `budget-prototype-finale.md` (`618,70 € TVAC` / `497,95 €` labo) et checklists `devoir-1/2/3`.
 
 ## Session Courante *(détaillée)*
-- **Synchronisation architecture interne (`projet/01-ideation/`, `code/3d/`) :** intégration exhaustive de `architecture-interne-et-interfaces.md` (`04_velo_stop_modulaire`) : bilan volumique `~70 cm³`, tiroir bi-batterie `2 × 803048` + `TPS2121`, porte arrière basculante IP65 `-105°` + 4 pastilles dorées + verrouillage maître Torx, PCB avant `LSM6DSO`, dock AXS + capot `+2,8 mm`, 4 caches queue d'aronde 60° + pogo-pins axiaux axe Y, port Di2/EPS filtré CPL/UVLO et câbles `.glb`.
-- **Pistes de réflexion & améliorations (`projet/07-pistes-amelioration/`) :** création du backlog dédié (`README.md` + `pistes-reflexion-et-ameliorations.md`, lié dans `projet/README.md`) sans toucher à `code/web/` : faille antivol retrait de tige de selle, 4 évolutions futures du site web (câbles, pédagogie batteries, bouton ouverture bloc central, vue antivol) et arbitrages technos clignotants / feu stop / GPS 85 dB.
-- **Refonte pédagogique des notebooks (`code/notebooks/`) :** découpage atomique, rappels théoriques, formules LaTeX et exécution validée de `01-modele-financier-startech.ipynb` (59 cellules : 31 MD + 28 Code, 11 graphiques) et `03-impact-poids-cycliste.ipynb` (40 cellules : 21 MD + 19 Code, 6 graphiques).
-- **Artefacts BMC/VPC/terrain & Devoirs 1–3 (`projet/`, `livrables/`) :** création de `E01-christian-capelle-velotaf.md` (non anonymisé avec accord), `personas-v1.md`, `vpc-v1.md`, historique immuable `bmc-v1`/`v2`/`v3` (`.md` + `.drawio.svg`), `journal-pivots.md`, `budget-prototype-finale.md` (`618,70 € TVAC` / `497,95 € TVAC` labo), complétion de `04-approche-technique-prototype.md`, `trame-7min.md` et des checklists `devoir-1`, `devoir-2` (points 1 & 1bis laissés `[ ]`), `devoir-3` (`268/268` liens valides, `19 passed` `pytest`, `ruff` OK).
+- **Répartition complète sur 4 membres (`repartition-et-taches-pitch.md`) :** attribution équilibrée préservant l'acquis du Membre 1 (site WebGL 3D, dimensionnement, grille & 3 méthodes de prix) et découpant le reste (slides, charte, fiches terrain V1 manquantes, concurrence/pivots BMC, CAC/LTV/entonnoirs/budget/Clients Mystères et régie) en **4 blocs oraux continus `M2 → M1 → M3 → M4` (`7 min 00` exactes)** sur un conducteur de **12 diapositives**.
+- **Débrief équipe zéro-prérequis (`debrief-equipe-zero-prerequis.md`) :** guide vulgarisé expliquant le projet en 30 s, les 5 modules et choix d'ingénierie, la preuve physique du poids, l'explication pas à pas des prix (`49–139 €`, chaîne `139 € TTC → 75 € HTVA`, 3 méthodes) et toutes les formules des slides (`Formation Startech 5.pdf`) chiffrées.
+- **Alignement `trame-7min.md` & `livrables/presentations/README.md` :** intégration des 4 orateurs, des transitions entre blocs et de la répartition Q&A (`65/65` liens valides, `19 passed` `pytest`).

@@ -29,7 +29,7 @@
 ### A. Tâches de lancement rapide à faire ensemble (30 min en réunion d'équipe)
 
 - [ ] **A1. Lire le débrief autonome** [`debrief-equipe-zero-prerequis.md`](debrief-equipe-zero-prerequis.md) (Membres 2, 3, 4 — indispensable pour tout comprendre sans ouvrir le reste du dépôt).
-- [ ] **A2. Figer l'identité projet pour le pitch :** valider si le nom affiché reste **`SIGNAL R1`** avec le logo prêt à coller [`visuels-slides/00_logo_signal_r1.png`](visuels-slides/00_logo_signal_r1.png), et compléter la fiche des 4 prénoms + rôles + **au moins 1 email de contact** (transmettre à Membre 1 pour mise à jour du dépôt).
+- [ ] **A2. Figer l'identité projet pour le pitch :** valider le nom retenu **`cycle'hop`** avec le logo prêt à coller [`visuels-slides/00_logo_cycle_hop.png`](visuels-slides/00_logo_cycle_hop.png), et compléter la fiche des 4 prénoms + rôles + **au moins 1 email de contact** (transmettre à Membre 1 pour mise à jour du dépôt).
 - [ ] **A3. Choisir l'outil du diaporama partagé** (*Google Slides*, *PowerPoint Online* ou *Canva*) et bloquer le créneau de **2 répétitions chronométrées** avant le jour J.
 
 ---
@@ -39,7 +39,7 @@
 > Tu as déjà fait tout le fond technique et financier ainsi que les exports graphiques. Il ne te reste qu'à **mettre en scène tes 3 slides et la démo live** :
 
 - [ ] **B1. Créer les 3 diapositives de ton bloc (Slides 4, 5 et 6) avec les images déjà prêtes :**
-  - **Slide 4 — Gamme Modulaire (`SIGNAL R1`) :** insérer [`visuels-slides/04_produit_eclate_ouvert.png`](visuels-slides/04_produit_eclate_ouvert.png) + [`visuels-slides/04_gamme_paliers_prix_marge.png`](visuels-slides/04_gamme_paliers_prix_marge.png) (rappel visuel des paliers `49 € / 75 g` → `74 €` → `94 €` → `139 € / 225 g`).
+  - **Slide 4 — Gamme Modulaire (`cycle'hop`) :** insérer [`visuels-slides/04_produit_eclate_ouvert.png`](visuels-slides/04_produit_eclate_ouvert.png) + [`visuels-slides/04_gamme_paliers_prix_marge.png`](visuels-slides/04_gamme_paliers_prix_marge.png) (rappel visuel des paliers `49 € / 75 g` → `74 €` → `94 €` → `139 € / 225 g`).
   - **Slide 5 — Dimensionnement Ingénierie & Preuve Poids :** insérer [`visuels-slides/05_produit_compact_ouvert.png`](visuels-slides/05_produit_compact_ouvert.png) (ou [`visuels-slides/05_produit_cables_connexion.png`](visuels-slides/05_produit_cables_connexion.png)) + [`visuels-slides/05_poids_cote_7pct.png`](visuels-slides/05_poids_cote_7pct.png) (et en appui [`visuels-slides/05_couple_danseuse_poids.png`](visuels-slides/05_couple_danseuse_poids.png) ou [`visuels-slides/05_collier_6cm_vs_sacoche_18cm.png`](visuels-slides/05_collier_6cm_vs_sacoche_18cm.png)) : `~70 cm³`, `2 × 803048` + `TPS2121`, `LSM6DSO` sur collier `6 cm`, porte Torx maître, pogo-pins axiaux, AXS/Di2, et preuve poids (`75 g = +1,19 s` Pro / `+2,13 s` Sportif en côte 7 %).
   - **Slide 6 — Stratégie de Prix (Chaîne & 3 Méthodes) :** insérer [`visuels-slides/06_chaine_valeur_qui_touche_quoi.png`](visuels-slides/06_chaine_valeur_qui_touche_quoi.png) + [`visuels-slides/06_trois_methodes_prix.png`](visuels-slides/06_trois_methodes_prix.png) (et en appui [`visuels-slides/06_comparaison_canaux.png`](visuels-slides/06_comparaison_canaux.png)) pour montrer `139 € TTC → 114,88 € HTVA → 74,67 € HTVA` (marge vélociste `35 %` = `40,21 €`, sans grossiste) et les 3 méthodes (`75,25 €` / `74,67 €` / `82,00 €` → **`75,00 € HTVA` retenus**, BOM `43,00 €`).
 - [ ] **B2. Préparer la démo live du site web 3D (25 secondes exactes, zéro improvisation) :**
@@ -57,7 +57,7 @@
   - Définir une charte lisible en amphi (fond clair très contrasté `#FFFFFF` / `#F8FAFC` avec accent `#FF421A` + bandeau sombre `#111111`, police sans-serif ≥ 20 pt pour le corps, ≥ 32 pt pour les titres, numérotation `1/12` en bas à droite).
   - **Règle d'or :** maximum **30–40 mots par slide**, laisser respirer les graphiques déjà fournis dans `visuels-slides/`.
 - [ ] **C2. Créer les Slides 1, 2 et 3 avec les visuels déjà fournis :**
-  - **Slide 1 — Titre & Identité :** coller le logo [`visuels-slides/00_logo_signal_r1.png`](visuels-slides/00_logo_signal_r1.png), le rendu produit [`visuels-slides/01_produit_studio_3_4.png`](visuels-slides/01_produit_studio_3_4.png) (ou photo [`visuels-slides/01_ambiance_urbain_nuit.jpg`](visuels-slides/01_ambiance_urbain_nuit.jpg)), le slogan (*« La sécurité arrière modulaire pour vélo — À partir de 49 € TTC »*), les 4 prénoms, date et UE `TEM1002-NTEA_IA`.
+  - **Slide 1 — Titre & Identité :** coller le logo [`visuels-slides/00_logo_cycle_hop.png`](visuels-slides/00_logo_cycle_hop.png), le rendu produit [`visuels-slides/01_produit_studio_3_4.png`](visuels-slides/01_produit_studio_3_4.png) (ou photo [`visuels-slides/01_ambiance_urbain_nuit.jpg`](visuels-slides/01_ambiance_urbain_nuit.jpg)), le slogan (*« La sécurité arrière modulaire pour vélo — À partir de 49 € TTC »*), les 4 prénoms, date et UE `TEM1002-NTEA_IA`.
   - **Slide 2 — Problème & Preuves Terrain Vague 1 :** insérer le graphique déjà prêt [`visuels-slides/02_sondage_v1_besoins.png`](visuels-slides/02_sondage_v1_besoins.png) + la photo d'accroche [`visuels-slides/02_photo_nuit_pluie.jpg`](visuels-slides/02_photo_nuit_pluie.jpg) + un petit encadré **M. Christian Capelle** (vélotafeur quotidien HENALLUX, volontaire bêta-testeur) et l'empilement actuel `~210 € TTC` / 3 chargeurs.
   - **Slide 3 — Raison d'Être, *Beachhead* & 3 Bénéfices (VPC) :** insérer le schéma complet déjà prêt [`visuels-slides/03_vpc_et_3_benefices.png`](visuels-slides/03_vpc_et_3_benefices.png) + en vignette [`visuels-slides/03_photo_depannage_pochette.jpg`](visuels-slides/03_photo_depannage_pochette.jpg) + phrase *Raison d'Être*.
 - [ ] **C3. Finaliser l'identité et les fiches d'entretiens Vague 1 manquantes :**
@@ -103,7 +103,7 @@
 
 | # | Titre de la slide | Orateur | Durée | Fichier(s) exact(s) à glisser depuis `visuels-slides/` | Message clé unique pour le jury |
 | :-: | :--- | :---: | :---: | :--- | :--- |
-| **1** | **SIGNAL R1 — Sécurité Arrière Vélo Modulaire** | **M2** | `0:00–0:10` | `00_logo_signal_r1.png` + `01_produit_studio_3_4.png` *(ou `01_ambiance_urbain_nuit.jpg`)* | Raison d'être + équipe 1MA HENALLUX |
+| **1** | **cycle'hop — Sécurité Arrière Vélo Modulaire** | **M2** | `0:00–0:10` | `00_logo_cycle_hop.png` + `01_produit_studio_3_4.png` *(ou `01_ambiance_urbain_nuit.jpg`)* | Raison d'être + équipe 1MA HENALLUX |
 | **2** | **Le Problème & Preuves Terrain (Vague 1)** | **M2** | `0:10–0:55` | `02_sondage_v1_besoins.png` + `02_photo_nuit_pluie.jpg` | ~210 € empilés · M. Capelle · 71 % stop · 59 % cligno · 7,47/10 *(biais route assumé)* |
 | **3** | **Beachhead, VPC & 3 Bénéfices Clés** | **M2** | `0:55–1:40` | `03_vpc_et_3_benefices.png` + `03_photo_depannage_pochette.jpg` | Cible prioritaire Vélotaf/VAE + 3 bénéfices concrets |
 | **4** | **Offre Modulaire `49 € → 139 €` & Démo Web 3D** | **M1** | `1:40–2:20` | `04_produit_eclate_ouvert.png` + `04_gamme_paliers_prix_marge.png` + **Live `127.0.0.1:8000`** *(secours : `04_secours_web_compact.jpg` & `04_secours_web_eclate.jpg`)* | Base `49 € (75 g)` → 4 modules à la carte → Pack Pro `139 € (-71 €)` |
@@ -122,7 +122,7 @@
 
 | Fichier dans [`visuels-slides/`](visuels-slides/) | Type | Slide(s) | Description exacte du contenu |
 | :--- | :---: | :---: | :--- |
-| [`00_logo_signal_r1.png`](visuels-slides/00_logo_signal_r1.png) | Logo | **1** | Badge officiel sombre `SIGNAL R1` (feu rouge + 4 LED vertes) |
+| [`00_logo_cycle_hop.png`](visuels-slides/00_logo_cycle_hop.png) | Logo | **1** | Badge officiel sombre `cycle'hop` (feu rouge + 4 LED vertes) |
 | [`01_produit_studio_3_4.png`](visuels-slides/01_produit_studio_3_4.png) | Rendu 3D | **1** | Rendu studio 3/4 du boîtier assemblé sur tige de selle |
 | [`01_ambiance_urbain_nuit.jpg`](visuels-slides/01_ambiance_urbain_nuit.jpg) | Photo | **1** | Mise en situation nocturne urbaine |
 | [`02_sondage_v1_besoins.png`](visuels-slides/02_sondage_v1_besoins.png) | Graphique | **2** | Barres des besoins sondage Facebook (`N=17`, 7,47/10, biais route noté) |

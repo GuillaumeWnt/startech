@@ -17,7 +17,7 @@ Aujourd'hui, un cycliste qui roule tous les jours (ou qui a un vélo électrique
 
 **Résultat :** il dépense environ **`210 € TTC`**, doit gérer **3 supports** et **3 chargeurs différents**, et **sa sacoche de selle cache souvent le feu arrière** ou le fait ballotter (ce qui fausse les détecteurs de freinage).
 
-### Notre solution : **SIGNAL R1** — Une plateforme arrière modulaire « À partir de 49 € TTC »
+### Notre solution : **cycle'hop** — Une plateforme arrière modulaire « À partir de 49 € TTC »
 Au lieu d'imposer un gros bloc lourd et cher à `140 €` à tout le monde, nous avons conçu **un seul châssis rigide** fixé sur la tige de selle, sur lequel on peut **clipser jusqu'à 4 modules à la carte** :
 - On commence avec la **Base (`49 € TTC`, `75 g`)** : un feu stop automatique ultra-fiable ;
 - Et on ajoute seulement ce dont on a besoin (**Clignotants `+25 €`**, **Pochette outils `+20 €`**, **Adaptateur batterie dérailleur SRAM AXS `+15 €`**, **Traceur GPS + alarme 85 dB `+45 €`**), ou on prend le **Pack Complet Pro groupé à `139 € TTC`** (au lieu de `154 €` à la carte, et **~71 € moins cher** que les `~210 €` séparés).
@@ -86,7 +86,7 @@ Si un cycliste sportif ou un membre du jury dit : *« 225 g à 395 g sous la sel
 
 ### 2.4 À quoi sert le site internet fait par Membre 1 ?
 
-Le site web local (**SIGNAL R1**) est un **prétotype interactif 3D** (modèles 3D Blender affichés en direct dans le navigateur) :
+Le site web local (**cycle'hop**) est un **prétotype interactif 3D** (modèles 3D Blender affichés en direct dans le navigateur) :
 - Il montre le boîtier en vue éclatée 3D à 360°,
 - Il permet d'allumer le feu **STOP** et les **clignotants** en direct,
 - Il contient un **configurateur temps réel** : quand on clique sur les modules, il calcule immédiatement le prix (`49 € → 139 €`), le poids (`75 g → 395 g`) et le temps exact en côte à 7 %,
@@ -212,9 +212,9 @@ Phrase clé du cours : *« L'entonnoir 1 dépense vos euros ; l'entonnoir 2 les 
 
 ### 5.2 Concurrence complète (10 concurrents) & DMU (pour Membre 3)
 
-| Concurrent | Catégorie | Feu stop | Clignotants | Rangement / AXS | GPS Antivol | Prix TTC | Abo | Limite face à SIGNAL R1 |
+| Concurrent | Catégorie | Feu stop | Clignotants | Rangement / AXS | GPS Antivol | Prix TTC | Abo | Limite face à cycle'hop |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **SIGNAL R1 *(Nous)*** | **Modulaire tige de selle** | ✅ *(49 €)* | ✅ *(+25 €)* | ✅ *(+20 / +15 €)* | ✅ *(+45 €)* | **49 → 139 €** | `0` ou `29 €/an` | Marque nouvelle à prouver terrain |
+| **cycle'hop *(Nous)*** | **Modulaire tige de selle** | ✅ *(49 €)* | ✅ *(+25 €)* | ✅ *(+20 / +15 €)* | ✅ *(+45 €)* | **49 → 139 €** | `0` ou `29 €/an` | Marque nouvelle à prouver terrain |
 | **Sigma Blaze** | Feu stop simple | ✅ | ❌ | ❌ | ❌ | `30 – 45 €` | `0 €` | Homologué StVZO, mais mono-fonction |
 | **Magicshine Seemee 200/300** | Feu arrière puissant | ✅ | ❌ | ❌ | ❌ | `45 – 75 €` | `0 €` | Très lumineux, mais pas de cligno/GPS/sacoche |
 | **Cosmo Ride** | Feu connecté urbain | ✅ | ✅ | ❌ | ⚠️ *(app)* | `60 – 70 €` | `0 €` | Pas de sacoche ni antivol GPS autonome |

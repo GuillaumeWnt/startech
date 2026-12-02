@@ -128,7 +128,7 @@ La géométrie industrielle complète a été modélisée dans Blender (`velo_st
 
 ### 4.3.2 Prétotype Web Scrollytelling 3D & Configurateur (`code/web/prototype-landing/`)
 
-Afin de sonder le marché avec un support tangible et réaliste (Devoir 2 point 2), l'équipe a développé une **page vitrine scrollytelling 3D interactive (`SIGNAL R1`)** sans dépendance de build Node ([`code/web/README.md`](../../code/web/README.md), [`index.html`](../../code/web/prototype-landing/index.html)) :
+Afin de sonder le marché avec un support tangible et réaliste (Devoir 2 point 2), l'équipe a développé une **page vitrine scrollytelling 3D interactive (`cycle'hop`)** sans dépendance de build Node ([`code/web/README.md`](../../code/web/README.md), [`index.html`](../../code/web/prototype-landing/index.html)) :
 
 - **Moteur WebGL temps réel (`scene3d.js`) :** Three.js ESM + `GLTFLoader` + `DRACOLoader` + `RoomEnvironment` affichant `velo-stop-modele.glb` à 60 FPS avec rotation libre (*drag-to-spin*), 7 séquences synchronisées au scroll (Hero, explosion intérieure avec ouverture porte + tiroir LiPo + kit pochette + capot AXS et **6 callouts 2D projetés**, Base 49 €, Clignotants, Pochette, AXS & GPS, Configurateur libre).
 - **Démonstrations interactives & configurateur (`app.js`, `config.js`) :** tests en direct des LED (`STOP`, clignotant gauche/droite, ouverture pochette), assemblage à la carte calculant instantanément prix TTC (avec remise bundle `-15 €` à 139 €), poids à vide/chargé, autonomie et **impact chronométrique en côte à 7 %**, modale fiche technique native `<dialog>` et formulaire de sondage Vague 2 avec export local RGPD (`.local.csv`).

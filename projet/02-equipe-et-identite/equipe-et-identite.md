@@ -25,7 +25,7 @@
 
 ## 3. Identité du Projet : Nom & Logo (À Justifier dans le Rapport)
 
-- **Nom retenu :** *(à définir)*
+- **Nom retenu :** **`cycle'hop`** *(adopté pour le prétotype web, le pitch intermédiaire et l'identité produit)*
 - **Pourquoi ce nom ?** *(signification, mémorisation, adéquation au marché, disponibilité du nom de domaine)*
 - **Description & fichier du logo :** *(chemin vers l'asset graphique dans `projet/02-equipe-et-identite/` ou `code/web/`)*
 - **Pourquoi ce logo ?** *(symbolique, couleurs, lisibilité sur prototype/pitch)*

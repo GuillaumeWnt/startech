@@ -22,7 +22,7 @@
   - **Réponse & résultats obtenus :**
     - **Double dispositif de prétotypage déployé :**
       1. **Sondage marché mené sur un groupe Facebook (`N = 17` répondants valides, collectés du 14 au 16 novembre 2026)**, dont le fichier brut anonymisé RGPD est archivé dans `ressources/` et analysé en détail dans `synthese-sondage-v1.md`.
-      2. **Site web prétotype scrollytelling 3D (`SIGNAL R1`)** intégrant les vrais modèles Blender `.glb`, les rendus photoréalistes terrain, le configurateur modulaire temps réel (`49 € → 139 €`) et un module de sondage Vague 2 avec export RGPD `.local.csv`.
+      2. **Site web prétotype scrollytelling 3D (`cycle'hop`)** intégrant les vrais modèles Blender `.glb`, les rendus photoréalistes terrain, le configurateur modulaire temps réel (`49 € → 139 €`) et un module de sondage Vague 2 avec export RGPD `.local.csv`.
     - **Chiffres clés du sondage Facebook (`N = 17`) :**
       - **Profil :** âge moyen **45,4 ans** (médiane **45 ans**, 19–65 ans) ; **82 % roulent chaque semaine** (41 % plusieurs fois/sem., 41 % 1×/sem.) ; multi-équipement fréquent (**88 % route**, 47 % VTT, 24 % VAE, 18 % gravel) ; **67 % ne sont pas encore équipés** d'un système similaire (10 Non / 5 Oui / 2 sans réponse).
       - **Signal d'intérêt :** note moyenne **7,47 / 10** (médiane **7 / 10**), **15 répondants sur 17 attribuent ≥ 7 / 10**.
@@ -56,7 +56,7 @@
 
 - [x] **4. Nouvelle version du BMC (`v2`) :** intégrer les retours coach/clients (modularité progressive + risque produit vitrine) dans `bmc-v2.md` (+ `journal-pivots.md`), **sans écraser `bmc-v1`**.
   - **Réponse & 3 pivots clés intégrés en `v2` (26 novembre 2026) :**
-    - **Pivot 1 — Plateforme modulaire progressive « À partir de 49 € TTC » (`SIGNAL R1`) :** abandon du bloc tout-en-un imposé au profit du socle Base léger (`49 € TTC`, `75 g`) + 4 modules à la carte jusqu'au Pack Complet Pro groupé (`139 € TTC` vs `154 €` à la carte), validé par la divergence Route vs Vélotaf du sondage `N = 17` et la veille sur 10 concurrents (`~210 €` séparés).
+    - **Pivot 1 — Plateforme modulaire progressive « À partir de 49 € TTC » (`cycle'hop`) :** abandon du bloc tout-en-un imposé au profit du socle Base léger (`49 € TTC`, `75 g`) + 4 modules à la carte jusqu'au Pack Complet Pro groupé (`139 € TTC` vs `154 €` à la carte), validé par la divergence Route vs Vélotaf du sondage `N = 17` et la veille sur 10 concurrents (`~210 €` séparés).
     - **Pivot 2 — Architecture mécanique & énergie fiable :** passage au collier rigide alu court `6 cm` (Concept B : flexion `÷3`, inertie `÷9`), tiroir bi-batterie extractible `2 × 803048` (`2 400 mAh`, bascule `TPS2121`), glissières queue d'aronde 60° + pogo-pins axiaux dorés et verrouillage maître Torx antivol.
     - **Pivot 3 — Recentrage *Beachhead* & garde-fou « produit vitrine » :** priorisation des vélotafeurs/VAE, lancement du prétotype web 3D WebGL, et intégration du **protocole « Clients Mystères »** (alerte rouge si redirection concurrent **> 30 %**) suite au retour critique du coach Startech.
     - **Traçabilité immuable :** `bmc-v1.md` et `bmc-v1.drawio.svg` sont intégralement conservés ; chaque pivot est daté et justifié dans `journal-pivots.md`.

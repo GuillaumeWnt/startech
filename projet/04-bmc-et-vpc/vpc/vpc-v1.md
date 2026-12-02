@@ -20,7 +20,7 @@
 
 ```mermaid
 flowchart LR
-    subgraph CARRE["CARTE DE VALEUR (Notre Offre SIGNAL R1)"]
+    subgraph CARRE["CARTE DE VALEUR (Notre Offre cycle'hop)"]
         PS["Produits & Services<br/>Socle Base 49 € (75 g) + 4 modules IP65<br/>(Clignotants, Pochette, AXS, GPS 85 dB)<br/>+ App & Abonnement GPS 29 €/an"]
         PR["Pain Relievers<br/>0 empilement · 0 fil sur freins<br/>0 faux stop pavés · 1 charge USB-C<br/>Antivol Torx + GPS · Prix d'appel 49 €"]
         GC["Gain Creators<br/>Économie ~71 € vs séparés · 75 g en mode route<br/>Tiroir bi-batterie extractible 2 400 mAh<br/>Secours AXS/Di2 · Évolutif à la carte"]

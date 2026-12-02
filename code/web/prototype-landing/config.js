@@ -1,5 +1,5 @@
 /**
- * Catalogue modulaire officiel Startech Signal R1 & constantes physiques.
+ * Catalogue modulaire officiel Startech cycle'hop & constantes physiques.
  * Aligné sur :
  * - projet/06-finance-et-entonnoirs/hypotheses-financieres.yaml
  * - code/src/startech_tools/physique_velo.py
@@ -18,7 +18,7 @@ export const CATALOG = Object.freeze({
   }),
   base: Object.freeze({
     id: "base",
-    name: "Base Signal R1",
+    name: "Base cycle'hop",
     shortName: "Base",
     priceTtc: 49,
     separatePriceTtc: 55,

@@ -1,4 +1,4 @@
-# Guide Pratique : Hébergement Gratuit (Étudiant) & PWA pour `SIGNAL R1`
+# Guide Pratique : Hébergement Gratuit (Étudiant) & PWA pour `cycle'hop`
 
 Le site dans [`code/web/prototype-landing/`](../code/web/prototype-landing/) est **100 % statique** (HTML, CSS, JS, modèles `.glb` et photos `.webp`, ~1,5 Mo au total, sans serveur backend). Il peut donc être hébergé **gratuitement** avec HTTPS automatique.
 
@@ -20,7 +20,7 @@ Le workflow [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-p
 2. Sur GitHub, ouvrir **`GuillaumeWnt/startech` → Settings → Pages**.
    - *Important (dépôt privé) :* GitHub Pages sur un dépôt **privé** nécessite **GitHub Pro**, inclus gratuitement avec le **[GitHub Student Developer Pack](https://education.github.com/pack)** (adresse `@henallux.be`). Sans GitHub Pro, GitHub demandera soit d'activer le Student Pack, soit de passer par Cloudflare Pages (qui supporte gratuitement les dépôts privés).
 3. Dans **Build and deployment → Source**, sélectionner **`GitHub Actions`** (et non *Deploy from a branch*).
-4. Dans l'onglet **Actions**, cliquer sur **`Déployer le site Signal R1 sur GitHub Pages`** → **Run workflow** pour lancer le premier déploiement immédiatement (les suivants se feront automatiquement dès que `code/web/prototype-landing/` change sur `main`).
+4. Dans l'onglet **Actions**, cliquer sur **`Déployer le site cycle'hop sur GitHub Pages`** → **Run workflow** pour lancer le premier déploiement immédiatement (les suivants se feront automatiquement dès que `code/web/prototype-landing/` change sur `main`).
 5. Le site sera accessible à l'adresse : `https://guillaumewnt.github.io/startech/` (ou votre futur nom de domaine étudiant gratuit).
 
 ### Bonus étudiant à activer (gratuit avec adresse HENALLUX)

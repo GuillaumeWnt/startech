@@ -1,4 +1,4 @@
-name: Déployer le site Signal R1 sur GitHub Pages
+name: Déployer le site cycle'hop sur GitHub Pages
 
 on:
   push:

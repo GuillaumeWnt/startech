@@ -29,7 +29,7 @@
 - **Client direct B2B2C (DMU) :** **Vélocistes / magasins cycle indépendants** (payeur direct qui signe les commandes de stock, `18 u./an` en moyenne) ; en canal D2C / Plan B, le **cycliste final** est client direct ; en canal futur B2B, **flottes & leasers vélo entreprise** (Cyclis, o2o, Joule).
 
 ### 2. Proposition de Valeur (*Désirable & Faisable*)
-- **Plateforme arrière modulaire progressive `SIGNAL R1` (« À partir de 49 € TTC ») :**
+- **Plateforme arrière modulaire progressive `cycle'hop` (« À partir de 49 € TTC ») :**
   - **Socle `base` (`49,00 € TTC`, `75 g`, `24 h`) :** feu stop IMU 6 axes `LSM6DSO` (rejet pavés/pentes, zéro fil frein), collier rigide alu `6 cm` (flexion `÷3`, inertie `÷9`), porte basculante IP65 à **vis Torx antivol maître**, tiroir bi-batterie extractible `2 × 803048` (`2 400 mAh`, bascule `TPS2121 < 10 µs`), USB-C sur vélo ou bureau, témoin 4 LED, 4 caches queue d'aronde 60°, port auxiliaire Di2/EPS IP67 (4 protections CPL/UVLO).
   - **4 modules IP65 clipsables sur glissières queue d'aronde 60° + pogo-pins axiaux dorés (zéro cisaillement) :**
     - `clignotants` (`+25 €`, `+35 g`) : chevrons ambre G/D + télécommande guidon 2 boutons (gants, coupure auto gyro) ;

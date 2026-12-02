@@ -1,5 +1,5 @@
 /* ============================================================================
- * STARTECH SIGNAL R1 — Édition Scrollytelling 3D Industrielle
+ * STARTECH cycle'hop — Édition Scrollytelling 3D Industrielle
  * Direction artistique : fond noir mat pur (#111111), typographie crème (#F0ECE3),
  * accent unique rouge-orange signal (#FF421A), zéro boîte dashboard générique.
  * ============================================================================ */
@@ -374,7 +374,7 @@
   .hero-wordmark {
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: clamp(5.5rem, 23.2vw, 24rem);
+    font-size: clamp(3.2rem, 15.2vw, 16.5rem);
     line-height: 0.82;
     letter-spacing: -0.055em;
     color: var(--ink);

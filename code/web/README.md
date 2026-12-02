@@ -1,6 +1,6 @@
 # Site Web Scrollytelling 3D (`code/web/`)
 
-Ce dossier héberge la **page vitrine éditoriale & configurateur 3D temps réel** du projet Startech (**SIGNAL R1 — Feu Arrière Modulaire pour Vélo**), exploitant directement les **vrais modèles Blender `.glb` (Draco)** et les **photographies terrain WebP** sans aucune étape de build Node requise.
+Ce dossier héberge la **page vitrine éditoriale & configurateur 3D temps réel** du projet Startech (**cycle'hop — Feu Arrière Modulaire pour Vélo**), exploitant directement les **vrais modèles Blender `.glb` (Draco)** et les **photographies terrain WebP** sans aucune étape de build Node requise.
 
 ---
 

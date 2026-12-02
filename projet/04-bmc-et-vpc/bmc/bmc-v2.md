@@ -3,7 +3,7 @@
 - **Date :** 2026-11-26 *(Phase Prétotypage, Sondage Facebook `N = 17`, Veille Concurrence & Retour Coach — Devoir 2)*
 - **Schéma visuel associé :** [`bmc-v2.drawio.svg`](bmc-v2.drawio.svg)
 - **Versions précédentes conservées :** [`bmc-v1.md`](bmc-v1.md) · [`bmc-v1.drawio.svg`](bmc-v1.drawio.svg) *(voir historique dans [`journal-pivots.md`](../journal-pivots.md))*
-- **Évolution majeure par rapport à `v1` :** Abandon du boîtier monobloc tout-en-un imposé au profit d'une **plateforme modulaire progressive « À partir de 49 € TTC » (`SIGNAL R1`)** sur collier rigide court (`6 cm`), lancement du **prétotype scrollytelling 3D WebGL**, recentrage du *Beachhead* sur les vélotafeurs/VAE, et intégration du **garde-fou coach « produit vitrine » / protocole « Clients Mystères »**.
+- **Évolution majeure par rapport à `v1` :** Abandon du boîtier monobloc tout-en-un imposé au profit d'une **plateforme modulaire progressive « À partir de 49 € TTC » (`cycle'hop`)** sur collier rigide court (`6 cm`), lancement du **prétotype scrollytelling 3D WebGL**, recentrage du *Beachhead* sur les vélotafeurs/VAE, et intégration du **garde-fou coach « produit vitrine » / protocole « Clients Mystères »**.
 
 ![Business Model Canvas for Change — Version v2](bmc-v2.drawio.svg)
 
@@ -44,7 +44,7 @@
 - **Client direct B2B2C — Vélocistes / magasins cycle indépendants :** gérants et vendeurs en Belgique/FR (DMU formalisé dans [`matrice-concurrence.md`](../../05-concurrence-et-marche/matrice-concurrence.md)).
 
 ### 2. Proposition de Valeur (*Désirable & Faisable — Pivot Modulaire*)
-- **Plateforme arrière modulaire progressive « À partir de 49 € TTC » (`SIGNAL R1`)** :
+- **Plateforme arrière modulaire progressive « À partir de 49 € TTC » (`cycle'hop`)** :
   - **Socle Base (`49 € TTC`, `75 g`, `~24 h`) :** feu stop intelligent IMU 6 axes `LSM6DSO` (zéro fil frein, rejet pavés), collier rigide alu `6 cm`, témoin 4 LED, porte basculante IP65 à vis Torx maître, tiroir bi-batterie extractible `2 × 803048` (`2 400 mAh`), USB-C sur vélo ou bureau, 4 caches queue d'aronde 60°, port Di2/EPS IP67.
   - **4 modules à la carte sans cisaillement (queue d'aronde 60° + pogo-pins axiaux dorés) :** Clignotants + téléc. (`+25 €`), Pochette Cordura étanche (`+20 €`), Dock SRAM AXS + capot IP65 (`+15 €`), Traceur GPS GNSS/LTE-M + alarme 85 dB (`+45 €` + `29 €/an`, 1re an. incl.).
   - **Pack Complet Pro groupé (`139 € TTC` vs `154 €` à la carte, remise `-15 €`) :** remplace ~210 € d'accessoires séparés encombrants.
